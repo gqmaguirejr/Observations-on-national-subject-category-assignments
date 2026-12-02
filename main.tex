@@ -1,0 +1,1472 @@
+% There are two versions of this document that one can select:
+\newif\iflongversion
+% \longversiontrue  % Uncomment this for the LONG version
+\longversionfalse % Uncomment this for the SHORT version
+
+% Input file generators before \documentclass
+\input{lib/ext-eprint-dbx}
+% Emit local LDF shims before packages load
+\input{lib/datatool-ldf}
+
+\RequirePackage{comment}
+%\begin{comment}
+%Added the following to support accessibility as per the European Accessibility Act (EAA) and European Standard for Accessibility (EN 301 549)
+% Unfortunately, tagging is not compatible with lstlisting
+\DocumentMetadata{%tagging=on,
+    %tagging-setup={math/setup=mathml-SE},
+    pdfstandard=ua-2,
+    lang=en-US
+    }
+%\end{comment}
+
+\documentclass{article}
+% Load datatool and babel/polyglossia
+\usepackage{datatool}
+
+% include a variety of packages that are useful
+\input{lib/includes}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[swedish, main=english, provide+=*]{babel}
+\input{lib/defines}  % load some additional definitions to make writing more consistent
+
+% Set page size and margins
+\usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+    \babelfont{rm}{TeX Gyre Termes}
+    \DeclareFontShape{TU}{TeXGyreTermes(0)}{md}{n}{<->sub * TeXGyreTermes(0)/m/n}{}
+    \DeclareFontShape{TU}{TeXGyreTermes(0)}{sb}{n}{<->ssub * TeXGyreTermes(0)/b/n}{}
+    \DeclareFontShape{TU}{TeXGyreTermes(0)}{sb}{it}{<->ssub * TeXGyreTermes(0)/b/it}{}
+  
+    %\setsansfont{TeX Gyre Heros}   %% Helvetica like font
+    \babelfont{sf}{TeX Gyre Heros}
+    %\setmonofont[Ligatures={NoCommon}, Numbers={Lining,Monospaced}]{TeX Gyre Cursor}  %% Courier like font
+    \babelfont{tt}{TeX Gyre Cursor}
+
+\babelprovide[import, onchar=ids fonts]{chinese}
+%\babelfont[chinese-simplified]{rm}{Noto Serif CJK SC}
+%\babelfont[chinese-simplified]{sf}{Noto Sans CJK SC}
+%\babelfont[chinese-simplified]{tt}{Noto Sans Mono CJK SC}
+
+%% Note that the FakeSmallCaps and FakeSlant are to address the fact that the CJK font does not have small caps or italics.
+% As there is no italics, fake this.
+\babelfont[chinese]{rm}[
+    Path=/usr/share/fonts/opentype/noto/,
+    Extension = .ttc,
+    UprightFont = NotoSerifCJK-Regular,
+    BoldFont = NotoSerifCJK-Bold,
+    SlantedFont = NotoSerifCJK-Regular,
+    SlantedFeatures = {FakeSlant=0.2},
+    ItalicFont = NotoSerifCJK-Regular,
+    ItalicFeatures = {FakeSlant=0.2},
+    BoldItalicFont = NotoSerifCJK-Bold,
+    BoldItalicFeatures = {FakeSlant=0.2},
+    BoldSlantedFont = NotoSerifCJK-Bold,
+    BoldSlantedFeatures = {FakeSlant=0.2},
+    SmallCapsFont = NotoSerifCJK-Regular,
+    SmallCapsFeatures = {FakeSmallCaps=1.2},
+]{notoserifcjksc}
+\babelfont[chinese]{sf}[
+    Path=/usr/share/fonts/opentype/noto/,
+    Extension = .ttc,
+    UprightFont = NotoSansCJK-Regular,
+    BoldFont = NotoSansCJK-Bold,
+    SlantedFont = NotoSansCJK-Regular,
+    SlantedFeatures = {FakeSlant=0.2},
+    SmallCapsFont = NotoSansCJK-Regular,
+    SmallCapsFeatures = {FakeSmallCaps=1.2},
+]{notosanscjksc}
+\babelfont[chinese]{tt}[
+    Path=/usr/share/fonts/opentype/noto/,
+    Extension = .ttc,
+    UprightFont = NotoSansCJK-Regular,
+    BoldFont = NotoSansCJK-Bold,
+]{notosansmonocjkhk}
+
+\babelprovide[import, onchar=ids fonts]{greek}
+\babelprovide[import, onchar=ids fonts]{russian}
+\babelfont[greek, russian]{rm}[
+    % Assuming the fonts are in a place TeX can find them,
+    Extension = .ttf,
+    UprightFont = NotoSerif-Regular,
+    BoldFont = NotoSerif-Bold,
+    ItalicFont = NotoSerif-Italic,
+    BoldItalicFont = NotoSerif-BoldItalic
+]{NotoSerifCustom} % Use a custom internal name  
+
+\babelfont[greek, russian]{sf}[
+    Extension = .ttf,
+    UprightFont = NotoSans-Regular,
+    BoldFont = NotoSans-Bold,
+    ItalicFont = NotoSans-Italic,
+    BoldItalicFont = NotoSans-BoldItalic
+]{NotoSansCustom}
+
+\usepackage{mathtools}
+\usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+% The [version=bold, FakeBold=1.2] is to avoid a warning about the lack of a bold font
+%\setmathfont{TeX Gyre Pagella Math}[version=bold, FakeBold=1.2] %% a font for math
+\setmathfont{STIX Two Math}[version=normal]
+
+\newfontfamily{\NotoSansFont}[Ligatures=TeX,
+    Extension = .ttf,
+    UprightFont = NotoSans-Regular,
+    BoldFont = NotoSans-Bold,
+    ItalicFont = NotoSans-Italic,
+    BoldItalicFont = NotoSans-BoldItalic
+    ]{NotoSansCustomA}
+
+\usepackage{newunicodechar}
+
+\newunicodechar{^^^^fffd}{\iffontchar\font`^^^^fffd ^^^^fffd\else{{\NotoSansFont ^^^^fffd}}\fi} % REPLACEMENT CHARACTER - �
+\newunicodechar{^^^^25a1}{\iffontchar\font`^^^^25a1 ^^^^25a1\else{{\NotoSansFont ^^^^25a1}}\fi} % WHITE SQUARE - □
+
+
+
+% Define the takeaway environment
+\newtcolorbox{takeaway}[1][]{
+  colback=orange!5!white,    % Background color (light orange)
+  colframe=orange!75!black,  % Border color
+  coltitle=white,            % Title text color
+  fonttitle=\bfseries,
+  sharp corners,
+  boxrule=0.5pt,
+  left=10pt,
+  right=10pt,
+  top=5pt,
+  bottom=5pt,
+  enhanced,
+  breakable,                 % Allows the box to span across pages
+  title={Key Observation\ifstrempty{#1}{}{: #1}}
+}
+
+\newtcolorbox{subtakeaway}[1][]{
+  colback=orange!5!white,    % Background color (light orange)
+  colframe=orange!75!black,  % Border color
+  coltitle=white,            % Title text color
+  fonttitle=\bfseries,
+  sharp corners,
+  boxrule=0.5pt,
+  left=10pt,
+  right=10pt,
+  top=5pt,
+  bottom=5pt,
+  enhanced,
+  breakable,                 % Allows the box to span across pages
+  title={Key Observation\ifstrempty{#1}{}{: #1}}
+}
+
+\newtcolorbox{casestudy}[1][]{
+  colback=blue!5!white,
+  colframe=blue!75!black,
+  title={\S\thesubsubsection\,Case Study\ifstrempty{#1}{}{: #1}},
+  fonttitle=\bfseries,
+  enhanced,
+  drop shadow
+}
+
+% Define the counter and format its printed representation (e.g., Section.Number) and ensure it resets at every \section
+\newcounter{casestudyCounter}[section]
+\renewcommand{\thecasestudyCounter}{\thesection.\arabic{casestudyCounter}}
+
+% 2. Update the tcolorbox definition using 'code={\refstepcounter{...}}' to step and print the counter safely
+\newtcolorbox{casestudySection}[1][]{
+  colback=blue!5!white,
+  colframe=blue!75!black,
+  code={\refstepcounter{casestudyCounter}},
+  title={\S\thesection\,Case Study \arabic{casestudyCounter}\ifstrempty{#1}{}{: #1}},
+  fonttitle=\bfseries,
+  enhanced,
+  drop shadow,
+  breakable=true
+}
+
+
+
+
+% 1. Define the counter
+\newcounter{reccount}
+% 2. Define the recommendation box
+\newtcolorbox{recommendation}[1][]{
+  colback=kth-lightblue!5!white,
+  colframe=kth-lightblue!75!black,
+  % The 'code' key increments the counter before the box is drawn
+  code={\refstepcounter{reccount}},
+  % The title now includes the counter value
+  title={Recommendation \thereccount\ifstrempty{#1}{}{: #1}}, % add optional argument
+  fonttitle=\bfseries,
+  enhanced,
+  drop shadow
+}
+
+\usepackage{fancyvrb,fvextra}
+\usepackage{csquotes}               %% Recommended by biblatex
+
+% Input centralized biblatex configuration
+\input{lib/biblatex-and-friends}
+
+\addbibresource{references.bib}
+
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,
+allcolors=blue,
+ plainpages=false,
+                        % PDF related options
+ unicode=true,          % Unicode encoded PDF strings
+ pdfencoding=auto,      % for unicode in 
+}
+
+
+
+
+\usepackage[acronym, style=super, section=section, toc=false, nonumberlist, nomain, nopostdot=true, notranslate]{glossaries-extra}
+
+% Libraries that should be included after hyperref
+\usepackage{doi}
+\usepackage{cleveref}
+% Define cleveref formatting
+\crefname{casestudyCounter}{Case Study}{Case Studies}
+\Crefname{casestudyCounter}{Case Study}{Case Studies}
+\crefname{reccount}{Recommendation}{Recommendations}
+\Crefname{reccount}{Recommendation}{Recommendations}
+
+\usepackage{metalogo}   % for \XeLaTeX and \LuaLaTeX logos
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}p{#1}}
+
+\lstdefinelanguage{BibTeX}{
+ basicstyle=\footnotesize\ttfamily,
+  keywordstyle=\color{blue}\bfseries,      % @InProceedings in Blue
+  keywordstyle=[2]\color{darkgray},       % author, title, etc. in Gray
+  stringstyle=\color{red},                 % "Values" in Red
+  commentstyle=\color{green!50!black},
+  showstringspaces=false,
+  breaklines=true,
+  postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
+  keywords={%
+    @article,@book,@collectedbook,@conference,@electronic,@ieeetranbstctl,%
+    @inbook,@incollectedbook,@incollection,@injournal,@inproceedings,%
+    @manual,@mastersthesis,@misc,@patent,@periodical,@phdthesis,@preamble,%
+    @proceedings,@standard,@string,@techreport,@unpublished%
+  },
+  % Entry fields/keys (e.g., author, title)
+  keywords=[2]{%
+    address,author,booktitle,chapter,edition,editor,howpublished,institution,%
+    journal,key,month,note,number,organization,pages,publisher,school,%
+    series,title,type,volume,year%
+  },
+  comment=[l][\itshape]{@comment},
+  sensitive=false,
+  % String handling
+  morestring=[b]",      % Matches "double quotes"
+  % morestring=[s]{\{}{\}}  % The correct way to handle {balanced braces}
+  % FIX: use moredelim with a style argument and escaped braces
+  % moredelim=[s][\color{red}]{\{}{\}}
+}
+
+\newfontfamily\mystixmathfont{STIX Two Math}
+
+\newsavebox{\lstbreakbox}
+\sbox{\lstbreakbox}{\textcolor{red}{\ensuremath{\mystixmathfont ↪}}\space}
+
+%
+% The commands below are to configure JSON listings
+% 
+% format for JSON listings
+\colorlet{punct}{red!60!black}
+\definecolor{delim}{RGB}{20,105,176}
+\definecolor{numb}{RGB}{106, 109, 32}
+\definecolor{string}{RGB}{0, 0, 0}
+
+\lstdefinelanguage{json}{
+    numbers=none,
+    numberstyle=\small,
+    frame=none,
+    rulecolor=\color{black},
+    showspaces=false,
+    showtabs=false,
+    breaklines=true,
+    postbreak=\usebox{\lstbreakbox},
+    breakatwhitespace=true,
+    basicstyle=\ListingMono\small,
+    extendedchars=false,
+    upquote=true,
+    morestring=[b]",
+    stringstyle=\color{string},
+    literate=
+     *{0}{{{\color{numb}0}}}{1}
+      {1}{{{\color{numb}1}}}{1}
+      {2}{{{\color{numb}2}}}{1}
+      {3}{{{\color{numb}3}}}{1}
+      {4}{{{\color{numb}4}}}{1}
+      {5}{{{\color{numb}5}}}{1}
+      {6}{{{\color{numb}6}}}{1}
+      {7}{{{\color{numb}7}}}{1}
+      {8}{{{\color{numb}8}}}{1}
+      {9}{{{\color{numb}9}}}{1}
+      {:}{{{\color{punct}{:}}}}{1}
+      {,}{{{\color{punct}{,}}}}{1}
+      {\{}{{{\color{delim}{\{}}}}{1}
+      {\}}{{{\color{delim}{\}}}}}{1}
+%      {\[}{{{\color{delim}{\[}}}}{1}
+%      {\]}{{{\color{delim}{\]}}}}{1}
+      {’}{{\char13}}1,
+}
+
+
+
+\makeglossaries
+\input{lib/acronyms} 
+
+\newcommand{\dname}[1]{\textbf{#1}}
+\newcommand{\fname}[1]{\texttt{#1}}
+% for help in formatting ISBN by keeping the ISBN string together unless it would result in an Overfull box and to set the text using \urlstyle{tt}
+\newcommand{\formatISBN}[1]{\nolinkurl{#1}}
+
+
+% Check for placeholder references
+% Emit a prominent compiler warning and visual marker during the build if a placeholder survives
+% Preamble configuration for placeholder detection
+% 1. Intercept standard bibliography lists
+\AtEveryBibitem{%
+  \iffieldundef{placeholder}{}{%
+    \PackageWarning{biblatex}{Placeholder reference '\thefield{entrykey}' detected: \thefield{placeholder}}%
+    \textcolor{red}{\textbf{[\textsc{Unresolved Placeholder:} \thefield{placeholder}]}}\addperiod\space
+  }%
+}
+
+% 2. Intercept inline citations (including \fullcite and \footfullcite)
+\AtEveryCitekey{%
+  \iffieldundef{placeholder}{}{%
+    \textcolor{red}{\textbf{[\textsc{Unresolved Placeholder:} \thefield{placeholder}]}}\addperiod\space
+  }%
+}
+
+\title{Observations on national subject category assignments\\[0.2em]\smaller{}Some good and bad features}
+\author{Gerald Q. Maguire Jr.}
+
+\begin{document}
+
+
+\maketitle
+\pagenumbering{roman}
+\setcounter{page}{1}
+\begin{abstract}
+This report concerns national subject category assignments for publications at \gls{KTH}. Comparisons are made between author-assigned categories and the Swepub Classify \gls{API}. Examples are taken from third-cycle theses from 2025 to 7 November 2026.
+
+
+\end{abstract}
+\clearpage
+\tableofcontents
+
+\glsresetall  % Any use of an acronym will be spelled out on first use
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\section{Introduction}
+\label{sec:intro}
+
+
+
+\subsection{Document Objectives and Target Cohorts}
+\label{sec:intro_structure}
+
+The objectives of this study were to highlight features of category assignments and to assess whether the Swepub Classify \gls{API} could be integrated into the third-cycle \LaTeX{} template to reduce the burden on students.
+
+Comparisons are made between author-assigned categories and the Swepub Classify \gls{API}. Examples are taken from third-cycle theses from 2025 to 7 November 2026.
+
+
+
+\subsection{Terminology}
+\label{sec:Terminology}
+
+Originally called \enquote{HSV categories} as the original national subject taxonomy was co-developed by \foreignlanguage{swedish}{Högskoleverket} (HSV), later Swedish Higher Education Authority (\foreignlanguage{swedish}{Universitetskanslersämbetet}) (UKÄ), and Statistics Sweden ( \foreignlanguage{swedish}{Statistiska centralbyrån}) (SCB)
+is now formally called \enquote{Standard for Swedish Classification of Research Subjects 2025} (\enquote{\foreignlanguage{swedish}{Standard för svensk indelning av forskningsämnen (SSIF)}})\cite{ssif2025}.
+
+\Cref{appendix:SSIF205codes} \Cref{lst:SSIFcodes} gives the \gls{SSIF} 2025 codes and their English and Swedish description. Hierarchical levels are aligned with the \gls{OECD}'s \gls{FORD}. The taxonomy is organized into three numerical levels:
+\begin{description}
+    \item [1-digit level] \num{6} broad research areas: 1 Natural Sciences (\foreignlanguage{swedish}{Naturvetenskap}), 2 Engineering and Technology (\foreignlanguage{swedish}{Teknik}), 3 Medical and Health Sciences (\foreignlanguage{swedish}{Medicin och hälsovetenskap})), 4 Agricultural Sciences and Veterinary Medicine (\foreignlanguage{swedish}{Lantbruksvetenskap och veterinärmedicin}), 5 Social Science (\foreignlanguage{swedish}{Samhällsvetenskap}), and 6 Humanities and the Arts (\foreignlanguage{swedish}{Humaniora och konst}),
+	\item[3-digit level] \num{42} research subject groups (\foreignlanguage{swedish}{forskningsämnesgrupp}): \eg 102 Computer and Information Sciences), and
+	\item [5-digit level] $\sim$\num{300} specific research subjects (\foreignlanguage{swedish}{forskningsämnen}).
+\end{description}
+
+
+When an incoming record (to Swepub) lacks granular subject codes, Swepub's automated classifier analyzes the title, abstract, and keywords to assign up to three 3-digit SSIF codes (see \url{https://bibliometri.swepub.kb.se/classify}). According to \url{https://bibliometri.swepub.kb.se/classify/about}, they support English and Swedish, but because English-language output is more common in Swepub than Swedish-language output, this can reduce the precision and reliability of suggestions for Swedish source material. Additionally, the dataset for medicine and the natural sciences is more extensive; hence, category assignments tend to be more precise and reliable than those for the humanities, the arts, the social sciences, or agricultural sciences. Moreover, they note that the 3-digit dataset is larger (than the 5-digit dataset) in Swepub and therefore yields more reliable results. However, Linköping University's library recommends using 5-level assignments.
+
+They use an algorithm to compare the text you submit with the subject classifications found in earlier Swepub records. If the text matches research output with a similar title, keywords, and/or abstract, the algorithm retrieves the SSIF subject classification from that record. It aggregates the scores for each subject classification based on all the records in which a match appears. Scores range from 0 to 1; with a higher score indicating a more reliable result.
+
+
+\clearpage
+
+\section{Swepub Classify API}
+\label{sec:SwepubClassifyAPI}
+There is an \gls{API} to access the service see \url{https://bibliometri.swepub.kb.se/api/v2/apidocs/?urls.primaryName=Classify%20API}.
+\begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={Example of using the API}, label=lst:classifierExample]
+curl -X 'POST' \
+  'https://bibliometri.swepub.kb.se/api/v2/classify/' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "abstract": "<p>Mobile networks are evolving into critical societal infrastructure, while the energy footprint, deployment cost, and resilience of the radio access network (RAN) are emerging as the most pressing design constraints of the path toward future generations of mobile networks. Modular network design combined with intelligent resource orchestration holds the solution for these emerging challenges. Cell-free massive multiple-input multiple-output (MIMO) relies on coherent joint transmission by densely distributed low-cost radio units (RUs) and offers fairness among user equipment (UEs). Its distributed nature provides the required modularity for the radio access part, but efficient deployment and network orchestration frameworks are necessary to harness this modularity. To address this gap, this thesis develops deployment and resource-orchestration frameworks for cell-free massive MIMO networks. The work is structured along three research directions.</p><p>The first direction addresses efficient radio deployment for cell-free massive MIMO networks. Ray-tracing-based propagation modeling at 28, 39, and 60 GHz characterizes the millimeter-wave channel under different geometries, frame materials, and passenger configurations. Building on this channel model, a joint RU placement and resource allocation framework is formulated as a mixed-integer optimization problem that minimizes the number of deployed RUs while guaranteeing UE rate requirements under access point cooperation and precoding schemes. Numerical results on an airplane-cabin scenario show an 80% reduction in the number of RUs compared to a line-of-sight-based baseline.</p><p>The second direction develops an end-to-end power-consumption model and joint orchestration of radio, fronthaul, and cloud-processing resources for cell-free massive MIMO deployed over an open-RAN architecture with both optical and wireless fronthaul. Scenario-sampling-based group-Lasso optimization for centralized precoding and a block-coordinate-descent method for distributed precoding jointly minimize the active number of antennas, radio units, processors, and fronthaul resources. The proposed orchestration achieves up to 70% end-to-end power savings over cloud-only, and 15% over radio-only orchestration. The results reveal that distributing antennas across the coverage area is structurally more energy-efficient than concentrating them at a few sites.</p><p>The third direction addresses survivability in cell-free massive MIMO and discusses resilient network design challenges. The analysis demonstrates that dense small-radio deployment is shown to be critical for simple connectivity during disasters, whereas cell-free massive MIMO also enables high capacity in the impacted region.</p>",
+  "classes": 5,
+  "keywords": "cell-free massive MIMO, energy efficiency, network resiliency, O-RAN, functional splits, wireless fronthaul, indoor dense spaces, access-point deployment, resource orchestration, ray tracing",
+  "level": 3,
+  "title": "Toward Green and Resilient Cell-Free Massive MIMO Networks: Radio Deployment Optimization and Resource Orchestration"
+}'
+\end{lstlisting}
+
+\begin{lstlisting}[language={json}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={Response body}, label=lst:classifierExampleResponseBody]
+{
+  "abstract": "<p>Mobile networks are evolving into critical societal infrastructure, while the energy footprint, deployment cost, and resilience of the radio access network (RAN) are emerging as the most pressing design constraints of the path toward future generations of mobile networks. Modular network design combined with intelligent resource orchestration holds the solution for these emerging challenges. Cell-free massive multiple-input multiple-output (MIMO) relies on coherent joint transmission by densely distributed low-cost radio units (RUs) and offers fairness among user equipment (UEs). Its distributed nature provides the required modularity for the radio access part, but efficient deployment and network orchestration frameworks are necessary to harness this modularity. To address this gap, this thesis develops deployment and resource-orchestration frameworks for cell-free massive MIMO networks. The work is structured along three research directions.</p><p>The first direction addresses efficient radio deployment for cell-free massive MIMO networks. Ray-tracing-based propagation modeling at 28, 39, and 60 GHz characterizes the millimeter-wave channel under different geometries, frame materials, and passenger configurations. Building on this channel model, a joint RU placement and resource allocation framework is formulated as a mixed-integer optimization problem that minimizes the number of deployed RUs while guaranteeing UE rate requirements under access point cooperation and precoding schemes. Numerical results on an airplane-cabin scenario show an 80\% reduction in the number of RUs compared to a line-of-sight-based baseline.</p><p>The second direction develops an end-to-end power-consumption model and joint orchestration of radio, fronthaul, and cloud-processing resources for cell-free massive MIMO deployed over an open-RAN architecture with both optical and wireless fronthaul. Scenario-sampling-based group-Lasso optimization for centralized precoding and a block-coordinate-descent method for distributed precoding jointly minimize the active number of antennas, radio units, processors, and fronthaul resources. The proposed orchestration achieves up to 70\% end-to-end power savings over cloud-only, and 15\% over radio-only orchestration. The results reveal that distributing antennas across the coverage area is structurally more energy-efficient than concentrating them at a few sites.</p><p>The third direction addresses survivability in cell-free massive MIMO and discusses resilient network design challenges. The analysis demonstrates that dense small-radio deployment is shown to be critical for simple connectivity during disasters, whereas cell-free massive MIMO also enables high capacity in the impacted region.</p>",
+  "status": "match",
+  "suggestions": [
+    {
+      "@id": "https://begrepp.uka.se/SSIF/202",
+      "@type": "Classification",
+      "_score": 1,
+      "broader": {
+        "@id": "https://begrepp.uka.se/SSIF/2",
+        "@type": "Classification",
+        "code": "2",
+        "inScheme": {
+          "@id": "https://begrepp.uka.se/SSIF"
+        },
+        "prefLabelByLang": {
+          "en": "Engineering and Technology",
+          "sv": "Teknik"
+        },
+        "topConceptOf": {
+          "@id": "https://begrepp.uka.se/SSIF"
+        }
+      },
+      "code": "202",
+      "inScheme": {
+        "@id": "https://begrepp.uka.se/SSIF"
+      },
+      "prefLabelByLang": {
+        "en": "Electrical Engineering, Electronic Engineering, Information Engineering",
+        "sv": "Elektroteknik och elektronik"
+      }
+    }
+  ]
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language={json}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={Response headers}, label=lst:classifierExampleResponseHeaders]
+access-control-allow-origin: https://bibliometri.swepub.kb.se 
+ connection: keep-alive 
+ content-encoding: gzip 
+ content-type: application/json 
+ date: Mon,30 Nov 2026 22:05:53 GMT 
+ server: nginx/1.14.1 
+ transfer-encoding: chunked 
+ vary: Origin 
+\end{lstlisting}
+
+
+For a 5 digit code:
+\begin{lstlisting}[language={json}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={Response body}, label=lst:classifierExampleResponseBodyFive]
+{
+  "abstract": "<p>Mobile networks are evolving into critical societal infrastructure, while the energy footprint, deployment cost, and resilience of the radio access network (RAN) are emerging as the most pressing design constraints of the path toward future generations of mobile networks. Modular network design combined with intelligent resource orchestration holds the solution for these emerging challenges. Cell-free massive multiple-input multiple-output (MIMO) relies on coherent joint transmission by densely distributed low-cost radio units (RUs) and offers fairness among user equipment (UEs). Its distributed nature provides the required modularity for the radio access part, but efficient deployment and network orchestration frameworks are necessary to harness this modularity. To address this gap, this thesis develops deployment and resource-orchestration frameworks for cell-free massive MIMO networks. The work is structured along three research directions.</p><p>The first direction addresses efficient radio deployment for cell-free massive MIMO networks. Ray-tracing-based propagation modeling at 28, 39, and 60 GHz characterizes the millimeter-wave channel under different geometries, frame materials, and passenger configurations. Building on this channel model, a joint RU placement and resource allocation framework is formulated as a mixed-integer optimization problem that minimizes the number of deployed RUs while guaranteeing UE rate requirements under access point cooperation and precoding schemes. Numerical results on an airplane-cabin scenario show an 80% reduction in the number of RUs compared to a line-of-sight-based baseline.</p><p>The second direction develops an end-to-end power-consumption model and joint orchestration of radio, fronthaul, and cloud-processing resources for cell-free massive MIMO deployed over an open-RAN architecture with both optical and wireless fronthaul. Scenario-sampling-based group-Lasso optimization for centralized precoding and a block-coordinate-descent method for distributed precoding jointly minimize the active number of antennas, radio units, processors, and fronthaul resources. The proposed orchestration achieves up to 70% end-to-end power savings over cloud-only, and 15% over radio-only orchestration. The results reveal that distributing antennas across the coverage area is structurally more energy-efficient than concentrating them at a few sites.</p><p>The third direction addresses survivability in cell-free massive MIMO and discusses resilient network design challenges. The analysis demonstrates that dense small-radio deployment is shown to be critical for simple connectivity during disasters, whereas cell-free massive MIMO also enables high capacity in the impacted region.</p>",
+  "status": "match",
+  "suggestions": [
+    {
+      "@id": "https://begrepp.uka.se/SSIF/20204",
+      "@type": "Classification",
+      "_score": 0.82,
+      "broader": {
+        "@id": "https://begrepp.uka.se/SSIF/202",
+        "@type": "Classification",
+        "broader": {
+          "@id": "https://begrepp.uka.se/SSIF/2",
+          "@type": "Classification",
+          "code": "2",
+          "inScheme": {
+            "@id": "https://begrepp.uka.se/SSIF"
+          },
+          "prefLabelByLang": {
+            "en": "Engineering and Technology",
+            "sv": "Teknik"
+          },
+          "topConceptOf": {
+            "@id": "https://begrepp.uka.se/SSIF"
+          }
+        },
+        "code": "202",
+        "inScheme": {
+          "@id": "https://begrepp.uka.se/SSIF"
+        },
+        "prefLabelByLang": {
+          "en": "Electrical Engineering, Electronic Engineering, Information Engineering",
+          "sv": "Elektroteknik och elektronik"
+        }
+      },
+      "code": "20204",
+      "inScheme": {
+        "@id": "https://begrepp.uka.se/SSIF"
+      },
+      "prefLabelByLang": {
+        "en": "Telecommunications",
+        "sv": "Telekommunikation"
+      }
+    },
+    {
+      "@id": "https://begrepp.uka.se/SSIF/20203",
+      "@type": "Classification",
+      "_score": 0.54,
+      "broader": {
+        "@id": "https://begrepp.uka.se/SSIF/202",
+        "@type": "Classification",
+        "broader": {
+          "@id": "https://begrepp.uka.se/SSIF/2",
+          "@type": "Classification",
+          "code": "2",
+          "inScheme": {
+            "@id": "https://begrepp.uka.se/SSIF"
+          },
+          "prefLabelByLang": {
+            "en": "Engineering and Technology",
+            "sv": "Teknik"
+          },
+          "topConceptOf": {
+            "@id": "https://begrepp.uka.se/SSIF"
+          }
+        },
+        "code": "202",
+        "inScheme": {
+          "@id": "https://begrepp.uka.se/SSIF"
+        },
+        "prefLabelByLang": {
+          "en": "Electrical Engineering, Electronic Engineering, Information Engineering",
+          "sv": "Elektroteknik och elektronik"
+        }
+      },
+      "code": "20203",
+      "inScheme": {
+        "@id": "https://begrepp.uka.se/SSIF"
+      },
+      "prefLabelByLang": {
+        "en": "Communication Systems",
+        "sv": "Kommunikationssystem"
+      }
+    }
+  ]
+}
+\end{lstlisting}
+\clearpage 
+\section{Methodology}
+\label{sec:Methodology}
+
+
+
+
+\subsection{Focus}
+\label{sec:focus}
+
+It is important to note that the primary focus of this study was restricted to the \textit{Standard for Swedish Classification of Research Subjects 2025}\cite{ssif2025}.
+
+\subsection{Scope Boundaries}
+\label{sec:scope_boundaries}
+
+Verifying the semantic validity of a national subject category assignment --- confirming whether the assignment recorded in \gls{DiVA} is correct --- is an entirely separate task that requires deep domain expertise. The verification of this semantic validity is assumed to be the responsibility of the thesis author, supervisors, internal reader, opponent, and grading committee.
+
+
+Based on publications from \gls{KTH} in \gls{DiVA} on 7 November 2026, the only SSIF codes that are unused are:
+\newlength{\codewidth}
+\settowidth{\codewidth}{\textbf{00000}}
+
+\begin{description}[
+    labelwidth=\codewidth,
+    labelsep=1em,
+    leftmargin=\dimexpr\codewidth+1em\relax,
+    align=right,
+    noitemsep
+]
+    \item[1] Natural sciences
+    \item[10214] Networked, Parallel and Distributed Computing
+    \item[10305] Astronomy, Astrophysics, and Cosmology
+    \item[10510] Palaeontology and Palaeoecology
+    \item[10613] Behavioural Sciences Biology
+    \item[20208] Computer Vision and learning System
+    \item[210] Nano-technology
+    \item[30114] Evolution and Developmental Genetics
+    \item[30118] Medical Biostatistics
+    \item[30226] Autoimmunity and Inflammation
+    \item[30227] Internal Medicine
+    \item[30228] Urology
+    \item[30229] Nephrology
+    \item[30230] Childbirth and Maternity care
+    \item[30313] Oral Health
+    \item[50405] Demography
+    \item[50910] Child and Youth Studies
+    \item[60203] General Literary studies
+    \item[60306] Aesthetics
+    \item[60418] Crafts
+\end{description}
+\clearpage
+\section{Case studies}
+
+\Needspace*{18\baselineskip}
+\begin{casestudySection}[Terminology drift and cross-branch polymer classification]
+\label{cs:TerminologyDriftPolymers}
+Consider the national subject category assignments recorded in \gls{DiVA} for \texttt{diva2:2015524} (\emph{\enquote{Cellulose Nanocrystals-stabilized Polyhydroxyurethane and Polyacrylate Latexes: Design, Functionalization, and Performance}}) compared against the suggestions returned by the Swepub Classify \gls{API} (\Cref{lst:t_100.json}):
+
+\begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={SSIF comparison for \texttt{diva2:2015524} (\fname{t\_100.json})}, label=lst:t_100.json]
+./compare_hsv_with_swepub_classify.py /tmp/SSIF/t_100.json
+Loaded 1 record(s) from /tmp/SSIF/t_100.json
+
+====================================================================================
+Record   : diva2:2015524 — Cellulose Nanocrystals-stabilized Polyhydroxyurethane and Polyacrylate Latexes: Design, Functionalization, and Performance
+hsv_eng  : ['Natural Sciences', 'Chemical Sciences', 'Natural Sciences', 'Chemical Sciences', 'Polymer Chemistry', 'Engineering and Technology', 'Materials Engineering', 'Composite Science and Engineering']
+
+[3-Digit SSIF Comparison]
+  DiVA (hsv_eng) : ['104 (Chemical Sciences)', '205 (Materials Engineering)']
+  Swepub API (L3): ['204 (Chemical Engineering) [score=0.66]', '104 (Chemical Sciences) [score=0.61]']
+  Matched (TP)   : ['104 (Chemical Sciences)']
+  Missed  (FN)   : ['205 (Materials Engineering)']
+  Extra   (FP)   : ['204 (Chemical Engineering)']
+
+[5-Digit SSIF Comparison]
+  DiVA (hsv_eng) : ['10406 (Polymer Chemistry)', '20502 (Composite Science and Engineering)']
+  Swepub API (L5): ['20403 (Polymer Technologies) [score=0.41]', '10406 (Polymer Chemistry) [score=0.35]', '10403 (Materials Chemistry) [score=0.11]']
+  Matched (TP)   : ['10406 (Polymer Chemistry)']
+  Missed  (FN)   : ['20502 (Composite Science and Engineering)']
+  Extra   (FP)   : ['10403 (Materials Chemistry)', '20403 (Polymer Technologies)']
+
+====================================================================================
+Summary across 1 record(s):
+  3-Digit Micro P / R / F1 :  50.0% /  50.0% /  50.0% (TP=1, FP=1, FN=1)
+  5-Digit Micro P / R / F1 :  33.3% /  50.0% /  40.0% (TP=1, FP=2, FN=1)
+\end{lstlisting}
+
+
+Three structural features stand out in this example:
+\begin{enumerate}
+  \item \textbf{Redundant Ancestor Path Expansion in \texttt{hsv\_eng}:} The \texttt{hsv\_eng} array contains eight elements—including duplicate broad ancestor entries (\enquote{Natural Sciences} and \enquote{Chemical Sciences} each appear twice)—because \gls{DiVA} serializes the full hierarchical ancestor path for every selected 5-digit subject (\num{10406} $\rightarrow$ \num{104} $\rightarrow$ \num{1} and \num{20502} $\rightarrow$ \num{205} $\rightarrow$ \num{2}) rather than storing only the leaf assignments.
+  
+  \item \textbf{Cross-Branch Ambiguity Across Polymer and Materials Categories:} Within the \gls{SSIF} taxonomy, polymer and composite research spans three distinct 3-digit branches: \textbf{\num{104} Chemical Sciences} (\num{10406} \emph{Polymer Chemistry}, \num{10403} \emph{Materials Chemistry}), \textbf{\num{204} Chemical Engineering} (\num{20403} \emph{Polymer Technologies}), and \textbf{\num{205} Materials Engineering} (\num{20502} \emph{Composite Science and Engineering}, \num{20504} \emph{Textile, Rubber and Polymeric Materials}). While the author selected \num{10406} and \num{20502}, the Swepub Classify \gls{API} recovered \num{10406} (\num{0.35}) alongside \num{20403} (\num{0.41}) and \num{10403} (\num{0.11}), reflecting how closely related polymer and composite research is distributed across multiple \gls{SSIF} subtrees in historical Swedish records.
+  
+  \item \textbf{Historical Terminology Drift Across Taxonomy Revisions:} Because Swepub's nearest-neighbor classifier retrieves codes from historical Swepub records, evolving boundaries between \emph{Polymer Chemistry} (\num{10406}), \emph{Polymer Technologies} (\num{20403}), and \emph{Textile, Rubber and Polymeric Materials} (\num{20504}) across the HSV, UKÄ/SCB, and \gls{SSIF} 2025 revisions naturally split probability mass across sibling branches, lowering strict exact-code $F_1$ (\qty{50.0}{\percent} at 3-digit; \qty{40.0}{\percent} at 5-digit) even when all suggested categories are domain-plausible.
+\end{enumerate}
+\end{casestudySection}
+
+\Needspace*{18\baselineskip}
+\begin{takeaway}[Taxonomy Overlap and Historical Drift Reduce Exact-Match $F_1$]
+In interdisciplinary areas such as polymer and composite science, the \gls{SSIF} taxonomy distributes closely related topics across multiple branches (\eg \num{10406} \emph{Polymer Chemistry}, \num{20403} \emph{Polymer Technologies}, \num{20502} \emph{Composite Science and Engineering}, and \num{20504} \emph{Textile, Rubber and Polymeric Materials}). Because the Swepub Classify \gls{API} relies on historical Swepub assignments that span multiple taxonomy revisions, exact-code evaluation penalizes semantically valid cross-branch predictions; benchmarking automated classifiers should therefore account for both ancestor-path deduplication in \gls{DiVA} exports and semantic proximity across related \gls{SSIF} subtrees.
+\end{takeaway}
+
+\Needspace*{18\baselineskip}
+\begin{casestudySection}[Swepub fails to find any 5-digit SSIF categories]
+\label{cs:SwepubFailsToFindFivelevelCategories}
+Consider the national subject category assignments recorded in \gls{DiVA} for \texttt{diva2:2062158} (\emph{\enquote{Analysing the effect of tree canopy and urban form on urban surface heat using street IR imagery}}) compared with the Swepub Classify \gls{API} (\Cref{lst:t_10.json}) returning no 5-digit suggestions:
+\begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={SSIF comparison for \texttt{diva2:2062158} (\fname{t\_10.json})}, label=lst:t_10.json]
+./compare_hsv_with_swepub_classify.py /tmp/SSIF/t_10.json
+Loaded 1 record(s) from /tmp/SSIF/t_10.json
+
+====================================================================================
+Record   : diva2:2062158 — Analysing the effect of tree canopy and urban form on urban surface heat using street IR imagery
+hsv_eng  : ['Natural Sciences', 'Earth and Related Environmental Sciences', 'Environmental Sciences']
+
+[3-Digit SSIF Comparison]
+  DiVA (hsv_eng) : ['105 (Earth and Related Environmental Sciences)']
+  Swepub API (L3): ['105 (Earth and Related Environmental Sciences) [score=0.94]', '207 (Environmental Engineering) [score=0.12]']
+  Matched (TP)   : ['105 (Earth and Related Environmental Sciences)']
+  Missed  (FN)   : []
+  Extra   (FP)   : ['207 (Environmental Engineering)']
+
+[5-Digit SSIF Comparison]
+  DiVA (hsv_eng) : ['10502 (Environmental Sciences)']
+  Swepub API (L5): []
+  Matched (TP)   : []
+  Missed  (FN)   : ['10502 (Environmental Sciences)']
+  Extra   (FP)   : []
+
+====================================================================================
+Summary across 1 record(s):
+  3-Digit Micro P / R / F1 :  50.0% / 100.0% /  66.7% (TP=1, FP=1, FN=0)
+  5-Digit Micro P / R / F1 :   0.0% /   0.0% /   0.0% (TP=0, FP=0, FN=1)
+\end{lstlisting}
+
+Two methodological observations emerge from \texttt{diva2:2062158}:
+\begin{enumerate}
+  \item \textbf{High-Confidence 3-Digit Match Paired with Complete 5-Digit Abstention:} At the 3-digit level (\texttt{level=3}), the Swepub Classify \gls{API} confidently recovers \textbf{\num{105} Earth and Related Environmental Sciences} with a score of \num{0.94} (alongside a low-scoring secondary suggestion of \num{207} \emph{Environmental Engineering} at \num{0.12}), achieving \qty{100.0}{\percent} recall against the author's assignment (\num{10502} $\rightarrow$ \num{105}). At the 5-digit level (\texttt{level=5}), however, the \gls{API} returns an empty suggestion list (\texttt{[]}), resulting in \qty{0.0}{\percent} recall and $F_1$.
+  
+  \item \textbf{Empirical Confirmation of Swepub's 3-Digit versus 5-Digit Corpus Asymmetry:} This divergence directly illustrates Swepub's documentation warning that its 3-digit training index is substantially larger and denser than its 5-digit index—particularly outside clinical medicine and core natural sciences --- whereas institutional guidelines encourage authors to assign 5-digit codes. When a thesis combines interdisciplinary urban morphology, drive-by sensing, and spatial machine learning (\texttt{XGBoost}, \texttt{GPBoost}), nearest-neighbor retrieval succeeds at the 3-digit group level (\num{105}) but fails to reach the similarity threshold required for a 5-digit leaf code (\num{10502}).
+\end{enumerate}
+\end{casestudySection}
+
+\Needspace*{18\baselineskip}
+\begin{takeaway}[Querying Both 3-Digit and 5-Digit Levels Prevents False Abstentions]
+Because the Swepub Classify \gls{API} is backed by a much larger training corpus at the 3-digit \gls{SSIF} level than at the 5-digit level, requesting only \texttt{level=5} can yield empty suggestion sets (\texttt{[]}) even for theses whose 3-digit subject group (\eg \num{105} \emph{Earth and Related Environmental Sciences} at $\text{score} = \num{0.94}$) is unambiguously identified. Auditing and suggestion workflows should therefore query \texttt{level=3} as a fallback whenever \texttt{level=5} abstains, and apply a minimum score threshold (\eg $\ge \num{0.25}$) to filter weak secondary hits such as \num{207} (\num{0.12}).
+\end{takeaway}
+
+\Needspace*{18\baselineskip}
+\begin{casestudySection}[Swepub recovers the author's label alongside closely related methodology and domain categories]
+\label{cs:somematchsSomemisses}
+Consider the national subject category assignments recorded in \gls{DiVA} for \texttt{diva2:2008471} (\emph{\enquote{3D discrete-continuum simulation of differential settlement in ballasted railway transition zones}}) compared against the suggestions returned by the Swepub Classify \gls{API} (\Cref{lst:t_1.json}):
+\begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={SSIF comparison for \texttt{diva2:2008471} (\fname{t\_1.json})}, label=lst:t_1.json]
+./compare_hsv_with_swepub_classify.py /tmp/SSIF/t_1.json
+Loaded 1 record(s) from /tmp/SSIF/t_1.json
+
+====================================================================================
+Record   : diva2:2008471 — 3D discrete-continuum simulation of differential settlement in ballasted railway transition zones
+hsv_eng  : ['Engineering and Technology', 'Civil Engineering', 'Geotechnical Engineering and Engineering Geology']
+
+[3-Digit SSIF Comparison]
+  DiVA (hsv_eng) : ['201 (Civil Engineering)']
+  Swepub API (L3): ['201 (Civil Engineering) [score=0.80]', '203 (Mechanical Engineering) [score=0.48]']
+  Matched (TP)   : ['201 (Civil Engineering)']
+  Missed  (FN)   : []
+  Extra   (FP)   : ['203 (Mechanical Engineering)']
+
+[5-Digit SSIF Comparison]
+  DiVA (hsv_eng) : ['20106 (Geotechnical Engineering and Engineering Geology)']
+  Swepub API (L5): ['20301 (Applied Mechanics) [score=0.24]', '20106 (Geotechnical Engineering and Engineering Geology) [score=0.23]', '20104 (Infrastructure Engineering) [score=0.21]']
+  Matched (TP)   : ['20106 (Geotechnical Engineering and Engineering Geology)']
+  Missed  (FN)   : []
+  Extra   (FP)   : ['20104 (Infrastructure Engineering)', '20301 (Applied Mechanics)']
+
+====================================================================================
+Summary across 1 record(s):
+  3-Digit Micro P / R / F1 :  50.0% / 100.0% /  66.7% (TP=1, FP=1, FN=0)
+  5-Digit Micro P / R / F1 :  33.3% / 100.0% /  50.0% (TP=1, FP=2, FN=0)
+\end{lstlisting}
+
+Three observations stand out in \texttt{diva2:2008471}:
+\begin{enumerate}
+  \item \textbf{\qty{100.0}{\percent} Recall at Both Levels:} Notice first that the Swepub Classify \gls{API} actually \emph{recovers} the author's assigned category at both granularities (\texttt{Missed (FN): []}), achieving \qty{100.0}{\percent} recall at both the 3-digit level (\textbf{\num{201} Civil Engineering}, $\text{score} = \num{0.80}$) and the 5-digit level (\textbf{\num{20106} Geotechnical Engineering and Engineering Geology}, $\text{score} = \num{0.23}$). The lower precision (\qty{50.0}{\percent} at 3-digit; \qty{33.3}{\percent} at 5-digit) arises not from missing the author's code, but from additional domain-relevant suggestions returned alongside it.
+  
+  \item \textbf{Method-Driven versus Application-Driven Classification:} Because the thesis develops a hybrid 3D Discrete Element Method (DEM), Finite Difference Method (FDM), and Finite Element Method (FEM) framework to model vehicle--track dynamic interaction and railway track settlement, Swepub's nearest-neighbor classifier surfaces both the \emph{computational mechanics methodology} (\textbf{\num{203} Mechanical Engineering} at \num{0.48}; \textbf{\num{20301} Applied Mechanics} at \num{0.24}) and the \emph{civil infrastructure application domain} (\textbf{\num{20106} Geotechnical Engineering and Engineering Geology} at \num{0.23}; \textbf{\num{20104} Infrastructure Engineering} at \num{0.21}). Indeed, \num{20301} (\num{0.24}), \num{20106} (\num{0.23}), and \num{20104} (\num{0.21}) are virtually tied at the 5-digit level.
+\end{enumerate}
+\end{casestudySection}
+
+\Needspace*{18\baselineskip}
+\begin{takeaway}[Multi-Faceted Engineering Theses Span Both Methodological and Application Subtrees]
+When an engineering thesis combines computational mechanics (\eg DEM--FDM--FEM simulation) with a specific civil infrastructure problem (\eg ballasted railway transition zones), the Swepub Classify \gls{API} frequently recovers the author's single chosen category (\num{20106} \emph{Geotechnical Engineering and Engineering Geology}) at \qty{100}{\percent} recall while assigning nearly identical confidence scores to complementary methodological (\num{20301} \emph{Applied Mechanics}) and sibling application (\num{20104} \emph{Infrastructure Engineering}) codes. Counting all unchosen top-$k$ suggestions as false positives therefore \emph{understates} classifier validity when authors record only one primary leaf category.
+\end{takeaway}
+
+\Needspace*{18\baselineskip}
+\begin{casestudySection}[Application-domain keyword shift between 3-digit and 5-digit \gls{SSIF} predictions]
+\label{cs:ApplicationDomainShiftFoodScience}
+Consider the national subject category assignments recorded in \gls{DiVA} for \texttt{diva2:2092646} (\emph{\enquote{Characterization of Plastic Additives and Recycled Plastics: Analytical methods for additives and quality assessment of food contact materials containing post-consumer plastics}}) compared against the suggestions returned by the Swepub Classify \gls{API} (\Cref{lst:t_101.json}):
+
+\begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={SSIF comparison for \texttt{diva2:2092646} (\fname{t\_101.json})}, label=lst:t_101.json]
+./compare_hsv_with_swepub_classify.py /tmp/SSIF/t_101.json
+Loaded 1 record(s) from /tmp/SSIF/t_101.json
+
+====================================================================================
+Record   : diva2:2092646 — Characterization of Plastic Additives and Recycled Plastics: Analytical methods for additives and quality assessment of food contact materials containing post-consumer plastics
+hsv_eng  : ['Natural Sciences', 'Chemical Sciences', 'Analytical Chemistry', 'Natural Sciences', 'Chemical Sciences', 'Polymer Chemistry']
+
+[3-Digit SSIF Comparison]
+  DiVA (hsv_eng) : ['104 (Chemical Sciences)']
+  Swepub API (L3): ['104 (Chemical Sciences) [score=0.48]', '204 (Chemical Engineering) [score=0.16]', '205 (Materials Engineering) [score=0.12]']
+  Matched (TP)   : ['104 (Chemical Sciences)']
+  Missed  (FN)   : []
+  Extra   (FP)   : ['204 (Chemical Engineering)', '205 (Materials Engineering)']
+
+[5-Digit SSIF Comparison]
+  DiVA (hsv_eng) : ['10401 (Analytical Chemistry)', '10406 (Polymer Chemistry)']
+  Swepub API (L5): ['40103 (Food Science) [score=0.13]']
+  Matched (TP)   : []
+  Missed  (FN)   : ['10401 (Analytical Chemistry)', '10406 (Polymer Chemistry)']
+  Extra   (FP)   : ['40103 (Food Science)']
+
+====================================================================================
+Summary across 1 record(s):
+  3-Digit Micro P / R / F1 :  33.3% / 100.0% /  50.0% (TP=1, FP=2, FN=0)
+  5-Digit Micro P / R / F1 :   0.0% /   0.0% /   0.0% (TP=0, FP=1, FN=2)
+\end{lstlisting}
+
+Three structural and algorithmic behaviors are visible in \texttt{diva2:2092646}:
+\begin{enumerate}
+  \item \textbf{Within-Group Multi-Label Collapse at the 3-Digit Level:} In \gls{DiVA}, the author selected two sibling 5-digit subjects within the same 3-digit subject group: \textbf{\num{10401} Analytical Chemistry} and \textbf{\num{10406} Polymer Chemistry} (both under \textbf{\num{104} Chemical Sciences}). Because \gls{DiVA} serializes the full ancestor path for each leaf entry, \texttt{hsv\_eng} repeats \enquote{Natural Sciences} and \enquote{Chemical Sciences} twice. When projected to the 3-digit level, both leaf codes collapse to \num{104}, where the Swepub Classify \gls{API} achieves \qty{100.0}{\percent} recall ($\text{score} = \num{0.48}$), accompanied by low-scoring engineering neighbors (\num{204} \emph{Chemical Engineering} at \num{0.16} and \num{205} \emph{Materials Engineering} at \num{0.12}).
+  
+  \item \textbf{Cross-Domain Jump at the 5-Digit Level (\num{104} $\rightarrow$ \num{40103}):} At \texttt{level=5}, the \gls{API} fails to recover either \num{10401} or \num{10406} (\qty{0.0}{\percent} recall) and instead returns a single low-confidence suggestion from a completely different 1-digit research area: \textbf{\num{40103} Food Science} ($\text{score} = \num{0.13}$, under \textbf{\num{4} Agricultural and Veterinary sciences}). Because the thesis investigates safety assessment, migration tests, and decontamination efficiency of recycled polyethylene terephthalate (PET) used in \emph{food contact materials} (FCM), lexical overlap on \enquote{food contact materials} and \enquote{food simulants} pulls the sparse 5-digit nearest-neighbor matcher toward \num{40103}, even though the thesis's disciplinary core is mass spectrometry and polymer chemistry.
+  
+  \item \textbf{Hierarchical Consistency Check as an Automated Guardrail:} Notice that the 5-digit suggestion (\num{40103}) is not a child of any 3-digit suggestion returned for the same record (\num{104}, \num{204}, \num{205}). Enforcing hierarchical consistency---requiring 5-digit suggestions to fall under a high-scoring 3-digit parent (or filtering predictions below a score floor such as \num{0.20}) --- immediately suppresses spurious cross-domain 5-digit predictions like \num{40103} (\num{0.13}).
+\end{enumerate}
+\end{casestudySection}
+
+\Needspace*{18\baselineskip}
+\begin{takeaway}[Enforcing Hierarchical Consistency and Score Thresholds Prevents Cross-Domain 5-Digit Drift]
+When a chemistry or engineering thesis addresses a specific application setting --- such as food contact materials --- sparse 5-digit nearest-neighbor retrieval in the Swepub Classify \gls{API} can jump across top-level \gls{SSIF} branches (\eg returning \num{40103} \emph{Food Science} at $\text{score} = \num{0.13}$ despite confidently identifying \num{104} \emph{Chemical Sciences} at $\text{score} = \num{0.48}$ at the 3-digit level). Automated classification pipelines should therefore cross-check 5-digit suggestions against their 3-digit parent predictions and discard low-confidence leaf suggestions whose 3-digit ancestor is absent.
+\end{takeaway}
+
+\Needspace*{18\baselineskip}
+\begin{casestudySection}[Hyphenation variant resolution via \texttt{hsv\_swe} fallback and missing 3-digit \num{210} prediction (\texttt{diva2:1940503})]
+\label{cs:NanotechnologyHyphenationMismatch}
+Consider the national subject category assignments recorded in \gls{DiVA} for \texttt{diva2:1940503} (\emph{\enquote{X-ray ptychography with multiple beams}}) compared against the suggestions returned by the Swepub Classify \gls{API} (\Cref{lst:t_576.json}) after enabling hyphen-folded normalization and fallback to \texttt{hsv\_swe}:
+
+\begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={SSIF comparison for \texttt{diva2:1940503} (\fname{t\_576.json}) with \texttt{hsv\_swe} fallback}, label=lst:t_576.json]
+./compare_hsv_with_swepub_classify.py /tmp/SSIF/t_576.json
+Loaded 1 record(s) from /tmp/SSIF/t_576.json
+
+====================================================================================
+Record   : diva2:1940503 — X-ray ptychography with multiple beams
+hsv_eng  : ['Natural Sciences', 'Physical Sciences', 'Atom and Molecular Physics and Optics', 'Engineering and Technology', 'Nanotechnology']
+Fallback : ['Nanotechnology -> Nanoteknik (210)']
+
+[3-Digit SSIF Comparison]
+  DiVA (SSIF)    : ['103 (Physical Sciences)', '210 (Nano-technology)']
+  Swepub API (L3): ['103 (Physical Sciences) [score=1.00]']
+  Matched (TP)   : ['103 (Physical Sciences)']
+  Missed  (FN)   : ['210 (Nano-technology)']
+  Extra   (FP)   : []
+
+[5-Digit SSIF Comparison]
+  DiVA (SSIF)    : ['10302 (Atom and Molecular Physics and Optics)']
+  Swepub API (L5): ['10302 (Atom and Molecular Physics and Optics) [score=1.00]', '10301 (Subatomic Physics) [score=0.12]']
+  Matched (TP)   : ['10302 (Atom and Molecular Physics and Optics)']
+  Missed  (FN)   : []
+  Extra   (FP)   : ['10301 (Subatomic Physics)']
+
+====================================================================================
+Summary across 1 record(s):
+  3-Digit Micro P / R / F1 : 100.0% /  50.0% /  66.7% (TP=1, FP=0, FN=1)
+  5-Digit Micro P / R / F1 :  50.0% / 100.0% /  66.7% (TP=1, FP=1, FN=0)
+\end{lstlisting}
+
+Four important observations emerge from \texttt{diva2:1940503}:
+\begin{enumerate}
+  \item \textbf{Orthographic Variant Resolution (\num{210} \emph{Nano-technology}):} In \gls{DiVA}, the author selected both a 5-digit leaf subject (\textbf{\num{10302} Atom and Molecular Physics and Optics}) and a 3-digit subject group without a 5-digit child (\enquote{\texttt{Nanotechnology}}). Because the canonical English \gls{SSIF} table in \Cref{lst:SSIFcodes} spells code \num{210} with a hyphen as \enquote{\texttt{Nano-technology}} (while \num{21099} is unhyphenated as \enquote{\texttt{Other Nanotechnology}}), strict string matching initially dropped \num{210} from the ground-truth set. Folding hyphens during normalization and falling back to \texttt{hsv\_swe} (\enquote{\texttt{Nanoteknik}} $\rightarrow$ \num{210}) recovers both 3-digit assignments (\num{103} and \num{210}). Notably, \num{210} (\emph{Nano-technology}) was among the \num{20} \gls{SSIF} codes listed earlier as unused at the 3-digit level in \gls{KTH}'s \gls{DiVA} publication records on \num{7} November \num{2026}, illustrating how English hyphenation differences can obscure valid 3-digit assignments.
+  
+  \item \textbf{Why Swepub Misses \num{210} at Level 3 Despite Nanofabrication Content:} Once \num{210} is properly included in \texttt{DiVA (SSIF)}, the Swepub Classify \gls{API} achieves \qty{100.0}{\percent} precision on \textbf{\num{103} Physical Sciences} ($\text{score} = \num{1.00}$), but misses \textbf{\num{210} Nano-technology} ($\text{recall} = \qty{50.0}{\percent}$, $F_1 = \qty{66.7}{\percent}$). Although the abstract explicitly discusses nanofabrication, \qty{50}{\kV} electron-beam lithography, and gold nanocrystal clusters, historical Swedish theses using those methods are predominantly indexed under \num{103} (\emph{Physical Sciences}) rather than the sparsely populated 3-digit group \num{210}, so nearest-neighbor retrieval concentrates all probability mass on \num{103}.
+  
+    \item \textbf{Maximum-Confidence (\num{1.00}) Leaf Recovery and Low-Score Sibling Tail at Level 5:} At \texttt{level=5}, the \gls{API} recovers \textbf{\num{10302} Atom and Molecular Physics and Optics} with the maximum score of \num{1.00} (\qty{100.0}{\percent} recall), followed by a weak sibling suggestion, \textbf{\num{10301} Subatomic Physics} ($\text{score} = \num{0.12}$), triggered by shared X-ray beamline and accelerator terminology. Applying a score threshold ($\ge \num{0.20}$) filters out \num{10301} and raises 5-digit precision and $F_1$ from \qty{50.0}{\percent} and \qty{66.7}{\percent} to \qty{100.0}{\percent}.
+
+  \item \textbf{Selecting an Appropriate 5-Digit Leaf Code (\num{21099} \emph{Other Nanotechnology}):} Based on the abstract, \num{21099} (\emph{Other Nanotechnology} / \foreignlanguage{swedish}{Annan nanoteknik}) is a good 5-digit \gls{SSIF} fit, since the nanotechnology component of the thesis is nanofabrication of X-ray focusing optics --- specifically developing a \qty{50}{\kV} electron-beam lithography process on chemically semi-amplified resist to fabricate stacked, motorized Fresnel zone plates (FZPs) for multi-beam coherent diffraction imaging. Because \gls{SSIF} group \num{210} (\emph{Nano-technology}) provides specific 5-digit leaves only for \emph{Electronic Applications} (\num{21002}), \emph{Material Science} (\num{21003}), \emph{Energy Applications} (\num{21004}), and \emph{Life Science and Medicine} (\num{21005}), optical/instrumentation nanofabrication does not belong to any of those four application leaves and thus should default to \num{21099} (\emph{Other Nanotechnology}). In practice, assigning \num{10302} (\emph{Atom and Molecular Physics and Optics}) together with \num{21099} (\emph{Other Nanotechnology}) satisfies Linköping University Library's recommendation to use 5-digit leaf codes while capturing both the X-ray optics physics and the \mbox{e-beam} nanofabrication of Fresnel zone plates.
+\end{enumerate}
+\end{casestudySection}
+
+\Needspace*{18\baselineskip}
+\begin{takeaway}[Normalize Hyphenation, Cross-Check \texttt{hsv\_swe}, and Account for Sparse 3-Digit Groups]
+Canonical English \gls{SSIF} strings contain hyphenation variants such as \enquote{\texttt{Nano-technology}} (\num{210}) that differ from the unhyphenated \enquote{\texttt{Nanotechnology}} exported in \gls{DiVA}'s \texttt{hsv\_eng} field. Folding hyphens and falling back to \texttt{hsv\_swe} (\enquote{\texttt{Nanoteknik}} $\rightarrow$ \num{210}) prevents silent drops in ground-truth extraction, while revealing that sparsely populated 3-digit groups like \num{210} are systematically \emph{under-predicted} by nearest-neighbor classifiers in favor of denser neighboring branches such as \num{103} (\emph{Physical Sciences}).
+\end{takeaway}
+
+\Needspace*{18\baselineskip}
+\begin{casestudySection}[Catch-all leaf assignment (\num{10399}) versus specific optics classification (\num{10302}) (\texttt{diva2:1956420})]
+\label{cs:CatchAllPhysicsVsOptics}
+Consider the national subject category assignments recorded in \gls{DiVA} for \texttt{diva2:1956420} (\emph{\enquote{Single-Photon LIDAR Exploiting Pulsed, Continuous, and Chaotic Illumination}}) compared against the suggestions returned by the Swepub Classify \gls{API} (\Cref{lst:t_561.json}):
+
+\begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={SSIF comparison for \texttt{diva2:1956420} (\fname{t\_561.json})}, label=lst:t_561.json]
+./compare_hsv_with_swepub_classify.py /tmp/SSIF/t_561.json
+Loaded 1 record(s) from /tmp/SSIF/t_561.json
+
+====================================================================================
+Record   : diva2:1956420 — Single-Photon LIDAR Exploiting Pulsed, Continuous, and Chaotic Illumination
+hsv_eng  : ['Natural Sciences', 'Physical Sciences', 'Other Physics Topics']
+
+[3-Digit SSIF Comparison]
+  DiVA (SSIF)    : ['103 (Physical Sciences)']
+  Swepub API (L3): ['103 (Physical Sciences) [score=0.82]']
+  Matched (TP)   : ['103 (Physical Sciences)']
+  Missed  (FN)   : []
+  Extra   (FP)   : []
+
+[5-Digit SSIF Comparison]
+  DiVA (SSIF)    : ['10399 (Other Physics Topics)']
+  Swepub API (L5): ['10302 (Atom and Molecular Physics and Optics) [score=0.54]']
+  Matched (TP)   : []
+  Missed  (FN)   : ['10399 (Other Physics Topics)']
+  Extra   (FP)   : ['10302 (Atom and Molecular Physics and Optics)']
+
+====================================================================================
+Summary across 1 record(s):
+  3-Digit Micro P / R / F1 : 100.0% / 100.0% / 100.0% (TP=1, FP=0, FN=0)
+  5-Digit Micro P / R / F1 :   0.0% /   0.0% /   0.0% (TP=0, FP=1, FN=1)
+\end{lstlisting}
+
+Three observations stand out in \texttt{diva2:1956420}:
+\begin{enumerate}
+  \item \textbf{Exact 3-Digit Agreement Paired with \qty{0.0}{\percent} 5-Digit Exact-Match $F_1$:} At \texttt{level=3}, the Swepub Classify \gls{API} recovers \textbf{\num{103} Physical Sciences} ($\text{score} = \num{0.82}$) with \qty{100.0}{\percent} precision, recall, and $F_1$. At \texttt{level=5}, however, the author recorded the residual catch-all code \textbf{\num{10399} Other Physics Topics} (\foreignlanguage{swedish}{Annan fysik}), whereas the \gls{API} predicts \textbf{\num{10302} Atom and Molecular Physics and Optics} ($\text{score} = \num{0.54}$), yielding \qty{0.0}{\percent} exact-match $F_1$ despite both codes sharing the same 3-digit parent (\num{103}).
+  
+  \item \textbf{Automated Classifier More Specific Than the Author's Residual (\texttt{xxx99}) Choice:} As described in the abstract, the thesis examines optical probe signal generation, optical systems, single-photon detectors (SNSPDs), time-of-flight (ToF), frequency-modulated continuous-wave (FMCW), and bunched chaotic light sources for LIDAR. Within the \gls{SSIF} group \num{103}, optics and photonics reside explicitly under \textbf{\num{10302} Atom and Molecular Physics and Optics} (\foreignlanguage{swedish}{Atom- och molekylfysik och optik}). Here, the Swepub Classify \gls{API} identifies the specific disciplinary leaf (\num{10302}) that the author bypassed in favor of the generic \num{10399} (\emph{Other Physics Topics}) bucket.
+  
+  \item \textbf{Asymmetric Interpretation of Residual (\texttt{xxx99}) Mismatches in Auditing:} Unlike \texttt{diva2:1940503} --- where \num{21099} (\emph{Other Nanotechnology}) is genuinely needed because no optics leaf exists under \num{210} --- the use of \num{10399} in \texttt{diva2:1956420} represents an avoidable fallback to an \enquote{Other} category when a dedicated leaf (\num{10302}) exists. In automated quality-control workflows, cases where the classifier proposes a high-confidence specific leaf (\eg \num{10302} at \num{0.54}) while the record contains a sibling \texttt{xxx99} code (\num{10399}) are prime candidates for recommending a more precise 5-digit assignment rather than counting the classifier as erroneous.
+\end{enumerate}
+\end{casestudySection}
+
+\Needspace*{18\baselineskip}
+\begin{takeaway}[Treat Sibling \texttt{xxx99} Disagreements as Metadata-Refinement Opportunities]
+When an author assigns a residual catch-all leaf (\eg \num{10399} \emph{Other Physics Topics}) and the Swepub Classify \gls{API} returns a specific sibling leaf under the same 3-digit group (\eg \num{10302} \emph{Atom and Molecular Physics and Optics} at $\text{score} = \num{0.54}$), the discrepancy often reflects author \emph{under-specification} rather than classifier error. Quality-assurance tools should flag \texttt{xxx99} assignments paired with high-confidence sibling leaf suggestions so authors and librarians can replace generic \enquote{Other} codes with precise \gls{SSIF} categories.
+\end{takeaway}
+
+\Needspace*{18\baselineskip}
+\begin{casestudySection}[Complete 3-digit abstention paired with an unrelated 5-digit catch-all prediction (\texttt{diva2:2036969})]
+\label{cs:L3AbstentionWithSpuriousL5}
+Consider the national subject category assignments recorded in \gls{DiVA} for \texttt{diva2:2036969} (\emph{\enquote{Process concepts and techno-economic analysis for multi-greenhouse gas mitigation of methane, nitrous oxide, and carbon dioxide}}) compared against the suggestions returned by the Swepub Classify \gls{API} (\Cref{lst:t_156.json}):
+
+\begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={SSIF comparison for \texttt{diva2:2036969} (\fname{t\_156.json})}, label=lst:t_156.json]
+./compare_hsv_with_swepub_classify.py /tmp/SSIF/t_156.json
+Loaded 1 record(s) from /tmp/SSIF/t_156.json
+
+====================================================================================
+Record   : diva2:2036969 — Process concepts and techno‑economic analysis for multi-greenhouse gas mitigation of methane, nitrous oxide, and carbon dioxide
+hsv_eng  : ['Engineering and Technology', 'Chemical Engineering']
+
+[3-Digit SSIF Comparison]
+  DiVA (SSIF)    : ['204 (Chemical Engineering)']
+  Swepub API (L3): []
+  Matched (TP)   : []
+  Missed  (FN)   : ['204 (Chemical Engineering)']
+  Extra   (FP)   : []
+
+[5-Digit SSIF Comparison]
+  DiVA (SSIF)    : []
+  Swepub API (L5): ['20299 (Other Electrical Engineering, Electronic Engineering, Information Engineering) [score=0.14]']
+  Matched (TP)   : []
+  Missed  (FN)   : []
+  Extra   (FP)   : ['20299 (Other Electrical Engineering, Electronic Engineering, Information Engineering)']
+
+====================================================================================
+Summary across 1 record(s):
+  3-Digit Micro P / R / F1 :   0.0% /   0.0% /   0.0% (TP=0, FP=0, FN=1)
+  5-Digit Micro P / R / F1 :   0.0% /   0.0% /   0.0% (TP=0, FP=1, FN=0)
+\end{lstlisting}
+
+Four noteworthy patterns emerge from \texttt{diva2:2036969}:
+\begin{enumerate}
+  \item \textbf{Coarse Author Assignment Stopping at the 3-Digit Level:} In \gls{DiVA}, the author recorded only the 1-digit area (\textbf{\num{2} Engineering and Technology}) and the 3-digit subject group (\textbf{\num{204} Chemical Engineering}), omitting any 5-digit leaf subject. Yet the abstract explicitly describes catalytic conversion of methane ($\text{CH}_4$) and nitrous oxide ($\text{N}_2\text{O}$) coupled with carbon dioxide ($\text{CO}_2$) capture --- topics that map directly onto \textbf{\num{20405} Catalytic Processes} (\foreignlanguage{swedish}{Katalytiska processer}) and \textbf{\num{20406} Separation Processes} (\foreignlanguage{swedish}{Separationsprocesser}).
+  
+  \item \textbf{Complete 3-Digit Abstention Despite Clear Chemical Engineering Vocabulary:} At \texttt{level=3}, the Swepub Classify \gls{API} returns an empty list (\texttt{[]}), missing \num{204} (\emph{Chemical Engineering}) entirely (\qty{0.0}{\percent} recall). Because the abstract blends chemical process engineering with agricultural emission sources, techno-economic cost modeling, and developing-country policy measures, the nearest-neighbor similarity score falls below the \gls{API}'s internal threshold at the 3-digit level.
+  
+  \item \textbf{Spurious Cross-Branch 5-Digit Catch-All Suggestion (\num{20299}):} Paradoxically, while \texttt{level=3} abstains, \texttt{level=5} returns a single low-confidence residual category from an unrelated engineering branch: \textbf{\num{20299} Other Electrical Engineering, Electronic Engineering, Information Engineering} ($\text{score} = \num{0.14}$). This noise match is likely triggered by isolated cost-driver terms such as \enquote{electricity} and \enquote{renewable electricity} in the abstract. Because its 3-digit parent (\num{202}) is absent from the \texttt{level=3} output and its score (\num{0.14}) is very low, both a hierarchical parent check and a minimum score floor ($\ge \num{0.20}$) immediately reject \num{20299}.
+  
+  \item \textbf{Non-Breaking Hyphen (\texttt{U+2011}) in the Title:} Notice that the title in \fname{t\_156.json} contains a Unicode non-breaking hyphen (\texttt{U+2011}) in \enquote{techno‑economic} alongside standard ASCII hyphens (\texttt{U+002D}) in \enquote{multi-greenhouse} and \enquote{non-CO$_2$}. Normalizing Unicode dash characters to standard ASCII hyphens (or folding them during text preprocessing) avoids split-token artifacts in downstream lexical and \LaTeX{} pipelines.
+\end{enumerate}
+\end{casestudySection}
+
+\Needspace*{18\baselineskip}
+\begin{takeaway}[Reject Low-Score 5-Digit Catch-Alls (\texttt{xxx99}) When the 3-Digit Classifier Abstains]
+When an interdisciplinary thesis combines process engineering with techno-economic and policy analysis, the Swepub Classify \gls{API} may abstain at \texttt{level=3} (\texttt{[]}) while emitting a low-confidence, cross-branch \texttt{xxx99} residual code at \texttt{level=5} (\eg \num{20299} at $\text{score} = \num{0.14}$). Automated suggestion pipelines should never surface a 5-digit \texttt{xxx99} fallback when \texttt{level=3} abstains, and should prompt authors who stop at a 3-digit group (\eg \num{204} \emph{Chemical Engineering}) to select appropriate 5-digit leaves (\eg \num{20405} \emph{Catalytic Processes} and \num{20406} \emph{Separation Processes}).
+\end{takeaway}
+\clearpage
+
+\section{Statistics from comparing DiVA and Swepub SSIFs}
+
+In this section, we examine statistics from the comparison of all third-cycle theses from 2025 to 7 November 2026 ($N = 576$). For the detail per publication data see \Cref{tab:ssif_swepub_comparison}.
+
+\subsection{Statistical Summary Across All \num{576} Records}
+\label{sec:ssif_statistical_summary}
+
+Across the full evaluation corpus of $N = \num{576}$ \gls{DiVA} records (\fname{t\_1.json} through \fname{t\_576.json}), hyphen-folded normalization combined with fallback to \texttt{hsv\_swe} resolved \qty{100.0}{\percent} of all recorded subject strings (\num{0} unmapped labels across all \num{576} files, including \num{23} records rescued by \texttt{hsv\_swe} fallback and \num{44} records containing duplicated ancestor paths in \texttt{hsv\_eng}). However, not every record carries granular codes in \gls{DiVA}: \num{561} records (\qty{97.4}{\percent}) include at least one 3-digit \gls{SSIF} subject group (while \num{15} records, or \qty{2.6}{\percent}, stop at the 1-digit area level), and \num{473} records (\qty{82.1}{\percent}) include at least one 5-digit \gls{SSIF} leaf subject (while \num{103} records, or \qty{17.9}{\percent}, lack 5-digit assignments).
+
+
+\Cref{tab:ssif_swepub_stats} summarizes the classification agreement between \gls{DiVA} author-assigned \gls{SSIF} codes and the Swepub Classify \gls{API} at both the 3-digit ($N_{\text{active}} = \num{561}$) and 5-digit ($N_{\text{active}} = \num{473}$) granularities across three minimum confidence-score thresholds ($\text{score} > \num{0.00}$, $\ge \num{0.20}$, and $\ge \num{0.50}$). A per-document comparison is given in \Cref{appendix:perDocument}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Statistical comparison of DiVA SSIF assignments and Swepub Classify API suggestions]{Statistical comparison of \glsentryshort{DiVA} \glsentryshort{SSIF} assignments and Swepub Classify \glsentryshort{API} suggestions across $N = \num{576}$ records at 3-digit ($N_{\text{active}} = \num{561}$) and 5-digit ($N_{\text{active}} = \num{473}$) granularities}
+  \label{tab:ssif_swepub_stats}
+  \begin{tabular}{@{}l *{6}{S[table-format=3.3]}}
+    \toprule
+    & \multicolumn{3}{c}{\textbf{3-Digit \gls{SSIF} ($N_{\text{active}} = \num{561}$)}} & \multicolumn{3}{c}{\textbf{5-Digit \gls{SSIF} ($N_{\text{active}} = \num{473}$)}} \\
+    \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+    \textbf{Metric} & {\textbf{All ($>\num{0.00}$)}} & {\textbf{$\ge \num{0.20}$}} & {\textbf{$\ge \num{0.50}$}} & {\textbf{All ($>\num{0.00}$)}} & {\textbf{$\ge \num{0.20}$}} & {\textbf{$\ge \num{0.50}$}} \\
+    \midrule
+    True Positives (TP)            & 569 & 505 & 377 & 369 & 296 & 177 \\
+    False Positives (FP)           & 496 & 294 & 106 & 493 & 248 & 63 \\
+    False Negatives (FN)           & 119 & 183 & 311 & 273 & 346 & 465 \\
+    \midrule
+    Micro Precision (\unit{\percent}) & 53.4 & 63.2 & 78.1 & 42.8 & 54.4 & 73.8 \\
+    Micro Recall (\unit{\percent})    & 82.7 & 73.4 & 54.8 & 57.5 & 46.1 & 27.6 \\
+    Micro $F_1$ (\unit{\percent})     & 64.9 & 67.9 & 64.4 & 49.1 & 49.9 & 40.1 \\
+    \midrule
+    Top-1 in \gls{DiVA} Set (\unit{\percent}) & 74.0 & 73.1 & 63.3 & 55.6 & 50.1 & 35.9 \\
+    Any Overlap (\unit{\percent})             & 90.9 & 83.2 & 65.8 & 69.1 & 58.4 & 36.8 \\
+    Full Recall (\unit{\percent})             & 82.2 & 73.4 & 56.5 & 55.8 & 44.8 & 29.6 \\
+    Exact Set Match (\unit{\percent})         & 33.5 & 46.7 & 51.3 & 21.4 & 28.3 & 27.7 \\
+    Abstention Rate (\unit{\percent})         & 0.5  & 3.6  & 21.4 & 5.7  & 20.1 & 53.3 \\
+    Mean Jaccard Similarity                   & 0.596 & 0.639 & 0.583 & 0.416 & 0.414 & 0.315 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Four quantitative conclusions follow from \Cref{tab:ssif_swepub_stats} and the record-level diagnostics:
+\begin{enumerate}
+  \item \textbf{High 3-Digit Recall vs.\ Granular 5-Digit Drop-Off:} Without score filtering, the Swepub Classify \gls{API} achieves \qty{82.7}{\percent} micro recall and \qty{90.9}{\percent} any-overlap (\num{510}/\num{561} active records) at the 3-digit level, with the top-ranked suggestion matching a \gls{DiVA} assignment in \qty{74.0}{\percent} (\num{415}/\num{561}) of cases and abstaining on only \num{3} records (\qty{0.5}{\percent}). At the 5-digit level, micro recall drops to \qty{57.5}{\percent} (\qty{69.1}{\percent} any-overlap; \qty{55.6}{\percent} Top-1 agreement) and raw abstentions rise tenfold to \num{27} records (\qty{5.7}{\percent}), empirically confirming Swepub's documentation regarding sparser 5-digit training coverage.
+  
+  \item \textbf{Cardinality Asymmetry Suppresses Unfiltered Precision:} Authors typically record a single 3-digit group (\num{465}/\num{561} active records have $|\text{DiVA}_{3}| = \num{1}$; mean \num{1.23}) and a single 5-digit leaf (\num{363}/\num{473} active records have $|\text{DiVA}_{5}| = \num{1}$; mean \num{1.36}), whereas the \gls{API} returns an average of \num{1.90} suggestions at \texttt{level=3} and \num{1.82} suggestions at \texttt{level=5}. Consequently, \num{201} records exhibit \qty{100}{\percent} 5-digit recall accompanied by one or more extra sibling/neighbor suggestions, depressing unfiltered exact-set match to \qty{33.5}{\percent} (3-digit) and \qty{21.4}{\percent} (5-digit).
+  
+  \item \textbf{Optimal Confidence Threshold Around $\text{score} \ge \num{0.20}$:} Filtering weak tail suggestions at $\text{score} \ge \num{0.20}$ maximizes micro $F_1$ at both granularities---\qty{67.9}{\percent} at 3-digit (Mean Jaccard \num{0.639}, exact match rising from \qty{33.5}{\percent} to \qty{46.7}{\percent}) and \qty{49.9}{\percent} at 5-digit (exact match rising from \qty{21.4}{\percent} to \qty{28.3}{\percent})---while keeping 3-digit abstention low (\qty{3.6}{\percent}). Raising the threshold to $\ge \num{0.50}$ increases precision to \qty{78.1}{\percent} (3-digit) and \qty{73.8}{\percent} (5-digit), but causes abstention to jump to \qty{21.4}{\percent} and \qty{53.3}{\percent}, respectively.
+  
+  \item \textbf{Distribution of Divergence Modes and Automated Enrichment Potential:} Among the \num{576} records, \num{64} exhibit sibling 5-digit mismatches within the same 3-digit group, \num{48} show complete 3-digit disagreement, \num{34} exhibit cross-domain 1-digit jumps at \texttt{level=5}, \num{21} show cross-branch 3-digit shifts at \texttt{level=5}, and \num{21} match at \texttt{level=3} while abstaining at \texttt{level=5}. Conversely, on records lacking granular \gls{DiVA} assignments, the \gls{API} proposes 3-digit candidates for all \num{15} records missing 3-digit codes (\num{14} at $\ge \num{0.20}$) and 5-digit candidates for \num{91} of the \num{103} records missing 5-digit codes (\num{78} at $\ge \num{0.20}$), demonstrating substantial utility for semi-automated metadata enrichment when gated by hierarchical consistency and score thresholds.
+\end{enumerate}
+\clearpage
+
+\section{Use your tools to help you, but use them carefully}
+\label{sec:tools}
+
+
+\begin{takeaway}
+
+\end{takeaway}
+
+\clearpage
+
+\section{Limitations}
+\label{sec:limitations}
+
+No attempt has been made to evaluate issues of feedback when using the Swepub Classify \gls{API}
+(see \Cref{sec:SwepubClassifyAPI}) as the \gls{KTH} theses are likely to already be in Swepub's set of documents. However, the fact that the \gls{API}'s responses to queries when given the title, keywords, and abstract of a document that is likely to have been in Swepub's collection did not always return the author's categories hints that exact matching is not being prioritized (or perhaps that author-assigned categories are not prioritized). This remains for future study.
+\clearpage
+
+\section{Conclusions}
+\label{sec:Conclusions}
+Similar to assigning \glspl{SDG} via \ glspl {{LLM}}, the labeling is better than random, but precision, recall, and $F_1$ are not as high as might be desired --- as it this method is being used by Swepub, we might interpret it as \emph{sufficient}.
+
+
+
+
+\clearpage
+\section{Recommendations}
+\label{sec:recommendations}
+This section presents recommendations based on observations from this study to improve the quality of national subject category assignment and quality control processes.
+
+\subsection{For Authors and Doctoral Candidates (How to assign SSIF categories)}
+
+\begin{recommendation}[Assign the most specific SSIF categories, ideally with 5-digit codes]
+\label{rec:authorsTask}
+
+\end{recommendation}
+\begin{takeaway}
+
+\end{takeaway}
+
+
+
+\subsection{For Tool Developers, Supervisors, and Evaluators (Verification \& Auditing)}
+
+\begin{recommendation}[yyyy]
+\label{rec:yyyy}
+
+\end{recommendation}
+
+\begin{takeaway}
+
+\end{takeaway}
+
+
+\subsection{For University Leadership, Libraries, Repositories, and Production (Infrastructure)}
+
+\begin{recommendation}[zzzz]
+\label{rec:zzzz}
+
+\end{recommendation}
+
+\begin{takeaway}
+
+\end{takeaway}
+
+
+
+\clearpage
+\phantomsection % Directs hyperref to anchor exactly here
+% Align the text expansion of the glossary entries
+\newglossarystyle{mylong}{%
+  \setglossarystyle{long}%
+  \renewenvironment{theglossary}%
+     {\begin{longtable}[l]{@{}p{\dimexpr 2cm-\tabcolsep}p{0.8\hsize}}}% <-- change the value here
+     {\end{longtable}}%
+ }
+
+\addcontentsline{toc}{section}{List of Acronyms and Abbreviations}
+
+\printglossary[style=mylong, type=\acronymtype, title={List of Acronyms and Abbreviations}]
+\clearpage
+\renewcommand{\bibname}{References}
+
+\printbibliography[heading=bibintoc, title={References}]      
+
+\clearpage
+\appendix
+
+\section{SSIF 2025 codes and their English and Swedish descriptions}
+\label{appendix:SSIF205codes}
+\begin{lstlisting}[language={Python},  breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={SSIF codes and subjects},label=lst:SSIFcodes]
+SSIF_code_to_strings = {
+    1: {"eng": "Natural sciences", "swe": "Naturvetenskap"},
+    101: {"eng": "Mathematical sciences", "swe": "Matematik"},
+    10101: {"eng": "Mathematical Analysis", "swe": "Matematisk analys"},
+    10102: {"eng": "Geometry", "swe": "Geometri"},
+    10103: {"eng": "Algebra and Logic", "swe": "Algebra och logik"},
+    10104: {"eng": "Discrete Mathematics", "swe": "Diskret matematik"},
+    10105: {"eng": "Computational Mathematics", "swe": "Beräkningsmatematik"},
+    10106: {"eng": "Probability Theory and Statistics", "swe": "Sannolikhetsteori och statistik"},
+    10199: {"eng": "Other Mathematics", "swe": "Annan matematik"},
+    102: {"eng": "Computer and Information Sciences", "swe": "Data- och informationsvetenskap (Datateknik)"},
+    10201: {"eng": "Computer Sciences", "swe": "Datavetenskap (datalogi)"},
+    10202: {"eng": "Information Systems", "swe": "Systemvetenskap, informationssystem och informatik"},
+    10203: {"eng": "Bioinformatics (Computational Biology)", "swe": "Bioinformatik (beräkningsbiologi)"},
+    10204: {"eng": "Human Computer Interaction", "swe": "Människa-datorinteraktion (interaktionsdesign)"},
+    10205: {"eng": "Software Engineering", "swe": "Programvaruteknik"},
+    10206: {"eng": "Computer Engineering", "swe": "Datorteknik"},
+    10207: {"eng": "Computer graphics and computer vision", "swe": "Datorgrafik och datorseende"},
+    10208: {"eng": "Natural Language Processing", "swe": "Språkbehandling och datorlingvistik"},
+    10210: {"eng": "Artificial Intelligence", "swe": "Artificiell intelligens"},
+    10211: {"eng": "Security, Privacy and Cryptography", "swe": "Säkerhet, integritet och kryptologi"},
+    10212: {"eng": "Algorithms", "swe": "Algoritmer"},
+    10213: {"eng": "Formal Methods", "swe": "Formella metoder"},
+    10214: {"eng": "Networked, Parallel and Distributed Computing", "swe": "Nätverks-, parallell- och distribuerad beräkning"},
+    10299: {"eng": "Other Computer and Information Science", "swe": "Annan data- och informationsvetenskap"},
+    103: {"eng": "Physical Sciences", "swe": "Fysik"},
+    10301: {"eng": "Subatomic Physics", "swe": "Subatomär fysik"},
+    10302: {"eng": "Atom and Molecular Physics and Optics", "swe": "Atom- och molekylfysik och optik"},
+    10303: {"eng": "Fusion, Plasma and Space Physics", "swe": "Fusion, plasma och rymdfysik"},
+    10304: {"eng": "Condensed Matter Physics", "swe": "Den kondenserade materiens fysik"},
+    10305: {"eng": "Astronomy, Astrophysics, and Cosmology", "swe": "Astronomi, astrofysik och kosmologi"},
+    10307: {"eng": "Biophysics", "swe": "Biofysik"},
+    10308: {"eng": "Statistical physics and complex systems", "swe": "Statistisk fysik och komplexa system"},
+    10399: {"eng": "Other Physics Topics", "swe": "Annan fysik"},
+    104: {"eng": "Chemical Sciences", "swe": "Kemi"},
+    10401: {"eng": "Analytical Chemistry", "swe": "Analytisk kemi"},
+    10402: {"eng": "Physical Chemistry", "swe": "Fysikalisk kemi"},
+    10403: {"eng": "Materials Chemistry", "swe": "Materialkemi"},
+    10404: {"eng": "Inorganic Chemistry", "swe": "Oorganisk kemi"},
+    10405: {"eng": "Organic Chemistry", "swe": "Organisk kemi"},
+    10406: {"eng": "Polymer Chemistry", "swe": "Polymerkemi"},
+    10407: {"eng": "Theoretical Chemistry", "swe": "Teoretisk kemi"},
+    10408: {"eng": "Biochemistry", "swe": "Biokemi"},
+    10499: {"eng": "Other Chemistry Topics", "swe": "Annan kemi"},
+    105: {"eng": "Earth and Related Environmental Sciences", "swe": "Geovetenskap och relaterad miljövetenskap"},
+    10501: {"eng": "Climate Science", "swe": "Klimatvetenskap"},
+    10502: {"eng": "Environmental Sciences", "swe": "Miljövetenskap"},
+    10503: {"eng": "Multidisciplinary Geosciences", "swe": "Multidisciplinär geovetenskap"},
+    10504: {"eng": "Geology", "swe": "Geologi"},
+    10505: {"eng": "Geophysics", "swe": "Geofysik"},
+    10506: {"eng": "Geochemistry", "swe": "Geokemi"},
+    10507: {"eng": "Physical Geography", "swe": "Naturgeografi"},
+    10508: {"eng": "Meteorology and Atmospheric Sciences", "swe": "Meteorologi och atmosfärsvetenskap"},
+    10509: {"eng": "Oceanography, Hydrology and Water Resources", "swe": "Oceanografi, hydrologi och vattenresurser"},
+    10510: {"eng": "Palaeontology and Palaeoecology", "swe": "Paleontologi och paleoekologi"},
+    10599: {"eng": "Other Earth Sciences", "swe": "Annan geovetenskap"},
+    106: {"eng": "Biological Sciences", "swe": "Biologi"},
+    10601: {"eng": "Structural Biology", "swe": "Strukturbiologi"},
+    10604: {"eng": "Cell Biology", "swe": "Cellbiologi"},
+    10605: {"eng": "Immunology", "swe": "Immunologi"},
+    10606: {"eng": "Microbiology", "swe": "Mikrobiologi"},
+    10607: {"eng": "Botany", "swe": "Botanik"},
+    10608: {"eng": "Zoology", "swe": "Zoologi"},
+    10609: {"eng": "Genetics and Genomics", "swe": "Genetik och genomik"},
+    10610: {"eng": "Bioinformatics and Computational Biology", "swe": "Bioinformatik och beräkningsbiologi"},
+    10611: {"eng": "Ecology", "swe": "Ekologi"},
+    10612: {"eng": "Biological Systematics", "swe": "Biologisk systematik"},
+    10613: {"eng": "Behavioural Sciences Biology", "swe": "Etologi"},
+    10614: {"eng": "Developmental Biology", "swe": "Utvecklingsbiologi"},
+    10615: {"eng": "Evolutionary Biology", "swe": "Evolutionsbiologi"},
+    10616: {"eng": "Molecular Biology", "swe": "Molekylärbiologi"},
+    10699: {"eng": "Other Biological Topics", "swe": "Annan biologi"},
+    107: {"eng": "Other Natural Sciences", "swe": "Annan naturvetenskap"},
+    10799: {"eng": "Other Natural Sciences", "swe": "Annan naturvetenskap"},
+    2: {"eng": "Engineering and Technology", "swe": "Teknik"},
+    201: {"eng": "Civil Engineering", "swe": "Samhällsbyggnadsteknik"},
+    20101: {"eng": "Architectural Engineering", "swe": "Arkitekturteknik"},
+    20102: {"eng": "Construction Management", "swe": "Byggprocess och förvaltning"},
+    20103: {"eng": "Building Technologies", "swe": "Husbyggnad"},
+    20104: {"eng": "Infrastructure Engineering", "swe": "Infrastrukturteknik"},
+    20105: {"eng": "Transport Systems and Logistics", "swe": "Transportteknik och logistik"},
+    20106: {"eng": "Geotechnical Engineering and Engineering Geology", "swe": "Geoteknik och teknisk geologi"},
+    20107: {"eng": "Water Engineering", "swe": "Vattenteknik"},
+    20109: {"eng": "Structural Engineering", "swe": "Byggkonstruktion"},
+    20110: {"eng": "Building materials", "swe": "Byggnadsmaterial"},
+    20199: {"eng": "Other Civil Engineering", "swe": "Annan samhällsbyggnadsteknik"},
+    202: {"eng": "Electrical Engineering, Electronic Engineering, Information Engineering", "swe": "Elektroteknik och elektronik"},
+    20201: {"eng": "Robotics and automation", "swe": "Robotik och automation"},
+    20202: {"eng": "Control Engineering", "swe": "Reglerteknik"},
+    20203: {"eng": "Communication Systems", "swe": "Kommunikationssystem"},
+    20204: {"eng": "Telecommunications", "swe": "Telekommunikation"},
+    20205: {"eng": "Signal Processing", "swe": "Signalbehandling"},
+    20206: {"eng": "Computer Systems", "swe": "Datorsystem"},
+    20207: {"eng": "Embedded Systems", "swe": "Inbäddad systemteknik"},
+    20208: {"eng": "Computer Vision and learning System", "swe": "Datorseende och lärande system"},
+    20209: {"eng": "Power Systems and Components", "swe": "Elkraftsystem och -komponenter"},
+    20299: {"eng": "Other Electrical Engineering, Electronic Engineering, Information Engineering", "swe": "Annan elektroteknik och elektronik"},
+    203: {"eng": "Mechanical Engineering", "swe": "Maskinteknik"},
+    20301: {"eng": "Applied Mechanics", "swe": "Teknisk mekanik"},
+    20302: {"eng": "Vehicle and Aerospace Engineering", "swe": "Farkost och rymdteknik"},
+    20304: {"eng": "Energy Engineering", "swe": "Energiteknik"},
+    20305: {"eng": "Reliability and Maintenance", "swe": "Tillförlitlighets- och kvalitetsteknik"},
+    20306: {"eng": "Fluid Mechanics", "swe": "Strömningsmekanik"},
+    20307: {"eng": "Production Engineering, Human Work Science and Ergonomics", "swe": "Produktionsteknik, arbetsvetenskap och ergonomi"},
+    20309: {"eng": "Solid and Structural Mechanics", "swe": "Solid- och strukturmekanik"},
+    20310: {"eng": "Industrial engineering and management", "swe": "Industriell ekonomi"},
+    20399: {"eng": "Other Mechanical Engineering", "swe": "Annan maskinteknik"},
+    204: {"eng": "Chemical Engineering", "swe": "Kemiteknik"},
+    20402: {"eng": "Surface- and Corrosion Engineering", "swe": "Yt- och korrosionsteknik"},
+    20403: {"eng": "Polymer Technologies", "swe": "Polymerteknologi"},
+    20405: {"eng": "Catalytic Processes", "swe": "Katalytiska processer"},
+    20406: {"eng": "Separation Processes", "swe": "Separationsprocesser"},
+    20407: {"eng": "Circular Food Process Technologies", "swe": "Livsmedelsprocessteknik"},
+    20499: {"eng": "Other Chemical Engineering", "swe": "Annan kemiteknik"},
+    205: {"eng": "Materials Engineering", "swe": "Materialteknik"},
+    20501: {"eng": "Ceramics and Powder Metallurgical Materials", "swe": "Keramiska och pulvermetallurgiska material"},
+    20502: {"eng": "Composite Science and Engineering", "swe": "Kompositmaterial och kompositteknik"},
+    20503: {"eng": "Paper, Pulp and Fiber Technology", "swe": "Pappers-, massa- och fiberteknik"},
+    20504: {"eng": "Textile, Rubber and Polymeric Materials", "swe": "Textil-, gummi- och polymermaterial"},
+    20505: {"eng": "Manufacturing, Surface and Joining Technology", "swe": "Bearbetnings-, yt- och fogningsteknik"},
+    20506: {"eng": "Metallurgy and Metallic Materials", "swe": "Metallurgi och metalliska material"},
+    20599: {"eng": "Other Materials Engineering", "swe": "Annan materialteknik"},
+    206: {"eng": "Medical Engineering", "swe": "Medicinteknik"},
+    20601: {"eng": "Medical Laboratory Technologies", "swe": "Medicinsk laboratorieteknik"},
+    20602: {"eng": "Medical Materials", "swe": "Medicinsk materialteknik"},
+    20603: {"eng": "Medical Imaging", "swe": "Medicinsk bildvetenskap"},
+    20604: {"eng": "Medical Instrumentation", "swe": "Medicinsk instrumentering"},
+    20605: {"eng": "Medical Modelling and Simulation", "swe": "Medicinsk modellering och simulering"},
+    20606: {"eng": "Medical Informatics Engineering", "swe": "Medicinteknisk informatik"},
+    20699: {"eng": "Other Medical Engineering", "swe": "Annan medicinteknik"},
+    207: {"eng": "Environmental Engineering", "swe": "Naturresursteknik"},
+    20702: {"eng": "Energy Systems", "swe": "Energisystem"},
+    20703: {"eng": "Earth Observation", "swe": "Jordobservationsteknik"},
+    20704: {"eng": "Mineral and Mine Engineering", "swe": "Mineral- och gruvteknik"},
+    20705: {"eng": "Marine Engineering", "swe": "Marinteknik"},
+    20707: {"eng": "Environmental Management", "swe": "Miljöteknik och miljöledning"},
+    20799: {"eng": "Other Environmental Engineering", "swe": "Annan naturresursteknik"},
+    208: {"eng": "Environmental Biotechnology", "swe": "Miljöbioteknik"},
+    20801: {"eng": "Bioremediation", "swe": "Biosanering"},
+    20802: {"eng": "Diagnostic Biotechnology", "swe": "Diagnostisk bioteknologi"},
+    20803: {"eng": "Water Treatment", "swe": "Vattenbehandlingsbioteknik"},
+    20899: {"eng": "Other Environmental Biotechnology", "swe": "Annan miljöbioteknik"},
+    209: {"eng": "Industrial Biotechnology", "swe": "Industriell bioteknik"},
+    20901: {"eng": "Bioprocess Technology", "swe": "Bioprocessteknik"},
+    20902: {"eng": "Biochemicals", "swe": "Biokemikalier"},
+    20903: {"eng": "Bio Materials", "swe": "Biomaterial"},
+    20904: {"eng": "Bioenergy", "swe": "Bioenergi"},
+    20905: {"eng": "Pharmaceutical and Medical Biotechnology", "swe": "Läkemedel- och medicinsk processbioteknik"},
+    20906: {"eng": "Biocatalysis and Enzyme Technology", "swe": "Biokatalys och enzymteknik"},
+    20909: {"eng": "Food Biotechnology", "swe": "Livsmedelsbioteknik"},
+    20999: {"eng": "Other Industrial Biotechnology", "swe": "Annan industriell bioteknik"},
+    210: {"eng": "Nano-technology", "swe": "Nanoteknik"},
+    21002: {"eng": "Nanotechnology for Electronic Applications", "swe": "Nanoteknisk elektronik"},
+    21003: {"eng": "Nanotechnology for Material Science", "swe": "Nanoteknisk materialvetenskap"},
+    21004: {"eng": "Nanotechnology for Energy Applications", "swe": "Nanotekniska energitillämpningar"},
+    21005: {"eng": "Nanotechnology for/in Life Science and Medicine", "swe": "Nanotekniska livsvetenskaper och medicin"},
+    21099: {"eng": "Other Nanotechnology", "swe": "Annan nanoteknik"},
+    211: {"eng": "Other Engineering and Technologies", "swe": "Annan teknik"},
+    21199: {"eng": "Other Engineering and Technologies", "swe": "Annan teknik"},
+    3: {"eng": "Medical and Health Sciences", "swe": "Medicin och hälsovetenskap"},
+    301: {"eng": "Basic Medicine", "swe": "Medicinska och farmaceutiska grundvetenskaper"},
+    30101: {"eng": "Pharmaceutical Sciences", "swe": "Farmaceutiska vetenskaper"},
+    30102: {"eng": "Pharmacology and Toxicology", "swe": "Farmakologi och toxikologi"},
+    30103: {"eng": "Medicinal Chemistry", "swe": "Läkemedelskemi"},
+    30104: {"eng": "Social and Clinical Pharmacy", "swe": "Samhällsfarmaci och klinisk farmaci"},
+    30105: {"eng": "Neurosciences", "swe": "Neurovetenskaper"},
+    30106: {"eng": "Physiology and Anatomy", "swe": "Fysiologi och anatomi"},
+    30107: {"eng": "Medical Genetics and Genomics", "swe": "Medicinsk genetik och genomik"},
+    30108: {"eng": "Cell and Molecular Biology", "swe": "Cell- och molekylärbiologi"},
+    30109: {"eng": "Microbiology in the Medical Area", "swe": "Mikrobiologi inom det medicinska området"},
+    30110: {"eng": "Immunology in the Medical Area", "swe": "Immunologi inom det medicinska området"},
+    30111: {"eng": "Medical Life Sciences", "swe": "Medicinska biovetenskaper"},
+    30112: {"eng": "Basic Cancer Research", "swe": "Basal cancerforskning"},
+    30113: {"eng": "Medical Bioinformatics and Systems Biology", "swe": "Medicinsk bioinformatik och systembiologi"},
+    30114: {"eng": "Evolution and Developmental Genetics", "swe": "Evolution och utvecklingsgenetik"},
+    30115: {"eng": "Medical Epigenetics and Epigenomics", "swe": "Medicinsk epigenetik och epigenomik"},
+    30116: {"eng": "Epidemiology", "swe": "Epidemiologi"},
+    30117: {"eng": "Medical Informatics", "swe": "Medicinsk informatik"},
+    30118: {"eng": "Medical Biostatistics", "swe": "Medicinsk biostatistik"},
+    30199: {"eng": "Other Basic Medicine", "swe": "Andra medicinska och farmaceutiska grundvetenskaper"},
+    302: {"eng": "Clinical Medicine", "swe": "Klinisk medicin"},
+    30201: {"eng": "Anesthesiology and Intensive Care", "swe": "Anestesi och intensivvård"},
+    30202: {"eng": "Hematology", "swe": "Hematologi"},
+    30203: {"eng": "Cancer and Oncology", "swe": "Cancer och onkologi"},
+    30204: {"eng": "Dermatology and Venereal Diseases", "swe": "Dermatologi och venereologi"},
+    30205: {"eng": "Endocrinology and Diabetes", "swe": "Endokrinologi och diabetes"},
+    30206: {"eng": "Cardiology and Cardiovascular Disease", "swe": "Kardiologi och kardiovaskulära sjukdomar"},
+    30207: {"eng": "Neurology", "swe": "Neurologi"},
+    30208: {"eng": "Radiology and Medical Imaging", "swe": "Radiologi och bildbehandling"},
+    30209: {"eng": "Infectious Medicine", "swe": "Infektionsmedicin"},
+    30211: {"eng": "Orthopaedics", "swe": "Ortopedi"},
+    30212: {"eng": "Surgery", "swe": "Kirurgi"},
+    30213: {"eng": "Gastroenterology and Hepatology", "swe": "Gastroenterologi and hepatologi"},
+    30215: {"eng": "Psychiatry", "swe": "Psykiatri"},
+    30216: {"eng": "Odontology", "swe": "Odontologi"},
+    30217: {"eng": "Ophthalmology", "swe": "Oftalmologi"},
+    30218: {"eng": "Oto-rhino-laryngology", "swe": "Oto-rhino-laryngologi"},
+    30219: {"eng": "Respiratory Medicine and Allergy", "swe": "Lungmedicin och allergi"},
+    30220: {"eng": "Gynaecology, Obstetrics and Reproductive Medicine", "swe": "Gynekologi, obstetrik och reproduktionsmedicin"},
+    30221: {"eng": "Pediatrics", "swe": "Pediatrik"},
+    30222: {"eng": "Geriatrics", "swe": "Geriatrik"},
+    30223: {"eng": "Clinical Laboratory Medicine", "swe": "Klinisk laboratoriemedicin"},
+    30224: {"eng": "General Medicine", "swe": "Allmänmedicin"},
+    30225: {"eng": "Rheumatology", "swe": "Reumatologi"},
+    30226: {"eng": "Autoimmunity and Inflammation", "swe": "Autoimmunitet och inflamation"},
+    30227: {"eng": "Internal Medicine", "swe": "Internmedicin"},
+    30228: {"eng": "Urology", "swe": "Urologi"},
+    30229: {"eng": "Nephrology", "swe": "Njurmedicin"},
+    30230: {"eng": "Childbirth and Maternity care", "swe": "Förlossnings- och mödravård"},
+    30299: {"eng": "Other Clinical Medicine", "swe": "Annan klinisk medicin"},
+    303: {"eng": "Health Sciences", "swe": "Hälsovetenskap"},
+    30301: {"eng": "Health Care Service and Management, Health Policy and Services and Health Economy", "swe": "Hälso- och sjukvårdsorganisation, hälsopolitik och hälsoekonomi"},
+    30303: {"eng": "Occupational Health and Environmental Health", "swe": "Arbetsmedicin och miljömedicin"},
+    30304: {"eng": "Nutrition and Dietetics", "swe": "Näringslära och dietkunskap"},
+    30305: {"eng": "Nursing", "swe": "Omvårdnad"},
+    30306: {"eng": "Occupational Therapy", "swe": "Arbetsterapi"},
+    30307: {"eng": "Physiotherapy", "swe": "Fysioterapi"},
+    30308: {"eng": "Sport and Fitness Sciences", "swe": "Idrottsvetenskap och fitness"},
+    30309: {"eng": "Drug Abuse and Addiction", "swe": "Beroendelära och missbruk"},
+    30310: {"eng": "Medical Ethics", "swe": "Medicinsk etik"},
+    30311: {"eng": "Public Health, Global Health and Social Medicine", "swe": "Folkhälsovetenskap, global hälsa och socialmedicin"},
+    30312: {"eng": "Palliative Medicine and Palliative Care", "swe": "Palliativ medicin och palliativ vård"},
+    30313: {"eng": "Oral Health", "swe": "Oral hälsa"},
+    30314: {"eng": "Rehabilitation Medicine", "swe": "Rehabiliteringsmedicin"},
+    30399: {"eng": "Other Health Sciences", "swe": "Annan hälsovetenskap"},
+    304: {"eng": "Medical Biotechnology", "swe": "Medicinsk bioteknologi"},
+    30401: {"eng": "Medical Biotechnology (Focus on Cell Biology (incl. Stem Cell Biology), Molecular Biology, Microbiology, Biochemistry or Biopharmacy)", "swe": "Medicinsk bioteknologi (Inriktn. mot cellbiologi (inkl. stamcellsbiologi), molekylärbiologi, mikrobiologi, biokemi eller biofarmaci)"},
+    30402: {"eng": "Biomedical Laboratory Science/Technology", "swe": "Biomedicinsk laboratorievetenskap/teknologi"},
+    30403: {"eng": "Biomaterials Science", "swe": "Biomaterialvetenskap"},
+    30499: {"eng": "Other Medical Biotechnology", "swe": "Annan medicinsk bioteknologi"},
+    305: {"eng": "Other Medical and Health Sciences", "swe": "Annan medicin och hälsovetenskap"},
+    30501: {"eng": "Forensic Science", "swe": "Rättsmedicin"},
+    30502: {"eng": "Gerontology, specialising in Medical and Health Sciences", "swe": "Gerontologi, medicinsk/hälsovetenskaplig inriktning"},
+    30599: {"eng": "Other Medical and Health Sciences not elsewhere specified", "swe": "Övrig annan medicin och hälsovetenskap"},
+    4: {"eng": "Agricultural and Veterinary sciences", "swe": "Lantbruksvetenskap och veterinärmedicin"},
+    401: {"eng": "Agriculture, Forestry and Fisheries", "swe": "Jordbruk, skogsbruk och fiske"},
+    40101: {"eng": "Agricultural Science", "swe": "Jordbruksvetenskap"},
+    40102: {"eng": "Horticulture", "swe": "Trädgårdsvetenskap/hortikultur"},
+    40103: {"eng": "Food Science", "swe": "Livsmedelsvetenskap"},
+    40104: {"eng": "Forest Science", "swe": "Skogsvetenskap"},
+    40105: {"eng": "Wood Science", "swe": "Trävetenskap"},
+    40106: {"eng": "Soil Science", "swe": "Markvetenskap"},
+    40107: {"eng": "Fish and Aquacultural Science", "swe": "Fisk- och akvakulturforskning"},
+    402: {"eng": "Animal and Dairy Science", "swe": "Husdjursvetenskap"},
+    40201: {"eng": "Animal and Dairy Science", "swe": "Husdjursvetenskap"},
+    403: {"eng": "Veterinary Science", "swe": "Veterinärmedicin"},
+    40301: {"eng": "Medical Bioscience", "swe": "Medicinsk biovetenskap"},
+    40302: {"eng": "Pathobiology", "swe": "Patobiologi"},
+    40303: {"eng": "Clinical Science", "swe": "Klinisk vetenskap"},
+    40399: {"eng": "Other Veterinary Science", "swe": "Annan veterinärmedicin"},
+    404: {"eng": "Agricultural Biotechnology", "swe": "Bioteknologi med applikationer på växter och djur"},
+    40401: {"eng": "Plant Biotechnology", "swe": "Växtbioteknologi"},
+    40402: {"eng": "Genetics and Breeding in Agricultural Sciences", "swe": "Genetik och förädling inom lantbruksvetenskap"},
+    405: {"eng": "Other Agricultural Sciences", "swe": "Annan lantbruksvetenskap"},
+    40502: {"eng": "Fish and Wildlife Management", "swe": "Vilt- och fiskeförvaltning"},
+    40504: {"eng": "Environmental Sciences and Nature Conservation", "swe": "Miljö- och naturvårdsvetenskap"},
+    40505: {"eng": "Landscape Architecture", "swe": "Landskapsarkitektur"},
+    40506: {"eng": "Agricultural Economics and Management and Rural development", "swe": "Jordbruksekonomi och landsbygdsutveckling"},
+    40507: {"eng": "Environmental Economics and Management", "swe": "Miljöekonomi och förvaltning"},
+    40599: {"eng": "Other Agricultural Sciences not elsewhere specified", "swe": "Övrig annan lantbruksvetenskap"},
+    5: {"eng": "Social Sciences", "swe": "Samhällsvetenskap"},
+    501: {"eng": "Psychology", "swe": "Psykologi"},
+    50101: {"eng": "Psychology (Excluding Applied Psychology)", "swe": "Psykologi (Exklusive tillämpad psykologi)"},
+    50102: {"eng": "Applied Psychology", "swe": "Tillämpad psykologi"},
+    502: {"eng": "Economics and Business", "swe": "Ekonomi och näringsliv"},
+    50201: {"eng": "Economics", "swe": "Nationalekonomi"},
+    50202: {"eng": "Business Administration", "swe": "Företagsekonomi"},
+    50203: {"eng": "Economic History", "swe": "Ekonomisk historia"},
+    503: {"eng": "Educational Sciences", "swe": "Utbildningsvetenskap"},
+    50301: {"eng": "Pedagogy", "swe": "Pedagogik"},
+    50302: {"eng": "Didactics", "swe": "Didaktik"},
+    50304: {"eng": "Educational Work", "swe": "Pedagogiskt arbete"},
+    50399: {"eng": "Other Educational Sciences", "swe": "Annan utbildningsvetenskaplig forskning"},
+    504: {"eng": "Sociology", "swe": "Sociologi"},
+    50401: {"eng": "Sociology (Excluding Social Work, Social Anthropology, Demography and Criminology)", "swe": "Sociologi (Exklusive socialt arbete, socialantropologi, demografi och kriminologi)"},
+    50402: {"eng": "Social Work", "swe": "Socialt arbete"},
+    50404: {"eng": "Social Anthropology", "swe": "Socialantropologi"},
+    50405: {"eng": "Demography", "swe": "Demografi"},
+    50406: {"eng": "Criminology", "swe": "Kriminologi"},
+    505: {"eng": "Law", "swe": "Juridik"},
+    50501: {"eng": "Law", "swe": "Juridik"},
+    50503: {"eng": "Other Legal Research", "swe": "Annan rättsvetenskaplig forskning"},
+    506: {"eng": "Political Science", "swe": "Statsvetenskap"},
+    50601: {"eng": "Political Science (Excluding Peace and Conflict Studies)", "swe": "Statsvetenskap (Exklusive freds- och konfliktforskning)"},
+    50604: {"eng": "Peace and Conflict Studies", "swe": "Freds- och konfliktforskning"},
+    507: {"eng": "Social and Economic Geography", "swe": "Social och ekonomisk geografi"},
+    50701: {"eng": "Human Geography", "swe": "Kulturgeografi"},
+    50702: {"eng": "Economic Geography", "swe": "Ekonomisk geografi"},
+    50703: {"eng": "Other Geographic Studies", "swe": "Andra geografiska studier"},
+    508: {"eng": "Media and Communications", "swe": "Medie-, kommunikations-, och informationsvetenskaper"},
+    50801: {"eng": "Media and Communication Studies", "swe": "Medie- och kommunikationsvetenskap"},
+    50804: {"eng": "Information Systems, Social aspects", "swe": "Systemvetenskap, informationssystem och informatik med samhällsvetenskaplig inriktning"},
+    50805: {"eng": "Information Studies", "swe": "Biblioteks-och informationsvetenskap"},
+    509: {"eng": "Other Social Sciences", "swe": "Annan samhällsvetenskap"},
+    50902: {"eng": "Gender Studies", "swe": "Genusstudier"},
+    50903: {"eng": "Work Sciences", "swe": "Arbetslivsstudier"},
+    50904: {"eng": "International Migration and Ethnic Relations", "swe": "Internationell migration och etniska relationer (IMER)"},
+    50905: {"eng": "Public Administration Studies", "swe": "Studier av offentlig förvaltning"},
+    50906: {"eng": "Development Studies", "swe": "Utvecklingsstudier"},
+    50907: {"eng": "Statistics in Social Sciences", "swe": "Statistik inom samhällsvetenskap"},
+    50908: {"eng": "Health and Diet Studies in Social Sciences", "swe": "Samhällsvetenskapliga hälso- och koststudier"},
+    50909: {"eng": "Environmental Studies in Social Sciences", "swe": "Miljövetenskapliga studier inom samhällsvetenskap"},
+    50910: {"eng": "Child and Youth Studies", "swe": "Barn- och ungdomsvetenskap"},
+    50911: {"eng": "War, Crisis, and Security Studies", "swe": "Krigs-, kris-, säkerhetsvetenskaper"},
+    50912: {"eng": "Science and Technology Studies", "swe": "Teknik och samhälle"},
+    50999: {"eng": "Other Social Sciences not elsewhere specified", "swe": "Övrig annan samhällsvetenskap"},
+    6: {"eng": "Humanities and the Arts", "swe": "Humaniora och konst"},
+    601: {"eng": "History and Archaeology", "swe": "Historia och arkeologi"},
+    60101: {"eng": "History", "swe": "Historia"},
+    60102: {"eng": "Technology and Environmental History", "swe": "Teknik- och miljöhistoria"},
+    60103: {"eng": "Archaeology", "swe": "Arkeologi"},
+    60104: {"eng": "History of Science and Ideas", "swe": "Idé- och lärdomshistoria"},
+    60105: {"eng": "Classical Archaeology and Ancient History", "swe": "Antikvetenskap"},
+    602: {"eng": "Languages and Literature", "swe": "Språk och litteratur"},
+    60201: {"eng": "Comparative Language Studies and Linguistics", "swe": "Jämförande språkvetenskap och allmän lingvistik"},
+    60202: {"eng": "Studies of Specific Languages", "swe": "Studier av enskilda språk"},
+    60203: {"eng": "General Literary studies", "swe": "Litteraturvetenskap"},
+    60204: {"eng": "Studies of Specific Literatures", "swe": "Litteraturstudier"},
+    60205: {"eng": "Philology", "swe": "Filologi"},
+    60206: {"eng": "Translation Studies", "swe": "Översättningsvetenskap"},
+    60207: {"eng": "Rhetoric", "swe": "Retorik"},
+    603: {"eng": "Philosophy, Ethics and Religion", "swe": "Filosofi, etik och religion"},
+    60301: {"eng": "Philosophy", "swe": "Filosofi"},
+    60302: {"eng": "Ethics", "swe": "Etik"},
+    60303: {"eng": "Religious Studies", "swe": "Religionsvetenskap"},
+    60304: {"eng": "History of Religions", "swe": "Religionshistoria"},
+    60306: {"eng": "Aesthetics", "swe": "Estetik"},
+    604: {"eng": "Arts", "swe": "Konst"},
+    60407: {"eng": "Art History", "swe": "Konstvetenskap"},
+    60408: {"eng": "Musicology", "swe": "Musikvetenskap"},
+    60409: {"eng": "Performing Art Studies", "swe": "Teatervetenskap"},
+    60410: {"eng": "Film Studies", "swe": "Filmvetenskap"},
+    60411: {"eng": "Visual Arts", "swe": "Fri Konst"},
+    60412: {"eng": "Music", "swe": "Musik"},
+    60413: {"eng": "Literary Composition", "swe": "Litterär gestaltning"},
+    60414: {"eng": "Performing Arts", "swe": "Scenkonst"},
+    60415: {"eng": "Architecture", "swe": "Arkitektur"},
+    60416: {"eng": "Design", "swe": "Design"},
+    60417: {"eng": "Film", "swe": "Film"},
+    60418: {"eng": "Crafts", "swe": "Konsthantverk"},
+    60419: {"eng": "Photography", "swe": "Fotografi"},
+    605: {"eng": "Other Humanities", "swe": "Annan humaniora och konst"},
+    60502: {"eng": "Cultural Studies", "swe": "Kulturstudier"},
+    60503: {"eng": "Ethnology", "swe": "Etnologi"},
+    60504: {"eng": "Interdisciplinary Studies in Humanities and Arts", "swe": "Tvärdiciplinära studier i humaniora och konst"},
+    60599: {"eng": "Other Humanities not elsewhere specified", "swe": "Övrig annan humaniora"},
+}
+\end{lstlisting}
+
+
+\section{Per document data for the selected theses}
+\label{appendix:perDocument}
+
+\Cref{tab:ssif_swepub_comparison} lists the record-by-record comparison for all $N = \num{576}$ third-cycle theses (\fname{t\_1.json} through \fname{t\_576.json}). Four patterns are readily visible when scanning the table:
+\begin{itemize}
+  \item \textbf{School and Disciplinary Clustering:} Because the exported records are ordered largely by \gls{KTH} school and subject batch\footnote{They were enumerated by school.}, consecutive blocks reflect distinct classification regimes: civil and built-environment theses (\fname{t\_1.json}--\fname{t\_76.json}) cluster under \num{201}; chemistry, materials, and biotechnology theses (\fname{t\_90.json}--\fname{t\_180.json}) display high multi-label cardinality across \num{104}, \num{204}, \num{205}, \num{106}, and \num{304}; computer science and electrical engineering theses (\fname{t\_181.json}--\fname{t\_382.json}) exhibit frequent boundary splitting between \num{102} and \num{202}; and physics, mathematics, and fluid/energy engineering theses (\fname{t\_470.json}--\fname{t\_576.json}) achieve the highest concentration of exact \num{1.00} matches at both granularities.
+  
+  \item \textbf{Under-Specified \gls{DiVA} Records (\textit{none} in DiVA L3/L5):} Rows marked \textit{none} in the \textbf{DiVA L3} column (\num{15} records, such as \fname{t\_8.json} and \fname{t\_41.json}) or \textbf{DiVA L5} column (\num{103} records) indicate theses where the author stopped at the 1-digit or 3-digit level; in most of these rows, the Swepub Classify \gls{API} proposes plausible granular candidates.
+  
+  \item \textbf{Granularity-Dependent \gls{API} Abstentions (\textit{none} in Swepub L3/L5):} Rows marked \textit{none} in \textbf{Swepub L3} (\num{3} records: \fname{t\_97.json}, \fname{t\_102.json}, and \fname{t\_156.json}) or \textbf{Swepub L5} (\num{39} records total) highlight cases where nearest-neighbor similarity fell below the \gls{API}'s internal reporting threshold, most often at the sparser 5-digit level even after a high-confidence 3-digit match (\eg \fname{t\_10.json} and \fname{t\_112.json}).
+  
+  \item \textbf{Score Compression at the 5-Digit Level:} Across rows, 3-digit suggestions frequently reach $\text{score} = \num{1.00}$, whereas 5-digit suggestions exhibit lower, more tightly clustered scores (often \num{0.10}--\num{0.35}) distributed across multiple sibling leaves within the same 3-digit group.
+\end{itemize}
+
+
+\input{per_document_table}
+
+\clearpage
+\section{Notes}
+\label{sec:notes}
+
+\end{document}

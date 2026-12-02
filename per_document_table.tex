@@ -1,0 +1,603 @@
+\begingroup
+\sisetup{group-minimum-digits=0}
+\begin{landscape}
+  \scriptsize
+  \begin{longtable}{@{}l l L{2.4cm} L{5.0cm} L{2.4cm} L{7.2cm}@{}}
+    \caption{Comparison of \gls{DiVA} \texttt{hsv\_eng} \gls{SSIF} assignments and Swepub Classify \gls{API} suggestions at 3-digit and 5-digit levels}
+    \label{tab:ssif_swepub_comparison} \\
+    \toprule
+    \textbf{File} & \textbf{DiVA ID} & \textbf{DiVA L3} & \textbf{Swepub L3 (score)} & \textbf{DiVA L5} & \textbf{Swepub L5 (score)} \\
+    \midrule
+    \endfirsthead
+
+    \multicolumn{6}{@{}l}{\tablename\ \thetable{} -- \textit{Continued from previous page}} \\
+    \toprule
+    \textbf{File} & \textbf{DiVA ID} & \textbf{DiVA L3} & \textbf{Swepub L3 (score)} & \textbf{DiVA L5} & \textbf{Swepub L5 (score)} \\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{6}{r@{}}{\textit{Continued on next page}} \\
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
+    \fname{t\_1.json} & \texttt{diva2:2008471} & \num{201} & \num{201} (\num{0.80}), \num{203} (\num{0.48}) & \num{20106} & \num{20301} (\num{0.24}), \num{20106} (\num{0.23}), \num{20104} (\num{0.21}) \\
+    \fname{t\_10.json} & \texttt{diva2:2062158} & \num{105} & \num{105} (\num{0.94}), \num{207} (\num{0.12}) & \num{10502} & \textit{none} \\
+    \fname{t\_100.json} & \texttt{diva2:2015524} & \num{104}, \num{205} & \num{204} (\num{0.66}), \num{104} (\num{0.61}) & \num{10406}, \num{20502} & \num{20403} (\num{0.41}), \num{10406} (\num{0.35}), \num{10403} (\num{0.11}) \\
+    \fname{t\_101.json} & \texttt{diva2:2092646} & \num{104} & \num{104} (\num{0.48}), \num{204} (\num{0.16}), \num{205} (\num{0.12}) & \num{10401}, \num{10406} & \num{40103} (\num{0.13}) \\
+    \fname{t\_102.json} & \texttt{diva2:2014397} & \num{104} & \textit{none} & \num{10402} & \textit{none} \\
+    \fname{t\_103.json} & \texttt{diva2:2110237} & \num{304} & \num{106} (\num{0.37}), \num{209} (\num{0.31}) & \textit{none} & \num{10616} (\num{0.58}), \num{30401} (\num{0.14}) \\
+    \fname{t\_104.json} & \texttt{diva2:2106303} & \num{104} & \num{104} (\num{1.00}) & \num{10407} & \num{10407} (\num{0.18}) \\
+    \fname{t\_105.json} & \texttt{diva2:1952674} & \num{205} & \num{205} (\num{0.74}), \num{104} (\num{0.20}) & \textit{none} & \num{20502} (\num{0.41}), \num{10406} (\num{0.27}) \\
+    \fname{t\_106.json} & \texttt{diva2:2112615} & \num{303} & \num{509} (\num{0.18}), \num{303} (\num{0.15}), \num{504} (\num{0.12}) & \textit{none} & \num{50999} (\num{0.11}) \\
+    \fname{t\_107.json} & \texttt{diva2:2006331} & \num{102} & \num{102} (\num{0.49}), \num{302} (\num{0.35}), \num{206} (\num{0.29}) & \num{10207} & \num{10201} (\num{0.25}), \num{30301} (\num{0.10}) \\
+    \fname{t\_108.json} & \texttt{diva2:2104503} & \num{301} & \num{301} (\num{0.42}), \num{302} (\num{0.36}) & \num{30105} & \num{30105} (\num{0.16}) \\
+    \fname{t\_109.json} & \texttt{diva2:1938056} & \num{204} & \num{205} (\num{0.49}), \num{104} (\num{0.43}), \num{204} (\num{0.22}) & \num{20403} & \num{20503} (\num{0.17}) \\
+    \fname{t\_11.json} & \texttt{diva2:1943637} & \num{201} & \num{201} (\num{0.85}) & \num{20106} & \num{20199} (\num{0.66}) \\
+    \fname{t\_110.json} & \texttt{diva2:2009508} & \num{203} & \num{205} (\num{0.69}), \num{104} (\num{0.23}), \num{204} (\num{0.20}), \num{203} (\num{0.12}) & \num{20301}, \num{20306} & \num{20503} (\num{0.28}), \num{20301} (\num{0.26}) \\
+    \fname{t\_111.json} & \texttt{diva2:2004566} & \num{104} & \num{104} (\num{0.91}) & \num{10406} & \num{10406} (\num{0.64}) \\
+    \fname{t\_112.json} & \texttt{diva2:2093875} & \num{104} & \num{104} (\num{1.00}) & \num{10402}, \num{10404}, \num{10499} & \textit{none} \\
+    \fname{t\_113.json} & \texttt{diva2:2041233} & \num{205} & \num{205} (\num{0.86}), \num{204} (\num{0.28}), \num{203} (\num{0.12}) & \num{20503} & \num{20503} (\num{0.84}) \\
+    \fname{t\_114.json} & \texttt{diva2:2111980} & \num{104} & \num{104} (\num{1.00}) & \num{10405} & \num{10405} (\num{0.49}), \num{10404} (\num{0.24}) \\
+    \fname{t\_115.json} & \texttt{diva2:2104189} & \num{106}, \num{304} & \num{302} (\num{0.49}), \num{304} (\num{0.17}), \num{301} (\num{0.16}), \num{106} (\num{0.12}) & \num{10616}, \num{30401} & \num{10616} (\num{0.25}), \num{30401} (\num{0.11}) \\
+    \fname{t\_116.json} & \texttt{diva2:2011082} & \num{104}, \num{106} & \num{304} (\num{0.37}), \num{106} (\num{0.17}), \num{209} (\num{0.16}), \num{302} (\num{0.13}) & \num{10408}, \num{10616} & \num{30401} (\num{0.27}) \\
+    \fname{t\_117.json} & \texttt{diva2:2037400} & \num{106}, \num{304} & \num{301} (\num{0.33}), \num{302} (\num{0.25}), \num{106} (\num{0.12}) & \num{10616} & \num{30215} (\num{0.18}), \num{10616} (\num{0.17}) \\
+    \fname{t\_118.json} & \texttt{diva2:2059900} & \num{104}, \num{106}, \num{401} & \num{104} (\num{0.14}) & \num{10406}, \num{10408}, \num{10606}, \num{40103} & \num{10406} (\num{0.11}) \\
+    \fname{t\_119.json} & \texttt{diva2:2094361} & \num{304} & \num{106} (\num{0.31}), \num{301} (\num{0.20}), \num{304} (\num{0.19}) & \textit{none} & \num{10616} (\num{0.18}), \num{30401} (\num{0.18}) \\
+    \fname{t\_12.json} & \texttt{diva2:1952887} & \num{207} & \num{207} (\num{0.37}) & \num{20707} & \num{10502} (\num{0.28}), \num{20707} (\num{0.18}) \\
+    \fname{t\_120.json} & \texttt{diva2:1998280} & \num{104}, \num{205}, \num{209} & \num{209} (\num{0.47}), \num{104} (\num{0.43}), \num{204} (\num{0.11}) & \num{10406}, \num{20502}, \num{20903} & \num{20903} (\num{0.39}), \num{10406} (\num{0.35}), \num{20403} (\num{0.19}), \num{20502} (\num{0.13}), \num{10403} (\num{0.10}) \\
+    \fname{t\_121.json} & \texttt{diva2:1991450} & \num{104}, \num{106} & \num{104} (\num{0.27}), \num{106} (\num{0.21}) & \num{10610}, \num{10616} & \num{10610} (\num{0.14}), \num{10616} (\num{0.11}) \\
+    \fname{t\_122.json} & \texttt{diva2:1941545} & \num{209} & \num{209} (\num{0.87}), \num{104} (\num{0.16}) & \num{20906} & \num{20906} (\num{0.21}) \\
+    \fname{t\_123.json} & \texttt{diva2:1929557} & \num{204} & \num{204} (\num{0.44}), \num{203} (\num{0.18}) & \num{20499} & \num{20304} (\num{0.17}) \\
+    \fname{t\_124.json} & \texttt{diva2:2043037} & \num{304} & \num{304} (\num{0.27}), \num{106} (\num{0.13}), \num{206} (\num{0.10}) & \num{30403} & \num{30403} (\num{0.18}) \\
+    \fname{t\_125.json} & \texttt{diva2:2031982} & \num{201} & \num{508} (\num{0.43}), \num{509} (\num{0.32}), \num{102} (\num{0.14}) & \num{20104} & \num{50804} (\num{0.27}), \num{50903} (\num{0.13}) \\
+    \fname{t\_126.json} & \texttt{diva2:1954665} & \num{203}, \num{206}, \num{305} & \num{206} (\num{0.69}), \num{203} (\num{0.59}) & \num{20301}, \num{20309}, \num{20605}, \num{30501} & \num{20699} (\num{0.46}), \num{20302} (\num{0.45}) \\
+    \fname{t\_127.json} & \texttt{diva2:2059932} & \num{106}, \num{304} & \num{106} (\num{0.78}), \num{301} (\num{0.27}) & \num{10609}, \num{10610}, \num{30401} & \num{10610} (\num{0.20}), \num{10609} (\num{0.14}) \\
+    \fname{t\_128.json} & \texttt{diva2:2111585} & \num{104} & \num{104} (\num{1.00}) & \textit{none} & \num{10402} (\num{0.25}) \\
+    \fname{t\_129.json} & \texttt{diva2:2020912} & \num{104}, \num{106} & \num{106} (\num{0.91}) & \num{10402}, \num{10408}, \num{10601} & \num{10616} (\num{0.48}), \num{10307} (\num{0.16}) \\
+    \fname{t\_13.json} & \texttt{diva2:1997449} & \num{201} & \num{201} (\num{0.73}), \num{502} (\num{0.18}) & \num{20105} & \num{20105} (\num{0.76}) \\
+    \fname{t\_130.json} & \texttt{diva2:2106620} & \num{205}, \num{209} & \num{205} (\num{0.27}), \num{104} (\num{0.25}) & \num{20503}, \num{20901}, \num{20903} & \num{20503} (\num{0.13}) \\
+    \fname{t\_131.json} & \texttt{diva2:2112226} & \num{204} & \num{203} (\num{0.88}), \num{205} (\num{0.19}) & \num{20499} & \num{20304} (\num{0.22}), \num{20502} (\num{0.11}) \\
+    \fname{t\_132.json} & \texttt{diva2:2049546} & \num{106}, \num{301} & \num{301} (\num{0.89}), \num{106} (\num{0.34}), \num{302} (\num{0.16}) & \num{10610}, \num{30107}, \num{30113} & \num{30107} (\num{1.00}), \num{10610} (\num{0.36}), \num{10609} (\num{0.34}), \num{10203} (\num{0.18}), \num{30203} (\num{0.10}) \\
+    \fname{t\_133.json} & \texttt{diva2:2015380} & \num{210} & \num{104} (\num{0.53}), \num{106} (\num{0.20}), \num{301} (\num{0.10}) & \num{21005} & \num{10406} (\num{0.24}), \num{10616} (\num{0.16}) \\
+    \fname{t\_134.json} & \texttt{diva2:1935009} & \num{105}, \num{203}, \num{210}, \num{304}, \num{509} & \num{210} (\num{0.46}), \num{103} (\num{0.15}), \num{106} (\num{0.12}) & \num{10502}, \num{20306}, \num{30402}, \num{50912} & \num{10401} (\num{0.14}) \\
+    \fname{t\_135.json} & \texttt{diva2:2040915} & \num{509} & \num{303} (\num{0.93}) & \num{50903} & \num{30306} (\num{0.32}), \num{30303} (\num{0.19}) \\
+    \fname{t\_136.json} & \texttt{diva2:2014692} & \num{106} & \num{106} (\num{0.75}) & \num{10601} & \num{10616} (\num{0.51}), \num{30108} (\num{0.17}), \num{10601} (\num{0.12}) \\
+    \fname{t\_137.json} & \texttt{diva2:2098431} & \num{106} & \num{106} (\num{0.38}), \num{103} (\num{0.11}) & \num{10610} & \num{10203} (\num{0.10}) \\
+    \fname{t\_138.json} & \texttt{diva2:2059844} & \num{302} & \num{301} (\num{0.72}), \num{302} (\num{0.43}), \num{106} (\num{0.15}) & \num{30203} & \num{30110} (\num{0.13}), \num{30108} (\num{0.12}) \\
+    \fname{t\_139.json} & \texttt{diva2:1986012} & \num{105} & \num{105} (\num{0.44}), \num{207} (\num{0.12}), \num{106} (\num{0.10}) & \num{10502} & \num{10502} (\num{0.19}), \num{10509} (\num{0.16}), \num{10606} (\num{0.12}) \\
+    \fname{t\_14.json} & \texttt{diva2:1953197} & \num{201} & \num{201} (\num{1.00}) & \num{20110} & \num{20103} (\num{0.37}) \\
+    \fname{t\_140.json} & \texttt{diva2:2049215} & \num{106} & \num{102} (\num{0.97}) & \num{10610} & \num{10203} (\num{0.40}) \\
+    \fname{t\_141.json} & \texttt{diva2:1957665} & \num{104} & \num{104} (\num{0.67}), \num{204} (\num{0.21}), \num{205} (\num{0.12}) & \num{10406} & \num{10402} (\num{0.47}), \num{20403} (\num{0.18}), \num{20503} (\num{0.18}), \num{10403} (\num{0.11}) \\
+    \fname{t\_142.json} & \texttt{diva2:2022310} & \num{205} & \num{204} (\num{0.69}), \num{205} (\num{0.69}) & \num{20503} & \num{20503} (\num{0.92}) \\
+    \fname{t\_143.json} & \texttt{diva2:2093737} & \num{104} & \num{104} (\num{0.53}) & \num{10405}, \num{10406} & \num{10406} (\num{0.31}) \\
+    \fname{t\_144.json} & \texttt{diva2:2037142} & \num{204} & \num{204} (\num{0.68}), \num{203} (\num{0.37}) & \textit{none} & \textit{none} \\
+    \fname{t\_145.json} & \texttt{diva2:1959513} & \num{102} & \num{106} (\num{0.56}), \num{102} (\num{0.45}) & \num{10203} & \num{10203} (\num{0.70}), \num{10610} (\num{0.45}), \num{10616} (\num{0.10}) \\
+    \fname{t\_146.json} & \texttt{diva2:1993360} & \textit{none} & \num{509} (\num{0.24}), \num{508} (\num{0.24}), \num{502} (\num{0.20}), \num{203} (\num{0.20}) & \textit{none} & \num{50804} (\num{0.40}) \\
+    \fname{t\_147.json} & \texttt{diva2:2060469} & \num{106}, \num{304} & \num{301} (\num{0.43}), \num{106} (\num{0.42}), \num{304} (\num{0.25}), \num{302} (\num{0.11}) & \num{10610} & \num{30107} (\num{0.43}), \num{10610} (\num{0.32}), \num{10203} (\num{0.15}), \num{30108} (\num{0.14}) \\
+    \fname{t\_148.json} & \texttt{diva2:2101835} & \num{304} & \num{304} (\num{0.38}), \num{301} (\num{0.35}), \num{302} (\num{0.25}), \num{106} (\num{0.13}) & \num{30402} & \num{30205} (\num{0.56}), \num{30401} (\num{0.13}) \\
+    \fname{t\_149.json} & \texttt{diva2:2039792} & \num{206} & \num{203} (\num{0.19}), \num{301} (\num{0.13}) & \num{20605} & \textit{none} \\
+    \fname{t\_15.json} & \texttt{diva2:2091018} & \num{105} & \num{105} (\num{0.63}), \num{207} (\num{0.38}) & \num{10502} & \num{10502} (\num{0.26}), \num{20799} (\num{0.19}), \num{20702} (\num{0.11}) \\
+    \fname{t\_150.json} & \texttt{diva2:1930418} & \num{102} & \num{102} (\num{0.27}), \num{203} (\num{0.11}) & \num{10201} & \num{10201} (\num{0.12}) \\
+    \fname{t\_151.json} & \texttt{diva2:2094098} & \num{102}, \num{106} & \num{106} (\num{0.16}), \num{102} (\num{0.11}) & \textit{none} & \textit{none} \\
+    \fname{t\_152.json} & \texttt{diva2:2001913} & \num{104} & \num{104} (\num{0.99}) & \num{10401}, \num{10402}, \num{10403} & \num{10401} (\num{0.95}) \\
+    \fname{t\_153.json} & \texttt{diva2:2060784} & \num{106}, \num{304} & \num{301} (\num{0.41}), \num{106} (\num{0.31}), \num{206} (\num{0.16}) & \num{10610} & \num{10616} (\num{0.13}) \\
+    \fname{t\_154.json} & \texttt{diva2:1954707} & \num{304} & \num{106} (\num{0.76}), \num{301} (\num{0.42}), \num{304} (\num{0.12}) & \textit{none} & \num{10610} (\num{0.26}), \num{30108} (\num{0.23}), \num{30205} (\num{0.16}) \\
+    \fname{t\_155.json} & \texttt{diva2:1955796} & \num{204}, \num{205} & \num{104} (\num{0.79}), \num{204} (\num{0.43}), \num{205} (\num{0.31}) & \num{20403}, \num{20503} & \num{10406} (\num{0.55}), \num{20403} (\num{0.32}), \num{20503} (\num{0.20}) \\
+    \fname{t\_156.json} & \texttt{diva2:2036969} & \num{204} & \textit{none} & \textit{none} & \num{20299} (\num{0.14}) \\
+    \fname{t\_157.json} & \texttt{diva2:2110172} & \num{106} & \num{106} (\num{1.00}) & \num{10604}, \num{10616} & \num{10616} (\num{1.00}), \num{10607} (\num{0.22}) \\
+    \fname{t\_158.json} & \texttt{diva2:2039121} & \num{106} & \num{106} (\num{1.00}) & \num{10616} & \num{10616} (\num{1.00}) \\
+    \fname{t\_159.json} & \texttt{diva2:2094264} & \num{206} & \num{302} (\num{0.79}) & \num{20603} & \num{30307} (\num{0.14}) \\
+    \fname{t\_16.json} & \texttt{diva2:1998612} & \num{604} & \num{604} (\num{0.71}), \num{201} (\num{0.35}) & \num{60415} & \num{60415} (\num{0.59}) \\
+    \fname{t\_160.json} & \texttt{diva2:1945552} & \num{104}, \num{205}, \num{304} & \num{104} (\num{0.26}), \num{204} (\num{0.22}) & \num{10406}, \num{20502}, \num{30403} & \num{10406} (\num{0.55}), \num{20403} (\num{0.31}) \\
+    \fname{t\_161.json} & \texttt{diva2:2033347} & \num{104} & \num{104} (\num{1.00}) & \num{10405} & \num{10405} (\num{0.95}), \num{10404} (\num{0.11}) \\
+    \fname{t\_162.json} & \texttt{diva2:2054764} & \num{204} & \num{203} (\num{0.60}), \num{204} (\num{0.53}), \num{104} (\num{0.25}) & \textit{none} & \num{20304} (\num{0.82}) \\
+    \fname{t\_163.json} & \texttt{diva2:2100130} & \textit{none} & \num{302} (\num{0.58}), \num{106} (\num{0.38}), \num{304} (\num{0.32}), \num{206} (\num{0.11}), \num{205} (\num{0.11}) & \textit{none} & \num{10610} (\num{0.12}), \num{30402} (\num{0.11}) \\
+    \fname{t\_164.json} & \texttt{diva2:1959791} & \textit{none} & \num{104} (\num{0.19}) & \textit{none} & \textit{none} \\
+    \fname{t\_165.json} & \texttt{diva2:2101340} & \num{106}, \num{302} & \num{301} (\num{0.26}), \num{302} (\num{0.21}) & \num{10609}, \num{10616}, \num{30203} & \num{30203} (\num{0.60}), \num{30108} (\num{0.13}) \\
+    \fname{t\_166.json} & \texttt{diva2:2048041} & \num{304} & \num{106} (\num{0.91}), \num{301} (\num{0.54}), \num{304} (\num{0.33}) & \num{30401} & \num{30108} (\num{0.21}), \num{30401} (\num{0.18}), \num{10610} (\num{0.11}), \num{10606} (\num{0.11}) \\
+    \fname{t\_167.json} & \texttt{diva2:2026549} & \num{106}, \num{304} & \num{106} (\num{0.66}), \num{301} (\num{0.10}) & \num{10604} & \num{10604} (\num{0.13}), \num{10616} (\num{0.10}) \\
+    \fname{t\_168.json} & \texttt{diva2:1940491} & \num{106}, \num{404} & \num{106} (\num{1.00}) & \num{10604}, \num{10606}, \num{10609}, \num{10616}, \num{40401} & \num{10606} (\num{0.27}), \num{10610} (\num{0.17}), \num{10616} (\num{0.16}) \\
+    \fname{t\_169.json} & \texttt{diva2:1941904} & \num{509} & \num{509} (\num{0.68}), \num{501} (\num{0.15}) & \num{50903} & \num{50903} (\num{0.26}) \\
+    \fname{t\_17.json} & \texttt{diva2:1956936} & \num{502} & \num{502} (\num{0.75}) & \textit{none} & \num{50202} (\num{0.49}) \\
+    \fname{t\_170.json} & \texttt{diva2:2013940} & \num{104} & \num{104} (\num{1.00}) & \num{10405} & \num{10405} (\num{0.71}) \\
+    \fname{t\_171.json} & \texttt{diva2:1956817} & \num{106}, \num{301} & \num{301} (\num{0.89}), \num{106} (\num{0.61}), \num{304} (\num{0.15}) & \num{10610}, \num{30108}, \num{30113} & \num{10610} (\num{0.60}), \num{30108} (\num{0.20}), \num{30107} (\num{0.20}), \num{30401} (\num{0.12}), \num{10616} (\num{0.11}) \\
+    \fname{t\_172.json} & \texttt{diva2:2056032} & \num{304} & \num{302} (\num{0.31}), \num{106} (\num{0.29}), \num{301} (\num{0.21}), \num{304} (\num{0.15}) & \textit{none} & \num{10610} (\num{0.26}) \\
+    \fname{t\_173.json} & \texttt{diva2:1993983} & \num{104} & \num{104} (\num{0.74}), \num{204} (\num{0.35}) & \num{10402}, \num{10406}, \num{10407} & \num{10406} (\num{0.49}) \\
+    \fname{t\_174.json} & \texttt{diva2:2078980} & \num{303} & \num{303} (\num{0.67}), \num{504} (\num{0.18}) & \textit{none} & \num{30305} (\num{0.30}) \\
+    \fname{t\_175.json} & \texttt{diva2:2056345} & \num{204} & \num{104} (\num{0.93}), \num{205} (\num{0.47}) & \num{20402} & \num{10403} (\num{0.70}), \num{20402} (\num{0.47}) \\
+    \fname{t\_176.json} & \texttt{diva2:1958916} & \num{301} & \num{301} (\num{1.00}), \num{302} (\num{0.27}) & \num{30107}, \num{30115} & \num{30107} (\num{1.00}), \num{30206} (\num{0.14}), \num{30108} (\num{0.11}) \\
+    \fname{t\_177.json} & \texttt{diva2:1957719} & \num{204} & \num{203} (\num{0.64}), \num{204} (\num{0.57}), \num{104} (\num{0.18}) & \textit{none} & \num{20304} (\num{0.55}), \num{20499} (\num{0.11}), \num{10403} (\num{0.10}) \\
+    \fname{t\_178.json} & \texttt{diva2:2057693} & \num{104} & \num{104} (\num{0.94}), \num{103} (\num{0.22}) & \num{10402} & \num{10402} (\num{0.81}), \num{10403} (\num{0.24}), \num{10304} (\num{0.23}) \\
+    \fname{t\_179.json} & \texttt{diva2:2033152} & \num{205} & \num{205} (\num{0.78}), \num{104} (\num{0.12}) & \num{20502}, \num{20503} & \num{20502} (\num{0.44}), \num{40105} (\num{0.19}), \num{20403} (\num{0.15}), \num{10403} (\num{0.13}) \\
+    \fname{t\_18.json} & \texttt{diva2:1983352} & \num{201} & \num{201} (\num{1.00}) & \num{20106} & \num{20106} (\num{0.40}) \\
+    \fname{t\_180.json} & \texttt{diva2:2035899} & \num{206} & \num{302} (\num{0.36}), \num{106} (\num{0.18}), \num{304} (\num{0.17}), \num{301} (\num{0.11}) & \num{20601} & \num{30402} (\num{0.13}), \num{30209} (\num{0.11}), \num{30109} (\num{0.11}) \\
+    \fname{t\_181.json} & \texttt{diva2:2061926} & \num{202} & \num{202} (\num{1.00}), \num{102} (\num{0.37}) & \num{20205}, \num{20208} & \num{20202} (\num{0.39}), \num{10201} (\num{0.34}) \\
+    \fname{t\_182.json} & \texttt{diva2:2008879} & \num{202} & \num{202} (\num{0.83}), \num{103} (\num{0.61}) & \textit{none} & \num{20202} (\num{0.41}), \num{10303} (\num{0.27}) \\
+    \fname{t\_183.json} & \texttt{diva2:1920741} & \num{102} & \num{202} (\num{0.54}), \num{102} (\num{0.24}) & \num{10201}, \num{10207} & \num{20201} (\num{0.97}) \\
+    \fname{t\_184.json} & \texttt{diva2:1942899} & \num{202} & \num{202} (\num{0.75}) & \num{20201} & \num{20201} (\num{1.00}), \num{10207} (\num{0.22}) \\
+    \fname{t\_185.json} & \texttt{diva2:1941960} & \num{202} & \num{202} (\num{1.00}) & \num{20202} & \num{20202} (\num{0.28}) \\
+    \fname{t\_186.json} & \texttt{diva2:1927808} & \num{102} & \num{102} (\num{1.00}), \num{202} (\num{0.25}) & \num{10201} & \num{10201} (\num{1.00}) \\
+    \fname{t\_187.json} & \texttt{diva2:2063374} & \num{202} & \num{202} (\num{1.00}) & \textit{none} & \num{20299} (\num{0.22}) \\
+    \fname{t\_188.json} & \texttt{diva2:2007495} & \num{202} & \num{202} (\num{0.49}), \num{102} (\num{0.18}) & \num{20299} & \num{20207} (\num{0.12}) \\
+    \fname{t\_189.json} & \texttt{diva2:1924011} & \num{202} & \num{202} (\num{0.87}), \num{102} (\num{0.47}) & \num{20203} & \num{20203} (\num{0.83}), \num{10201} (\num{0.38}), \num{20201} (\num{0.11}) \\
+    \fname{t\_19.json} & \texttt{diva2:2052962} & \num{509} & \num{509} (\num{0.29}), \num{201} (\num{0.11}) & \num{50909} & \num{50999} (\num{0.16}) \\
+    \fname{t\_190.json} & \texttt{diva2:2002086} & \num{102}, \num{202} & \num{102} (\num{0.50}), \num{202} (\num{0.16}) & \num{10203}, \num{20299} & \num{10203} (\num{0.29}) \\
+    \fname{t\_191.json} & \texttt{diva2:2015738} & \num{202} & \num{102} (\num{0.80}), \num{202} (\num{0.52}) & \num{20299} & \num{10201} (\num{0.95}), \num{10106} (\num{0.28}) \\
+    \fname{t\_192.json} & \texttt{diva2:2016077} & \num{202} & \num{202} (\num{0.87}) & \num{20299} & \num{20299} (\num{0.36}), \num{10302} (\num{0.11}) \\
+    \fname{t\_193.json} & \texttt{diva2:2093624} & \num{202} & \num{202} (\num{1.00}) & \num{20204} & \num{20204} (\num{1.00}), \num{20203} (\num{0.92}) \\
+    \fname{t\_194.json} & \texttt{diva2:1958335} & \num{202} & \num{202} (\num{0.62}), \num{102} (\num{0.56}) & \num{20201} & \num{20201} (\num{1.00}), \num{10201} (\num{0.51}), \num{10207} (\num{0.21}) \\
+    \fname{t\_195.json} & \texttt{diva2:2099269} & \num{202} & \num{202} (\num{0.96}), \num{203} (\num{0.46}) & \num{20202} & \num{20202} (\num{0.99}), \num{20302} (\num{0.44}), \num{20201} (\num{0.11}) \\
+    \fname{t\_196.json} & \texttt{diva2:1936200} & \num{102} & \num{102} (\num{0.97}) & \num{10201} & \num{10201} (\num{0.86}) \\
+    \fname{t\_197.json} & \texttt{diva2:2049001} & \num{102}, \num{202} & \num{102} (\num{0.64}), \num{202} (\num{0.24}) & \num{10207}, \num{20201} & \num{10207} (\num{0.34}), \num{10201} (\num{0.21}), \num{20201} (\num{0.11}) \\
+    \fname{t\_198.json} & \texttt{diva2:2043729} & \num{102} & \num{102} (\num{0.75}), \num{604} (\num{0.26}), \num{202} (\num{0.11}) & \num{10210} & \num{10201} (\num{0.22}), \num{10208} (\num{0.15}) \\
+    \fname{t\_199.json} & \texttt{diva2:2039840} & \num{102} & \num{102} (\num{0.88}), \num{202} (\num{0.53}) & \num{10201} & \num{10201} (\num{0.88}), \num{10205} (\num{0.17}) \\
+    \fname{t\_2.json} & \texttt{diva2:2040639} & \num{201} & \num{205} (\num{0.60}), \num{201} (\num{0.41}), \num{204} (\num{0.14}) & \num{20104} & \num{20104} (\num{0.23}), \num{20403} (\num{0.11}) \\
+    \fname{t\_20.json} & \texttt{diva2:2115265} & \num{105}, \num{201}, \num{207} & \num{201} (\num{0.48}), \num{207} (\num{0.24}), \num{105} (\num{0.20}) & \num{10501}, \num{20103}, \num{20109} & \num{20102} (\num{0.45}), \num{20707} (\num{0.26}) \\
+    \fname{t\_200.json} & \texttt{diva2:1959548} & \num{102} & \num{102} (\num{1.00}), \num{101} (\num{0.17}), \num{202} (\num{0.13}) & \num{10201} & \num{10201} (\num{0.38}) \\
+    \fname{t\_201.json} & \texttt{diva2:2098921} & \num{102} & \num{102} (\num{0.91}), \num{301} (\num{0.23}) & \num{10203}, \num{10210} & \num{10203} (\num{0.30}), \num{30105} (\num{0.25}), \num{10201} (\num{0.18}) \\
+    \fname{t\_202.json} & \texttt{diva2:1951443} & \num{210} & \num{210} (\num{0.62}), \num{103} (\num{0.49}) & \textit{none} & \num{20299} (\num{0.20}), \num{10307} (\num{0.12}) \\
+    \fname{t\_203.json} & \texttt{diva2:2014039} & \num{202} & \num{102} (\num{0.98}) & \num{20208} & \num{10207} (\num{0.39}), \num{20201} (\num{0.11}) \\
+    \fname{t\_204.json} & \texttt{diva2:1916552} & \num{202} & \num{102} (\num{0.46}), \num{403} (\num{0.17}) & \num{20206} & \num{20206} (\num{0.22}), \num{10207} (\num{0.15}) \\
+    \fname{t\_205.json} & \texttt{diva2:1952410} & \num{202} & \num{202} (\num{1.00}) & \num{20203} & \num{20204} (\num{1.00}), \num{20203} (\num{0.31}) \\
+    \fname{t\_206.json} & \texttt{diva2:1931552} & \num{202} & \num{202} (\num{1.00}) & \num{20203} & \num{20204} (\num{1.00}), \num{20205} (\num{0.96}), \num{20203} (\num{0.59}) \\
+    \fname{t\_207.json} & \texttt{diva2:1957911} & \num{102} & \num{303} (\num{0.40}), \num{102} (\num{0.24}) & \num{10204} & \num{30301} (\num{0.17}) \\
+    \fname{t\_208.json} & \texttt{diva2:1955930} & \num{202} & \num{202} (\num{1.00}), \num{102} (\num{0.52}) & \num{20201}, \num{20202} & \num{20201} (\num{0.94}), \num{20202} (\num{0.52}), \num{10207} (\num{0.23}) \\
+    \fname{t\_209.json} & \texttt{diva2:2005004} & \num{202} & \num{202} (\num{0.97}), \num{102} (\num{0.33}) & \num{20202} & \num{20201} (\num{0.23}), \num{20202} (\num{0.22}), \num{10201} (\num{0.15}) \\
+    \fname{t\_21.json} & \texttt{diva2:2060983} & \num{201} & \num{201} (\num{0.80}) & \num{20101}, \num{20103}, \num{20109} & \num{20103} (\num{0.29}), \num{20101} (\num{0.13}) \\
+    \fname{t\_210.json} & \texttt{diva2:1998953} & \num{101}, \num{102} & \num{101} (\num{0.78}), \num{202} (\num{0.31}), \num{102} (\num{0.21}) & \num{10105}, \num{10210}, \num{10212} & \num{20202} (\num{0.24}), \num{10105} (\num{0.23}) \\
+    \fname{t\_211.json} & \texttt{diva2:2086742} & \num{202} & \num{202} (\num{1.00}) & \num{20202} & \num{20202} (\num{1.00}) \\
+    \fname{t\_212.json} & \texttt{diva2:2058652} & \num{604} & \num{102} (\num{0.82}), \num{604} (\num{0.14}) & \num{60416} & \num{10204} (\num{0.95}), \num{60416} (\num{0.23}) \\
+    \fname{t\_213.json} & \texttt{diva2:2109213} & \num{210} & \num{210} (\num{0.25}) & \num{21003} & \textit{none} \\
+    \fname{t\_214.json} & \texttt{diva2:2059969} & \num{202} & \num{102} (\num{0.59}), \num{202} (\num{0.42}) & \num{20206} & \num{10201} (\num{0.34}), \num{20206} (\num{0.21}), \num{20203} (\num{0.20}), \num{20207} (\num{0.18}) \\
+    \fname{t\_215.json} & \texttt{diva2:2005312} & \num{202}, \num{207} & \num{202} (\num{0.99}), \num{207} (\num{0.55}) & \num{20299}, \num{20702} & \num{20299} (\num{0.60}), \num{20702} (\num{0.50}) \\
+    \fname{t\_216.json} & \texttt{diva2:1996061} & \num{102} & \num{202} (\num{0.96}), \num{102} (\num{0.23}) & \num{10201} & \num{20202} (\num{0.28}), \num{10201} (\num{0.25}), \num{20299} (\num{0.21}) \\
+    \fname{t\_217.json} & \texttt{diva2:1943433} & \num{202} & \num{202} (\num{1.00}), \num{203} (\num{0.37}), \num{201} (\num{0.24}) & \num{20202} & \num{20202} (\num{1.00}), \num{20302} (\num{0.44}), \num{20105} (\num{0.40}) \\
+    \fname{t\_218.json} & \texttt{diva2:2038379} & \num{202} & \num{102} (\num{0.87}), \num{202} (\num{0.77}) & \num{20201} & \num{20201} (\num{1.00}), \num{10201} (\num{0.39}), \num{10205} (\num{0.11}) \\
+    \fname{t\_219.json} & \texttt{diva2:1955886} & \num{202} & \num{202} (\num{1.00}), \num{102} (\num{0.63}) & \textit{none} & \num{20206} (\num{0.16}) \\
+    \fname{t\_22.json} & \texttt{diva2:2104293} & \num{605} & \num{105} (\num{0.16}), \num{401} (\num{0.11}), \num{601} (\num{0.11}), \num{507} (\num{0.11}) & \num{60504} & \num{40104} (\num{0.17}) \\
+    \fname{t\_220.json} & \texttt{diva2:1955314} & \num{102} & \num{102} (\num{0.93}) & \num{10204} & \num{10202} (\num{0.22}), \num{20307} (\num{0.14}) \\
+    \fname{t\_221.json} & \texttt{diva2:2015739} & \num{102} & \num{102} (\num{0.46}), \num{105} (\num{0.26}), \num{508} (\num{0.12}) & \num{10204} & \num{10204} (\num{0.26}), \num{20799} (\num{0.12}) \\
+    \fname{t\_222.json} & \texttt{diva2:1944833} & \num{202} & \num{202} (\num{0.97}) & \num{20299} & \num{20205} (\num{0.25}) \\
+    \fname{t\_223.json} & \texttt{diva2:1942769} & \num{102} & \num{102} (\num{0.83}) & \textit{none} & \num{10201} (\num{0.23}), \num{10204} (\num{0.16}) \\
+    \fname{t\_224.json} & \texttt{diva2:2109435} & \num{202} & \num{202} (\num{1.00}), \num{102} (\num{0.11}) & \num{20202} & \num{20202} (\num{1.00}), \num{20205} (\num{0.11}) \\
+    \fname{t\_225.json} & \texttt{diva2:1921206} & \num{102} & \num{102} (\num{1.00}) & \num{10201} & \num{10201} (\num{0.93}), \num{20206} (\num{0.20}) \\
+    \fname{t\_226.json} & \texttt{diva2:2107105} & \num{102} & \num{102} (\num{0.34}) & \num{10207} & \num{10501} (\num{0.19}), \num{10207} (\num{0.13}) \\
+    \fname{t\_227.json} & \texttt{diva2:2011966} & \num{202} & \num{202} (\num{1.00}) & \num{20205}, \num{20299} & \num{20202} (\num{0.76}), \num{20205} (\num{0.43}) \\
+    \fname{t\_228.json} & \texttt{diva2:2036393} & \num{202} & \num{202} (\num{1.00}) & \num{20203}, \num{20204}, \num{20205} & \num{20203} (\num{0.56}), \num{20204} (\num{0.38}), \num{20205} (\num{0.12}) \\
+    \fname{t\_229.json} & \texttt{diva2:2100547} & \num{202}, \num{303} & \num{211} (\num{0.58}), \num{604} (\num{0.52}), \num{102} (\num{0.44}), \num{509} (\num{0.25}), \num{203} (\num{0.16}) & \num{20206}, \num{30312} & \num{10204} (\num{0.50}), \num{21199} (\num{0.44}), \num{60416} (\num{0.42}), \num{50902} (\num{0.27}), \num{20307} (\num{0.11}) \\
+    \fname{t\_23.json} & \texttt{diva2:1956407} & \num{502} & \num{502} (\num{0.80}), \num{201} (\num{0.17}) & \num{50202} & \num{50201} (\num{0.35}) \\
+    \fname{t\_230.json} & \texttt{diva2:2022437} & \num{102} & \num{102} (\num{0.93}), \num{202} (\num{0.64}) & \num{10201} & \num{10201} (\num{0.46}), \num{20206} (\num{0.23}) \\
+    \fname{t\_231.json} & \texttt{diva2:1937629} & \num{202} & \num{202} (\num{0.90}), \num{102} (\num{0.21}) & \num{20201} & \num{20201} (\num{0.94}), \num{10201} (\num{0.15}), \num{10207} (\num{0.15}) \\
+    \fname{t\_232.json} & \texttt{diva2:2113880} & \num{202} & \num{102} (\num{0.83}), \num{101} (\num{0.15}) & \num{20202} & \num{10201} (\num{0.60}), \num{10106} (\num{0.11}) \\
+    \fname{t\_233.json} & \texttt{diva2:1924961} & \num{202} & \num{102} (\num{0.81}), \num{101} (\num{0.69}), \num{202} (\num{0.11}) & \textit{none} & \num{10201} (\num{0.80}), \num{10106} (\num{0.34}), \num{10105} (\num{0.12}) \\
+    \fname{t\_234.json} & \texttt{diva2:2015381} & \num{102} & \num{102} (\num{0.92}), \num{508} (\num{0.15}), \num{105} (\num{0.15}) & \num{10204} & \num{10204} (\num{0.92}), \num{50804} (\num{0.21}), \num{21199} (\num{0.15}) \\
+    \fname{t\_235.json} & \texttt{diva2:1958857} & \num{102} & \num{102} (\num{1.00}), \num{202} (\num{0.18}) & \num{10201} & \num{10201} (\num{0.43}), \num{20206} (\num{0.22}), \num{10105} (\num{0.14}) \\
+    \fname{t\_236.json} & \texttt{diva2:1942355} & \num{202} & \num{202} (\num{1.00}), \num{102} (\num{0.14}) & \num{20206} & \num{20206} (\num{0.34}), \num{20207} (\num{0.32}) \\
+    \fname{t\_237.json} & \texttt{diva2:2059296} & \num{202} & \num{202} (\num{0.93}), \num{102} (\num{0.57}) & \textit{none} & \num{20206} (\num{0.26}), \num{10201} (\num{0.16}), \num{20207} (\num{0.10}) \\
+    \fname{t\_238.json} & \texttt{diva2:2093677} & \num{202} & \num{202} (\num{1.00}) & \textit{none} & \num{20299} (\num{0.29}), \num{20204} (\num{0.23}) \\
+    \fname{t\_239.json} & \texttt{diva2:2115033} & \num{102}, \num{103} & \num{102} (\num{0.94}), \num{202} (\num{0.29}), \num{103} (\num{0.23}) & \num{10201}, \num{10206}, \num{10303} & \num{10201} (\num{1.00}), \num{10303} (\num{0.46}), \num{20206} (\num{0.40}) \\
+    \fname{t\_24.json} & \texttt{diva2:1917755} & \num{201} & \num{201} (\num{0.80}), \num{102} (\num{0.19}), \num{101} (\num{0.13}) & \num{20105} & \num{20105} (\num{1.00}), \num{10201} (\num{0.11}) \\
+    \fname{t\_240.json} & \texttt{diva2:1948439} & \num{202} & \num{202} (\num{0.95}) & \num{20209} & \num{20299} (\num{0.94}), \num{20304} (\num{0.18}) \\
+    \fname{t\_241.json} & \texttt{diva2:1960078} & \num{202} & \num{202} (\num{0.66}), \num{203} (\num{0.32}), \num{207} (\num{0.19}) & \textit{none} & \num{20304} (\num{0.33}), \num{20702} (\num{0.32}), \num{20299} (\num{0.18}) \\
+    \fname{t\_242.json} & \texttt{diva2:1925732} & \num{103} & \num{103} (\num{1.00}) & \num{10303} & \num{10303} (\num{1.00}) \\
+    \fname{t\_243.json} & \texttt{diva2:2052118} & \num{603} & \num{102} (\num{0.34}), \num{603} (\num{0.23}), \num{508} (\num{0.12}) & \num{60301}, \num{60302} & \num{10204} (\num{0.70}), \num{60302} (\num{0.44}) \\
+    \fname{t\_244.json} & \texttt{diva2:1939078} & \num{202} & \num{102} (\num{1.00}) & \textit{none} & \num{10201} (\num{0.84}) \\
+    \fname{t\_245.json} & \texttt{diva2:2007130} & \num{102} & \num{102} (\num{0.99}), \num{508} (\num{0.11}) & \num{10210} & \num{10208} (\num{0.35}), \num{10201} (\num{0.22}), \num{10202} (\num{0.10}) \\
+    \fname{t\_246.json} & \texttt{diva2:1932434} & \num{102}, \num{202} & \num{102} (\num{0.98}), \num{202} (\num{0.91}) & \num{10201}, \num{10210}, \num{20204} & \num{10201} (\num{0.92}), \num{20204} (\num{0.13}), \num{20203} (\num{0.11}) \\
+    \fname{t\_247.json} & \texttt{diva2:1956657} & \num{202} & \num{102} (\num{0.94}), \num{202} (\num{0.15}) & \num{20201} & \num{20201} (\num{0.54}), \num{10207} (\num{0.46}), \num{10201} (\num{0.34}) \\
+    \fname{t\_248.json} & \texttt{diva2:2051542} & \num{102} & \num{102} (\num{1.00}), \num{101} (\num{0.22}) & \num{10201} & \num{10201} (\num{0.77}), \num{10106} (\num{0.13}) \\
+    \fname{t\_249.json} & \texttt{diva2:2058853} & \num{102}, \num{604} & \num{604} (\num{0.71}), \num{509} (\num{0.28}), \num{211} (\num{0.11}) & \num{10204}, \num{60416} & \num{60416} (\num{0.78}), \num{50902} (\num{0.51}), \num{10204} (\num{0.29}), \num{21199} (\num{0.11}) \\
+    \fname{t\_25.json} & \texttt{diva2:2058724} & \num{201} & \num{102} (\num{0.38}), \num{201} (\num{0.32}) & \num{20105} & \num{20105} (\num{0.27}) \\
+    \fname{t\_250.json} & \texttt{diva2:2009036} & \num{202} & \num{103} (\num{0.59}), \num{205} (\num{0.35}), \num{210} (\num{0.18}) & \textit{none} & \num{10302} (\num{0.24}), \num{20505} (\num{0.12}), \num{10399} (\num{0.11}) \\
+    \fname{t\_251.json} & \texttt{diva2:1953105} & \num{102} & \num{102} (\num{0.76}), \num{202} (\num{0.11}) & \num{10201} & \num{10201} (\num{0.51}), \num{20207} (\num{0.10}) \\
+    \fname{t\_252.json} & \texttt{diva2:2013403} & \num{102} & \num{102} (\num{1.00}), \num{202} (\num{0.45}) & \num{10213} & \num{10201} (\num{0.63}), \num{20207} (\num{0.25}), \num{20206} (\num{0.10}) \\
+    \fname{t\_253.json} & \texttt{diva2:2016977} & \num{202} & \num{202} (\num{0.74}), \num{102} (\num{0.46}) & \num{20203} & \num{20204} (\num{0.37}), \num{20203} (\num{0.18}), \num{10201} (\num{0.11}) \\
+    \fname{t\_254.json} & \texttt{diva2:2061824} & \num{202} & \num{102} (\num{1.00}) & \num{20206} & \num{10201} (\num{1.00}) \\
+    \fname{t\_255.json} & \texttt{diva2:2058396} & \num{210} & \num{104} (\num{0.25}), \num{210} (\num{0.17}) & \num{21005} & \textit{none} \\
+    \fname{t\_256.json} & \texttt{diva2:1986194} & \num{102} & \num{301} (\num{1.00}) & \num{10201} & \num{30105} (\num{1.00}), \num{10203} (\num{0.13}) \\
+    \fname{t\_257.json} & \texttt{diva2:2050649} & \num{202} & \num{202} (\num{1.00}) & \num{20202} & \num{20202} (\num{1.00}), \num{20201} (\num{0.15}) \\
+    \fname{t\_258.json} & \texttt{diva2:2012871} & \num{202} & \num{102} (\num{0.90}), \num{202} (\num{0.20}) & \textit{none} & \num{10201} (\num{0.24}) \\
+    \fname{t\_259.json} & \texttt{diva2:1957558} & \num{202} & \num{202} (\num{0.99}) & \num{20299} & \num{20299} (\num{0.76}), \num{20202} (\num{0.23}) \\
+    \fname{t\_26.json} & \texttt{diva2:2021861} & \num{604} & \num{604} (\num{0.77}), \num{601} (\num{0.18}) & \num{60415} & \num{60407} (\num{0.30}), \num{60102} (\num{0.12}) \\
+    \fname{t\_260.json} & \texttt{diva2:2095765} & \num{202} & \num{202} (\num{1.00}) & \num{20203} & \num{20205} (\num{0.53}), \num{20203} (\num{0.41}), \num{20204} (\num{0.38}) \\
+    \fname{t\_261.json} & \texttt{diva2:2059471} & \num{102} & \num{102} (\num{0.27}), \num{202} (\num{0.27}), \num{101} (\num{0.12}) & \num{10201} & \num{10407} (\num{0.16}), \num{20206} (\num{0.15}) \\
+    \fname{t\_262.json} & \texttt{diva2:2107472} & \num{102} & \num{604} (\num{0.53}), \num{203} (\num{0.19}) & \num{10201} & \num{60412} (\num{0.64}), \num{20306} (\num{0.17}), \num{21199} (\num{0.11}) \\
+    \fname{t\_263.json} & \texttt{diva2:2057263} & \num{102} & \num{202} (\num{0.56}), \num{102} (\num{0.23}) & \num{10206} & \num{20206} (\num{0.20}) \\
+    \fname{t\_264.json} & \texttt{diva2:1942660} & \num{202} & \num{202} (\num{0.33}), \num{203} (\num{0.31}), \num{102} (\num{0.27}) & \num{20202} & \num{20302} (\num{0.22}), \num{20105} (\num{0.16}), \num{20201} (\num{0.14}), \num{10201} (\num{0.13}), \num{20202} (\num{0.13}) \\
+    \fname{t\_265.json} & \texttt{diva2:2111100} & \num{101}, \num{102} & \num{102} (\num{1.00}), \num{101} (\num{0.84}) & \num{10105}, \num{10201} & \num{10201} (\num{0.69}) \\
+    \fname{t\_266.json} & \texttt{diva2:1957701} & \num{202} & \num{202} (\num{0.28}) & \textit{none} & \num{20299} (\num{0.38}), \num{20304} (\num{0.14}) \\
+    \fname{t\_267.json} & \texttt{diva2:1942937} & \num{102} & \num{102} (\num{0.79}), \num{202} (\num{0.40}) & \textit{none} & \num{10205} (\num{0.22}), \num{10201} (\num{0.17}), \num{20206} (\num{0.11}) \\
+    \fname{t\_268.json} & \texttt{diva2:2011825} & \num{202} & \num{102} (\num{0.99}), \num{202} (\num{0.25}) & \num{20208} & \num{10207} (\num{0.54}), \num{20201} (\num{0.23}), \num{10201} (\num{0.13}) \\
+    \fname{t\_269.json} & \texttt{diva2:2053437} & \num{102} & \num{202} (\num{0.76}), \num{102} (\num{0.25}) & \num{10201} & \num{10201} (\num{0.14}), \num{20201} (\num{0.13}) \\
+    \fname{t\_27.json} & \texttt{diva2:2012260} & \num{201} & \num{201} (\num{0.82}) & \num{20105} & \num{20105} (\num{0.82}) \\
+    \fname{t\_270.json} & \texttt{diva2:2027820} & \num{103} & \num{103} (\num{0.88}) & \num{10305} & \num{10305} (\num{0.37}) \\
+    \fname{t\_271.json} & \texttt{diva2:2031623} & \num{202} & \num{202} (\num{0.93}), \num{206} (\num{0.10}) & \num{20299} & \num{20299} (\num{0.28}) \\
+    \fname{t\_272.json} & \texttt{diva2:2038904} & \num{202} & \num{102} (\num{0.96}), \num{101} (\num{0.41}) & \textit{none} & \num{10201} (\num{0.31}), \num{10207} (\num{0.30}) \\
+    \fname{t\_273.json} & \texttt{diva2:2060363} & \textit{none} & \num{202} (\num{0.75}), \num{102} (\num{0.20}) & \textit{none} & \textit{none} \\
+    \fname{t\_274.json} & \texttt{diva2:1958320} & \num{202} & \num{202} (\num{0.94}), \num{102} (\num{0.20}), \num{101} (\num{0.10}) & \textit{none} & \num{20203} (\num{0.46}), \num{10201} (\num{0.32}) \\
+    \fname{t\_275.json} & \texttt{diva2:2058649} & \num{202} & \num{202} (\num{0.70}), \num{102} (\num{0.26}), \num{101} (\num{0.10}) & \num{20202} & \num{20202} (\num{0.62}), \num{20201} (\num{0.16}), \num{10201} (\num{0.15}) \\
+    \fname{t\_276.json} & \texttt{diva2:2102948} & \num{102} & \num{102} (\num{1.00}) & \num{10201} & \num{10201} (\num{1.00}), \num{10207} (\num{0.65}), \num{10203} (\num{0.17}) \\
+    \fname{t\_277.json} & \texttt{diva2:2104072} & \num{202} & \num{102} (\num{0.88}), \num{202} (\num{0.12}) & \num{20201} & \num{10207} (\num{0.49}) \\
+    \fname{t\_278.json} & \texttt{diva2:2110728} & \num{102} & \num{102} (\num{0.54}), \num{202} (\num{0.53}) & \num{10201} & \num{10201} (\num{0.28}), \num{20202} (\num{0.16}), \num{10207} (\num{0.14}) \\
+    \fname{t\_279.json} & \texttt{diva2:1933329} & \num{202} & \num{202} (\num{0.97}), \num{102} (\num{0.14}) & \num{20203} & \num{20203} (\num{0.17}), \num{20205} (\num{0.15}), \num{20204} (\num{0.11}) \\
+    \fname{t\_28.json} & \texttt{diva2:1987574} & \num{604} & \num{504} (\num{0.36}), \num{604} (\num{0.28}), \num{405} (\num{0.13}) & \num{60415} & \num{60415} (\num{0.58}), \num{40505} (\num{0.32}) \\
+    \fname{t\_280.json} & \texttt{diva2:2038794} & \num{202} & \num{102} (\num{0.99}) & \textit{none} & \num{10201} (\num{0.20}) \\
+    \fname{t\_281.json} & \texttt{diva2:1959060} & \num{102} & \num{102} (\num{1.00}), \num{202} (\num{0.10}) & \num{10201} & \num{10201} (\num{1.00}) \\
+    \fname{t\_282.json} & \texttt{diva2:2030101} & \num{102} & \num{102} (\num{0.76}), \num{202} (\num{0.56}) & \num{10201} & \num{10201} (\num{0.88}), \num{20203} (\num{0.16}), \num{20206} (\num{0.11}) \\
+    \fname{t\_283.json} & \texttt{diva2:2012738} & \num{103} & \num{103} (\num{1.00}) & \num{10303} & \num{10303} (\num{1.00}) \\
+    \fname{t\_284.json} & \texttt{diva2:1939381} & \num{202} & \num{102} (\num{0.45}), \num{206} (\num{0.19}), \num{302} (\num{0.18}) & \num{20205} & \num{30218} (\num{0.30}), \num{20306} (\num{0.17}), \num{10208} (\num{0.14}), \num{20601} (\num{0.14}), \num{20205} (\num{0.13}) \\
+    \fname{t\_285.json} & \texttt{diva2:1988263} & \num{202} & \num{202} (\num{1.00}) & \num{20204} & \num{20204} (\num{0.39}), \num{20203} (\num{0.36}) \\
+    \fname{t\_286.json} & \texttt{diva2:1957827} & \num{202} & \num{102} (\num{0.31}), \num{101} (\num{0.27}), \num{202} (\num{0.11}) & \num{20299} & \num{10201} (\num{0.14}) \\
+    \fname{t\_287.json} & \texttt{diva2:2106428} & \num{202} & \num{202} (\num{0.61}), \num{102} (\num{0.33}) & \num{20206}, \num{20207} & \num{20206} (\num{0.65}) \\
+    \fname{t\_288.json} & \texttt{diva2:1991879} & \num{101}, \num{102} & \num{101} (\num{0.87}), \num{102} (\num{0.20}) & \num{10105}, \num{10201} & \num{10105} (\num{0.97}), \num{10201} (\num{0.16}) \\
+    \fname{t\_289.json} & \texttt{diva2:2060880} & \num{106}, \num{206} & \num{106} (\num{0.16}), \num{104} (\num{0.13}) & \textit{none} & \num{10401} (\num{0.29}) \\
+    \fname{t\_29.json} & \texttt{diva2:2055926} & \num{102}, \num{202}, \num{207} & \num{102} (\num{0.57}), \num{105} (\num{0.14}) & \num{20208}, \num{20703} & \textit{none} \\
+    \fname{t\_290.json} & \texttt{diva2:2056860} & \num{202} & \num{103} (\num{0.96}), \num{202} (\num{0.11}) & \textit{none} & \num{10302} (\num{1.00}), \num{20299} (\num{0.15}) \\
+    \fname{t\_291.json} & \texttt{diva2:1952141} & \num{202} & \num{102} (\num{0.37}), \num{202} (\num{0.23}) & \num{20201} & \num{20201} (\num{0.28}), \num{10201} (\num{0.23}), \num{10207} (\num{0.14}) \\
+    \fname{t\_292.json} & \texttt{diva2:2096124} & \num{202} & \num{202} (\num{1.00}), \num{102} (\num{0.13}) & \num{20202} & \num{20202} (\num{0.53}) \\
+    \fname{t\_293.json} & \texttt{diva2:2059054} & \num{202} & \num{202} (\num{0.32}) & \num{20202} & \textit{none} \\
+    \fname{t\_294.json} & \texttt{diva2:1937149} & \num{202} & \num{202} (\num{1.00}), \num{103} (\num{0.11}) & \num{20204} & \num{20299} (\num{0.56}), \num{20204} (\num{0.35}) \\
+    \fname{t\_295.json} & \texttt{diva2:2023389} & \num{102} & \num{102} (\num{0.86}) & \num{10211} & \num{10201} (\num{0.70}) \\
+    \fname{t\_296.json} & \texttt{diva2:2058554} & \num{202} & \num{202} (\num{0.73}), \num{203} (\num{0.20}) & \num{20209} & \num{20202} (\num{0.15}) \\
+    \fname{t\_297.json} & \texttt{diva2:2061895} & \num{103} & \num{103} (\num{1.00}) & \num{10303} & \num{10303} (\num{1.00}), \num{10399} (\num{0.13}) \\
+    \fname{t\_298.json} & \texttt{diva2:1951425} & \num{103} & \num{103} (\num{1.00}) & \num{10303} & \num{10303} (\num{1.00}) \\
+    \fname{t\_299.json} & \texttt{diva2:1958264} & \num{102} & \num{102} (\num{0.29}), \num{202} (\num{0.11}) & \num{10201} & \num{10201} (\num{0.21}) \\
+    \fname{t\_3.json} & \texttt{diva2:2022851} & \num{201} & \num{201} (\num{0.99}) & \textit{none} & \num{20106} (\num{0.73}), \num{20104} (\num{0.33}) \\
+    \fname{t\_30.json} & \texttt{diva2:2058883} & \num{201} & \num{102} (\num{0.16}), \num{201} (\num{0.11}), \num{202} (\num{0.11}) & \num{20105} & \num{20105} (\num{0.68}) \\
+    \fname{t\_300.json} & \texttt{diva2:2092146} & \num{604} & \num{604} (\num{0.92}) & \num{60416} & \num{60416} (\num{0.98}), \num{10204} (\num{0.15}) \\
+    \fname{t\_301.json} & \texttt{diva2:2006212} & \num{102} & \num{102} (\num{0.79}) & \textit{none} & \num{10204} (\num{0.29}), \num{10201} (\num{0.19}) \\
+    \fname{t\_302.json} & \texttt{diva2:2051735} & \num{202} & \num{202} (\num{1.00}), \num{102} (\num{0.58}) & \num{20204} & \num{10201} (\num{0.29}) \\
+    \fname{t\_303.json} & \texttt{diva2:1991852} & \num{102} & \num{102} (\num{1.00}) & \textit{none} & \num{10201} (\num{0.14}) \\
+    \fname{t\_304.json} & \texttt{diva2:2060737} & \num{103} & \num{103} (\num{0.68}), \num{105} (\num{0.34}) & \num{10303} & \num{10303} (\num{0.46}), \num{10305} (\num{0.12}), \num{10508} (\num{0.11}) \\
+    \fname{t\_305.json} & \texttt{diva2:1943976} & \num{103} & \num{103} (\num{0.90}) & \num{10303} & \num{10305} (\num{0.27}), \num{10303} (\num{0.23}) \\
+    \fname{t\_306.json} & \texttt{diva2:1957484} & \num{102}, \num{301} & \num{301} (\num{0.93}), \num{501} (\num{0.39}) & \num{10201}, \num{30105} & \num{30105} (\num{0.96}), \num{50101} (\num{0.10}) \\
+    \fname{t\_307.json} & \texttt{diva2:2001119} & \num{102} & \num{102} (\num{0.54}) & \textit{none} & \textit{none} \\
+    \fname{t\_308.json} & \texttt{diva2:2015915} & \num{202} & \num{202} (\num{1.00}), \num{203} (\num{0.17}) & \num{20202} & \num{20202} (\num{0.61}), \num{20205} (\num{0.22}), \num{20302} (\num{0.16}) \\
+    \fname{t\_309.json} & \texttt{diva2:2025278} & \num{202} & \num{202} (\num{1.00}) & \num{20203} & \num{20204} (\num{0.31}), \num{20205} (\num{0.27}) \\
+    \fname{t\_31.json} & \texttt{diva2:2039786} & \num{507} & \num{507} (\num{0.65}), \num{509} (\num{0.40}) & \num{50701} & \num{50701} (\num{0.37}), \num{50999} (\num{0.21}), \num{60415} (\num{0.18}) \\
+    \fname{t\_310.json} & \texttt{diva2:2097690} & \num{202} & \num{202} (\num{0.98}), \num{103} (\num{0.12}) & \num{20204} & \num{20299} (\num{0.19}), \num{10399} (\num{0.12}) \\
+    \fname{t\_311.json} & \texttt{diva2:2114974} & \num{202} & \num{202} (\num{1.00}), \num{102} (\num{0.10}) & \num{20202} & \num{20202} (\num{1.00}) \\
+    \fname{t\_312.json} & \texttt{diva2:2115444} & \num{102} & \num{102} (\num{0.82}), \num{501} (\num{0.48}), \num{301} (\num{0.31}) & \num{10201} & \num{10201} (\num{0.28}), \num{30105} (\num{0.27}), \num{50101} (\num{0.19}), \num{10208} (\num{0.19}) \\
+    \fname{t\_313.json} & \texttt{diva2:2049659} & \num{102} & \num{102} (\num{0.96}), \num{202} (\num{0.28}) & \textit{none} & \num{10201} (\num{0.85}) \\
+    \fname{t\_314.json} & \texttt{diva2:1930295} & \num{202} & \num{202} (\num{1.00}) & \num{20299} & \num{20299} (\num{1.00}), \num{20205} (\num{0.10}) \\
+    \fname{t\_315.json} & \texttt{diva2:2055864} & \num{102}, \num{202}, \num{302} & \num{102} (\num{1.00}), \num{302} (\num{0.16}) & \num{10210}, \num{20208}, \num{30206} & \num{10201} (\num{1.00}) \\
+    \fname{t\_316.json} & \texttt{diva2:2016485} & \num{202}, \num{210} & \num{202} (\num{1.00}) & \num{20203}, \num{20299}, \num{21002} & \num{20299} (\num{0.97}), \num{20204} (\num{0.10}) \\
+    \fname{t\_317.json} & \texttt{diva2:1957631} & \num{202} & \num{202} (\num{0.94}), \num{102} (\num{0.25}) & \num{20202} & \num{20201} (\num{0.68}), \num{20202} (\num{0.57}), \num{10201} (\num{0.10}) \\
+    \fname{t\_318.json} & \texttt{diva2:2108585} & \num{104}, \num{106}, \num{206}, \num{301}, \num{302} & \num{206} (\num{0.29}), \num{302} (\num{0.15}), \num{304} (\num{0.15}) & \num{10401}, \num{30102}, \num{30215} & \textit{none} \\
+    \fname{t\_319.json} & \texttt{diva2:2011779} & \num{102}, \num{604} & \num{102} (\num{0.61}), \num{604} (\num{0.45}), \num{211} (\num{0.18}) & \num{10201}, \num{60408}, \num{60412} & \num{21199} (\num{0.17}), \num{60408} (\num{0.13}) \\
+    \fname{t\_32.json} & \texttt{diva2:2009196} & \num{502} & \num{502} (\num{1.00}), \num{509} (\num{0.10}) & \num{50202} & \num{50202} (\num{0.83}) \\
+    \fname{t\_320.json} & \texttt{diva2:2057712} & \num{202} & \num{202} (\num{1.00}) & \num{20205} & \num{20205} (\num{1.00}), \num{20202} (\num{0.21}) \\
+    \fname{t\_321.json} & \texttt{diva2:2058530} & \num{102} & \num{102} (\num{0.93}) & \num{10207} & \num{10201} (\num{0.49}) \\
+    \fname{t\_322.json} & \texttt{diva2:1960497} & \num{102} & \num{102} (\num{1.00}), \num{202} (\num{0.82}) & \num{10201} & \num{10201} (\num{0.65}), \num{20203} (\num{0.39}), \num{20204} (\num{0.36}), \num{20206} (\num{0.22}) \\
+    \fname{t\_323.json} & \texttt{diva2:1957409} & \num{202} & \num{202} (\num{0.99}), \num{102} (\num{0.16}) & \num{20203} & \num{20203} (\num{0.39}), \num{20202} (\num{0.21}), \num{10201} (\num{0.15}) \\
+    \fname{t\_324.json} & \texttt{diva2:2053075} & \num{202} & \num{102} (\num{0.86}), \num{202} (\num{0.75}) & \num{20203} & \num{20204} (\num{0.37}), \num{10201} (\num{0.33}), \num{20203} (\num{0.33}) \\
+    \fname{t\_325.json} & \texttt{diva2:1988881} & \num{102} & \num{102} (\num{1.00}) & \textit{none} & \num{10208} (\num{0.23}) \\
+    \fname{t\_326.json} & \texttt{diva2:2013047} & \num{102} & \num{102} (\num{0.93}) & \num{10201}, \num{10214} & \num{10201} (\num{0.97}), \num{20206} (\num{0.39}) \\
+    \fname{t\_327.json} & \texttt{diva2:1958212} & \num{202} & \num{202} (\num{1.00}) & \num{20207}, \num{20299} & \num{20207} (\num{0.16}), \num{20206} (\num{0.14}), \num{20299} (\num{0.13}) \\
+    \fname{t\_328.json} & \texttt{diva2:1917063} & \num{103}, \num{202}, \num{210} & \num{210} (\num{0.36}), \num{104} (\num{0.24}), \num{103} (\num{0.23}), \num{202} (\num{0.19}) & \num{10302}, \num{20299} & \num{10302} (\num{0.18}), \num{20299} (\num{0.13}) \\
+    \fname{t\_329.json} & \texttt{diva2:1990523} & \textit{none} & \num{302} (\num{0.23}), \num{106} (\num{0.17}), \num{206} (\num{0.17}), \num{104} (\num{0.11}), \num{304} (\num{0.11}) & \textit{none} & \num{30209} (\num{0.23}), \num{30109} (\num{0.20}), \num{10401} (\num{0.18}) \\
+    \fname{t\_33.json} & \texttt{diva2:2014482} & \num{201} & \num{201} (\num{1.00}) & \num{20109} & \num{20104} (\num{0.93}), \num{20103} (\num{0.19}) \\
+    \fname{t\_330.json} & \texttt{diva2:1992554} & \num{202} & \num{103} (\num{0.91}), \num{202} (\num{0.89}) & \num{20204} & \num{20299} (\num{0.39}), \num{10399} (\num{0.16}) \\
+    \fname{t\_331.json} & \texttt{diva2:1962328} & \num{604} & \num{601} (\num{0.23}) & \num{60416} & \textit{none} \\
+    \fname{t\_332.json} & \texttt{diva2:2060529} & \num{202} & \num{202} (\num{0.76}) & \textit{none} & \num{20299} (\num{0.31}) \\
+    \fname{t\_333.json} & \texttt{diva2:2031370} & \num{202} & \num{202} (\num{0.74}) & \textit{none} & \num{20299} (\num{0.31}) \\
+    \fname{t\_334.json} & \texttt{diva2:2058715} & \num{505}, \num{508}, \num{509}, \num{604} & \num{604} (\num{0.28}), \num{509} (\num{0.13}), \num{503} (\num{0.12}) & \num{50501}, \num{50503}, \num{50804}, \num{60412} & \textit{none} \\
+    \fname{t\_335.json} & \texttt{diva2:2001853} & \num{102} & \num{102} (\num{1.00}) & \num{10210} & \num{10201} (\num{0.67}) \\
+    \fname{t\_336.json} & \texttt{diva2:2057739} & \num{202} & \num{202} (\num{0.74}) & \num{20209} & \num{20299} (\num{0.12}) \\
+    \fname{t\_337.json} & \texttt{diva2:2104431} & \num{202} & \num{202} (\num{1.00}), \num{203} (\num{0.10}) & \textit{none} & \num{20299} (\num{0.75}) \\
+    \fname{t\_338.json} & \texttt{diva2:2058802} & \num{202} & \num{202} (\num{0.98}), \num{102} (\num{0.18}) & \num{20201} & \num{20201} (\num{0.45}), \num{20202} (\num{0.31}), \num{10201} (\num{0.13}) \\
+    \fname{t\_339.json} & \texttt{diva2:2113861} & \num{102} & \num{102} (\num{0.49}), \num{202} (\num{0.26}) & \num{10201} & \num{20201} (\num{0.50}), \num{10207} (\num{0.16}), \num{10201} (\num{0.12}) \\
+    \fname{t\_34.json} & \texttt{diva2:2098062} & \num{201} & \num{201} (\num{1.00}), \num{207} (\num{0.18}) & \num{20101}, \num{20103} & \num{20102} (\num{0.88}), \num{20103} (\num{0.37}) \\
+    \fname{t\_340.json} & \texttt{diva2:1989146} & \num{202} & \num{202} (\num{1.00}) & \num{20209} & \num{20202} (\num{0.75}), \num{20299} (\num{0.44}) \\
+    \fname{t\_341.json} & \texttt{diva2:2003743} & \num{202} & \num{104} (\num{0.33}), \num{202} (\num{0.30}), \num{103} (\num{0.14}) & \num{20299} & \num{10403} (\num{0.18}), \num{20299} (\num{0.12}) \\
+    \fname{t\_342.json} & \texttt{diva2:1955902} & \num{102} & \num{101} (\num{0.88}), \num{102} (\num{0.77}) & \num{10201} & \num{10105} (\num{0.85}), \num{10201} (\num{0.69}) \\
+    \fname{t\_343.json} & \texttt{diva2:2020907} & \num{202} & \num{202} (\num{1.00}), \num{102} (\num{0.49}) & \textit{none} & \num{20203} (\num{0.57}), \num{20205} (\num{0.53}) \\
+    \fname{t\_344.json} & \texttt{diva2:1956747} & \num{202} & \num{102} (\num{1.00}), \num{202} (\num{0.14}) & \num{20206} & \num{10201} (\num{0.63}), \num{20206} (\num{0.12}) \\
+    \fname{t\_345.json} & \texttt{diva2:2034117} & \num{202} & \num{202} (\num{1.00}) & \num{20202} & \num{20202} (\num{0.97}) \\
+    \fname{t\_346.json} & \texttt{diva2:2051496} & \num{202} & \num{202} (\num{0.69}), \num{102} (\num{0.14}) & \num{20201} & \num{20202} (\num{0.23}), \num{20302} (\num{0.14}) \\
+    \fname{t\_347.json} & \texttt{diva2:1938150} & \num{202} & \num{202} (\num{1.00}) & \num{20201}, \num{20202} & \num{20202} (\num{0.89}), \num{20302} (\num{0.10}) \\
+    \fname{t\_348.json} & \texttt{diva2:2007310} & \num{202} & \num{202} (\num{0.77}), \num{102} (\num{0.17}) & \num{20207} & \num{10201} (\num{0.18}), \num{10206} (\num{0.14}), \num{20203} (\num{0.11}) \\
+    \fname{t\_349.json} & \texttt{diva2:1921649} & \num{202} & \num{202} (\num{1.00}) & \num{20299} & \num{20205} (\num{0.23}), \num{20299} (\num{0.19}) \\
+    \fname{t\_35.json} & \texttt{diva2:2037425} & \num{201} & \num{201} (\num{0.80}), \num{207} (\num{0.19}) & \textit{none} & \num{20103} (\num{0.60}), \num{20702} (\num{0.21}), \num{20102} (\num{0.20}) \\
+    \fname{t\_350.json} & \texttt{diva2:2001492} & \textit{none} & \num{202} (\num{1.00}) & \textit{none} & \num{20299} (\num{1.00}), \num{20202} (\num{0.10}) \\
+    \fname{t\_351.json} & \texttt{diva2:2056826} & \num{202} & \num{202} (\num{1.00}) & \textit{none} & \num{20299} (\num{0.84}) \\
+    \fname{t\_352.json} & \texttt{diva2:2003921} & \num{202} & \num{202} (\num{1.00}) & \textit{none} & \num{20299} (\num{0.66}), \num{20204} (\num{0.51}), \num{20205} (\num{0.15}) \\
+    \fname{t\_353.json} & \texttt{diva2:2051832} & \num{202} & \num{202} (\num{0.27}), \num{102} (\num{0.17}), \num{101} (\num{0.12}) & \num{20202} & \num{10201} (\num{0.25}), \num{20202} (\num{0.15}), \num{10106} (\num{0.12}) \\
+    \fname{t\_354.json} & \texttt{diva2:2094462} & \num{106} & \num{106} (\num{0.99}), \num{102} (\num{0.37}), \num{101} (\num{0.28}) & \num{10610} & \num{10203} (\num{0.58}), \num{10615} (\num{0.27}), \num{10610} (\num{0.26}), \num{30108} (\num{0.10}) \\
+    \fname{t\_355.json} & \texttt{diva2:2063371} & \num{102} & \num{102} (\num{0.56}), \num{603} (\num{0.20}) & \num{10204} & \num{10204} (\num{0.71}), \num{60302} (\num{0.11}) \\
+    \fname{t\_356.json} & \texttt{diva2:1923321} & \num{103} & \num{103} (\num{1.00}) & \num{10303} & \num{10303} (\num{0.97}) \\
+    \fname{t\_357.json} & \texttt{diva2:2062127} & \num{102} & \num{102} (\num{0.88}) & \num{10201} & \num{60201} (\num{0.52}), \num{10208} (\num{0.22}), \num{10201} (\num{0.12}) \\
+    \fname{t\_358.json} & \texttt{diva2:1954045} & \num{102}, \num{202}, \num{301} & \num{202} (\num{0.44}), \num{301} (\num{0.28}), \num{102} (\num{0.26}), \num{106} (\num{0.20}) & \num{10203}, \num{20299}, \num{30105} & \num{30105} (\num{0.24}), \num{10203} (\num{0.20}) \\
+    \fname{t\_359.json} & \texttt{diva2:2108886} & \num{202} & \num{202} (\num{0.80}), \num{102} (\num{0.28}) & \num{20204} & \textit{none} \\
+    \fname{t\_36.json} & \texttt{diva2:1994258} & \num{201} & \num{201} (\num{1.00}) & \num{20105} & \num{20105} (\num{0.94}) \\
+    \fname{t\_360.json} & \texttt{diva2:2109480} & \num{202} & \num{202} (\num{0.63}), \num{101} (\num{0.20}) & \textit{none} & \num{10106} (\num{0.26}), \num{20299} (\num{0.20}) \\
+    \fname{t\_361.json} & \texttt{diva2:2048716} & \num{202} & \num{202} (\num{0.96}), \num{102} (\num{0.12}) & \num{20203} & \num{20204} (\num{0.89}), \num{20205} (\num{0.30}), \num{20203} (\num{0.24}), \num{20207} (\num{0.11}) \\
+    \fname{t\_362.json} & \texttt{diva2:2110198} & \num{202} & \num{102} (\num{0.56}), \num{202} (\num{0.18}) & \num{20207} & \num{10201} (\num{0.32}), \num{20207} (\num{0.15}) \\
+    \fname{t\_363.json} & \texttt{diva2:2103477} & \num{102} & \num{102} (\num{0.81}) & \num{10201} & \num{10208} (\num{0.35}), \num{10201} (\num{0.33}), \num{60201} (\num{0.15}) \\
+    \fname{t\_364.json} & \texttt{diva2:2105419} & \num{202} & \num{102} (\num{0.78}) & \num{20208} & \num{10207} (\num{0.46}) \\
+    \fname{t\_365.json} & \texttt{diva2:1937581} & \num{102} & \num{102} (\num{1.00}), \num{202} (\num{0.19}) & \num{10201} & \num{10201} (\num{0.79}), \num{20206} (\num{0.12}) \\
+    \fname{t\_366.json} & \texttt{diva2:1942157} & \num{102} & \num{102} (\num{1.00}), \num{202} (\num{0.29}) & \num{10201} & \num{10201} (\num{0.58}), \num{20206} (\num{0.19}) \\
+    \fname{t\_367.json} & \texttt{diva2:1927535} & \num{202} & \num{202} (\num{1.00}), \num{102} (\num{0.53}) & \num{20203} & \num{20203} (\num{0.58}), \num{20204} (\num{0.36}), \num{10201} (\num{0.20}) \\
+    \fname{t\_368.json} & \texttt{diva2:2091786} & \num{202} & \num{202} (\num{1.00}) & \textit{none} & \num{20204} (\num{0.82}), \num{20203} (\num{0.54}) \\
+    \fname{t\_369.json} & \texttt{diva2:1956653} & \num{202} & \num{102} (\num{0.48}), \num{202} (\num{0.21}) & \textit{none} & \num{20206} (\num{0.58}), \num{10201} (\num{0.12}) \\
+    \fname{t\_37.json} & \texttt{diva2:2039104} & \num{201}, \num{502} & \num{201} (\num{0.81}), \num{502} (\num{0.34}) & \num{20102}, \num{20105}, \num{50202} & \num{20105} (\num{0.55}), \num{50202} (\num{0.34}), \num{20102} (\num{0.20}) \\
+    \fname{t\_370.json} & \texttt{diva2:2013003} & \num{102} & \num{102} (\num{0.84}), \num{202} (\num{0.19}) & \num{10201} & \num{10207} (\num{0.26}), \num{20206} (\num{0.11}) \\
+    \fname{t\_371.json} & \texttt{diva2:2035863} & \num{102} & \num{102} (\num{0.73}), \num{202} (\num{0.29}) & \num{10210}, \num{10212}, \num{10214} & \num{10201} (\num{0.37}) \\
+    \fname{t\_372.json} & \texttt{diva2:2017058} & \num{102} & \num{202} (\num{0.64}), \num{102} (\num{0.15}) & \num{10202} & \num{10201} (\num{0.14}) \\
+    \fname{t\_373.json} & \texttt{diva2:1958983} & \num{102} & \num{102} (\num{1.00}), \num{202} (\num{0.18}) & \num{10201} & \num{10201} (\num{0.67}), \num{20201} (\num{0.28}), \num{10207} (\num{0.17}), \num{20206} (\num{0.10}) \\
+    \fname{t\_374.json} & \texttt{diva2:2014390} & \num{102} & \num{102} (\num{0.99}), \num{202} (\num{0.11}) & \num{10201} & \num{10201} (\num{0.38}) \\
+    \fname{t\_375.json} & \texttt{diva2:2048985} & \num{202} & \num{202} (\num{1.00}) & \num{20204} & \num{20205} (\num{0.83}), \num{20203} (\num{0.75}), \num{20204} (\num{0.47}) \\
+    \fname{t\_376.json} & \texttt{diva2:2055472} & \num{202} & \num{102} (\num{0.89}), \num{202} (\num{0.15}) & \num{20207} & \num{10201} (\num{0.25}), \num{20207} (\num{0.12}), \num{10205} (\num{0.11}) \\
+    \fname{t\_377.json} & \texttt{diva2:2022722} & \num{203} & \num{203} (\num{0.45}) & \num{20306} & \num{20306} (\num{0.70}) \\
+    \fname{t\_378.json} & \texttt{diva2:2012109} & \num{202}, \num{206} & \num{104} (\num{0.43}), \num{205} (\num{0.28}), \num{206} (\num{0.27}), \num{210} (\num{0.10}), \num{202} (\num{0.10}) & \num{20299} & \textit{none} \\
+    \fname{t\_379.json} & \texttt{diva2:2055601} & \num{202} & \num{102} (\num{0.42}), \num{101} (\num{0.28}), \num{202} (\num{0.13}) & \num{20208} & \num{10201} (\num{0.13}) \\
+    \fname{t\_38.json} & \texttt{diva2:2052768} & \num{509} & \num{507} (\num{0.30}), \num{509} (\num{0.26}), \num{105} (\num{0.13}) & \num{50999} & \num{50999} (\num{0.23}) \\
+    \fname{t\_380.json} & \texttt{diva2:2101983} & \num{102} & \num{102} (\num{0.82}) & \textit{none} & \num{20206} (\num{0.34}), \num{10205} (\num{0.25}), \num{10201} (\num{0.18}), \num{10206} (\num{0.11}) \\
+    \fname{t\_381.json} & \texttt{diva2:2111411} & \num{602} & \num{102} (\num{0.50}), \num{602} (\num{0.17}) & \num{60201} & \num{10208} (\num{0.79}), \num{60201} (\num{0.11}) \\
+    \fname{t\_382.json} & \texttt{diva2:1955629} & \num{102} & \num{509} (\num{0.41}), \num{105} (\num{0.10}) & \num{10204} & \num{50999} (\num{0.25}) \\
+    \fname{t\_383.json} & \texttt{diva2:1957924} & \num{205} & \num{205} (\num{0.78}) & \num{20506} & \num{20506} (\num{0.46}) \\
+    \fname{t\_384.json} & \texttt{diva2:1922306} & \textit{none} & \num{102} (\num{0.88}), \num{202} (\num{0.22}) & \textit{none} & \num{20307} (\num{0.32}), \num{10201} (\num{0.26}) \\
+    \fname{t\_385.json} & \texttt{diva2:2095308} & \num{503} & \num{503} (\num{0.84}) & \textit{none} & \num{50301} (\num{0.18}) \\
+    \fname{t\_386.json} & \texttt{diva2:1939838} & \num{102}, \num{205} & \num{205} (\num{0.98}) & \textit{none} & \num{20506} (\num{0.66}) \\
+    \fname{t\_387.json} & \texttt{diva2:1940265} & \num{203} & \num{203} (\num{1.00}) & \num{20307} & \num{20307} (\num{0.92}) \\
+    \fname{t\_388.json} & \texttt{diva2:2023591} & \num{205} & \num{205} (\num{0.69}), \num{104} (\num{0.30}), \num{103} (\num{0.24}) & \textit{none} & \num{10304} (\num{0.22}), \num{10404} (\num{0.20}), \num{10403} (\num{0.13}) \\
+    \fname{t\_389.json} & \texttt{diva2:2036462} & \num{503} & \num{503} (\num{0.99}) & \textit{none} & \num{50302} (\num{0.10}) \\
+    \fname{t\_39.json} & \texttt{diva2:1992563} & \num{507} & \num{509} (\num{0.22}), \num{507} (\num{0.12}) & \num{50701} & \num{50999} (\num{0.12}) \\
+    \fname{t\_390.json} & \texttt{diva2:2079695} & \num{205} & \num{104} (\num{0.62}) & \textit{none} & \num{10403} (\num{0.19}) \\
+    \fname{t\_391.json} & \texttt{diva2:2005316} & \num{102}, \num{203} & \num{102} (\num{1.00}) & \num{10205}, \num{20307} & \num{10201} (\num{0.51}) \\
+    \fname{t\_392.json} & \texttt{diva2:1958929} & \num{503} & \num{503} (\num{1.00}) & \textit{none} & \num{50301} (\num{0.34}) \\
+    \fname{t\_393.json} & \texttt{diva2:2015671} & \num{509} & \num{509} (\num{0.23}), \num{203} (\num{0.19}) & \num{50902}, \num{50903} & \num{20307} (\num{0.16}), \num{50202} (\num{0.10}) \\
+    \fname{t\_394.json} & \texttt{diva2:1940497} & \num{204} & \num{203} (\num{0.52}), \num{207} (\num{0.34}), \num{204} (\num{0.30}) & \textit{none} & \num{20702} (\num{0.38}), \num{20304} (\num{0.31}) \\
+    \fname{t\_395.json} & \texttt{diva2:2045499} & \num{205} & \num{104} (\num{0.58}) & \textit{none} & \num{10403} (\num{0.38}) \\
+    \fname{t\_396.json} & \texttt{diva2:2010763} & \num{204}, \num{205} & \num{204} (\num{0.74}), \num{205} (\num{0.28}), \num{203} (\num{0.25}) & \textit{none} & \num{20304} (\num{0.11}) \\
+    \fname{t\_397.json} & \texttt{diva2:1960528} & \num{205} & \num{205} (\num{0.98}), \num{203} (\num{0.54}) & \num{20506} & \textit{none} \\
+    \fname{t\_398.json} & \texttt{diva2:2108375} & \num{207} & \num{211} (\num{0.12}) & \num{20799} & \num{20307} (\num{0.15}) \\
+    \fname{t\_399.json} & \texttt{diva2:1997497} & \num{205} & \num{205} (\num{1.00}) & \num{20506} & \num{20506} (\num{0.89}), \num{20304} (\num{0.10}) \\
+    \fname{t\_4.json} & \texttt{diva2:1994485} & \num{201} & \num{201} (\num{0.93}), \num{207} (\num{0.14}), \num{203} (\num{0.12}) & \num{20104} & \num{20104} (\num{0.92}) \\
+    \fname{t\_40.json} & \texttt{diva2:1960134} & \num{207} & \num{207} (\num{0.39}), \num{102} (\num{0.25}), \num{105} (\num{0.10}) & \num{20703} & \num{20703} (\num{0.58}), \num{10207} (\num{0.31}) \\
+    \fname{t\_400.json} & \texttt{diva2:1987211} & \num{502} & \num{502} (\num{1.00}) & \num{50201} & \num{50201} (\num{0.68}), \num{50202} (\num{0.25}) \\
+    \fname{t\_401.json} & \texttt{diva2:1989284} & \textit{none} & \num{203} (\num{0.87}), \num{502} (\num{0.14}) & \textit{none} & \num{20307} (\num{0.74}), \num{50202} (\num{0.15}) \\
+    \fname{t\_402.json} & \texttt{diva2:1953076} & \num{207} & \num{203} (\num{0.43}), \num{207} (\num{0.22}) & \num{20702} & \num{20304} (\num{0.95}), \num{20702} (\num{0.42}) \\
+    \fname{t\_403.json} & \texttt{diva2:1923448} & \num{205} & \num{205} (\num{0.78}), \num{203} (\num{0.39}) & \textit{none} & \num{20301} (\num{0.60}), \num{20599} (\num{0.16}), \num{20505} (\num{0.12}) \\
+    \fname{t\_404.json} & \texttt{diva2:1937776} & \num{203} & \num{203} (\num{0.39}), \num{202} (\num{0.36}), \num{201} (\num{0.10}) & \num{20305} & \num{20207} (\num{0.36}), \num{20206} (\num{0.11}) \\
+    \fname{t\_405.json} & \texttt{diva2:2027356} & \num{102}, \num{202} & \num{102} (\num{0.90}), \num{202} (\num{0.28}) & \num{10201}, \num{10210}, \num{20204} & \num{10201} (\num{0.83}), \num{20204} (\num{0.10}) \\
+    \fname{t\_406.json} & \texttt{diva2:1952775} & \num{207} & \num{207} (\num{0.94}), \num{105} (\num{0.20}) & \num{20702} & \num{20702} (\num{0.84}), \num{20304} (\num{0.18}) \\
+    \fname{t\_407.json} & \texttt{diva2:1945971} & \num{203} & \num{203} (\num{1.00}) & \num{20302} & \num{20302} (\num{0.80}), \num{20306} (\num{0.77}), \num{20304} (\num{0.44}) \\
+    \fname{t\_408.json} & \texttt{diva2:1952450} & \num{203} & \num{203} (\num{1.00}) & \textit{none} & \num{20399} (\num{0.97}) \\
+    \fname{t\_409.json} & \texttt{diva2:1993373} & \num{503} & \num{503} (\num{1.00}) & \num{50301} & \num{50301} (\num{0.58}), \num{50304} (\num{0.12}) \\
+    \fname{t\_41.json} & \texttt{diva2:1997277} & \textit{none} & \num{506} (\num{0.35}), \num{509} (\num{0.23}) & \textit{none} & \num{50601} (\num{0.17}), \num{50999} (\num{0.17}) \\
+    \fname{t\_410.json} & \texttt{diva2:2107346} & \num{503} & \num{503} (\num{0.89}) & \num{50302} & \num{50302} (\num{0.18}) \\
+    \fname{t\_411.json} & \texttt{diva2:1959323} & \num{503} & \num{503} (\num{0.90}) & \num{50301} & \num{50301} (\num{0.16}) \\
+    \fname{t\_412.json} & \texttt{diva2:2092336} & \num{503} & \num{503} (\num{1.00}) & \textit{none} & \num{50302} (\num{0.30}) \\
+    \fname{t\_413.json} & \texttt{diva2:2061500} & \num{205} & \num{205} (\num{1.00}) & \num{20506} & \num{20506} (\num{1.00}) \\
+    \fname{t\_414.json} & \texttt{diva2:1984370} & \num{502} & \num{502} (\num{1.00}) & \num{50201} & \num{50201} (\num{0.99}), \num{50202} (\num{0.11}) \\
+    \fname{t\_415.json} & \texttt{diva2:2010544} & \num{503}, \num{504}, \num{509} & \num{503} (\num{0.67}), \num{504} (\num{0.10}) & \num{50399}, \num{50401}, \num{50906} & \num{50301} (\num{0.27}) \\
+    \fname{t\_416.json} & \texttt{diva2:2053117} & \num{202} & \num{202} (\num{1.00}), \num{102} (\num{0.13}) & \num{20201} & \num{10201} (\num{0.11}) \\
+    \fname{t\_417.json} & \texttt{diva2:1957511} & \num{203} & \num{203} (\num{1.00}), \num{103} (\num{0.13}) & \num{20304} & \num{20304} (\num{0.67}), \num{20399} (\num{0.17}) \\
+    \fname{t\_418.json} & \texttt{diva2:1957698} & \num{203} & \num{203} (\num{1.00}) & \num{20302} & \num{20306} (\num{0.33}), \num{20302} (\num{0.17}), \num{20304} (\num{0.11}) \\
+    \fname{t\_419.json} & \texttt{diva2:2057963} & \num{203} & \num{203} (\num{0.93}), \num{211} (\num{0.11}) & \num{20307} & \num{20307} (\num{0.77}), \num{21199} (\num{0.16}), \num{20399} (\num{0.12}) \\
+    \fname{t\_42.json} & \texttt{diva2:2035104} & \num{509} & \num{509} (\num{0.48}), \num{105} (\num{0.15}), \num{401} (\num{0.11}) & \textit{none} & \num{50999} (\num{0.31}) \\
+    \fname{t\_420.json} & \texttt{diva2:2014840} & \num{203} & \num{203} (\num{1.00}), \num{211} (\num{0.24}) & \num{20307} & \num{20307} (\num{0.74}), \num{21199} (\num{0.21}), \num{20399} (\num{0.18}) \\
+    \fname{t\_421.json} & \texttt{diva2:2017126} & \num{205} & \num{205} (\num{1.00}) & \num{20506} & \num{20506} (\num{0.68}), \num{20599} (\num{0.13}) \\
+    \fname{t\_422.json} & \texttt{diva2:1959112} & \num{205} & \num{205} (\num{1.00}), \num{104} (\num{0.12}) & \num{20599} & \num{20599} (\num{0.31}), \num{20506} (\num{0.10}) \\
+    \fname{t\_423.json} & \texttt{diva2:1943367} & \num{202}, \num{203} & \num{203} (\num{0.61}), \num{202} (\num{0.41}), \num{102} (\num{0.12}) & \num{20201}, \num{20307} & \num{20201} (\num{0.13}) \\
+    \fname{t\_424.json} & \texttt{diva2:2057327} & \num{105}, \num{207} & \num{207} (\num{0.51}), \num{105} (\num{0.32}), \num{506} (\num{0.11}) & \num{10501}, \num{20702}, \num{20707} & \num{20707} (\num{0.22}), \num{20702} (\num{0.14}) \\
+    \fname{t\_425.json} & \texttt{diva2:1942893} & \num{202}, \num{203} & \num{202} (\num{0.93}), \num{102} (\num{0.36}) & \num{20201}, \num{20202}, \num{20302} & \num{20202} (\num{0.31}), \num{10201} (\num{0.23}), \num{20201} (\num{0.12}) \\
+    \fname{t\_426.json} & \texttt{diva2:1987039} & \num{102}, \num{201}, \num{211} & \num{102} (\num{0.40}), \num{211} (\num{0.30}), \num{201} (\num{0.25}) & \num{10204}, \num{20105}, \num{21199} & \num{21199} (\num{0.33}), \num{10201} (\num{0.15}), \num{20105} (\num{0.15}) \\
+    \fname{t\_427.json} & \texttt{diva2:2060849} & \num{202} & \num{102} (\num{0.12}), \num{202} (\num{0.11}) & \num{20207} & \num{10205} (\num{0.17}), \num{20206} (\num{0.14}), \num{10201} (\num{0.10}) \\
+    \fname{t\_428.json} & \texttt{diva2:1957938} & \num{205} & \num{205} (\num{0.92}) & \num{20506} & \num{20506} (\num{0.30}), \num{20505} (\num{0.11}) \\
+    \fname{t\_429.json} & \texttt{diva2:2001941} & \num{509} & \num{506} (\num{0.55}), \num{503} (\num{0.20}), \num{502} (\num{0.10}) & \textit{none} & \textit{none} \\
+    \fname{t\_43.json} & \texttt{diva2:1922004} & \num{201} & \num{201} (\num{1.00}) & \textit{none} & \num{20106} (\num{1.00}), \num{20104} (\num{0.31}), \num{20103} (\num{0.19}) \\
+    \fname{t\_430.json} & \texttt{diva2:2009672} & \num{205} & \num{205} (\num{0.94}) & \num{20506} & \num{20506} (\num{0.70}) \\
+    \fname{t\_431.json} & \texttt{diva2:2041439} & \num{502} & \num{509} (\num{0.71}), \num{502} (\num{0.38}), \num{504} (\num{0.13}) & \num{50202} & \num{50902} (\num{0.59}), \num{50202} (\num{0.31}) \\
+    \fname{t\_432.json} & \texttt{diva2:1961610} & \num{202} & \num{102} (\num{1.00}), \num{202} (\num{0.17}) & \num{20201} & \num{10201} (\num{0.30}), \num{10207} (\num{0.11}) \\
+    \fname{t\_433.json} & \texttt{diva2:2060785} & \num{203} & \num{203} (\num{0.61}), \num{207} (\num{0.44}) & \num{20304} & \num{20304} (\num{0.65}), \num{20702} (\num{0.32}) \\
+    \fname{t\_434.json} & \texttt{diva2:2016506} & \num{205} & \num{205} (\num{0.63}) & \num{20506} & \num{20506} (\num{0.25}) \\
+    \fname{t\_435.json} & \texttt{diva2:2113970} & \num{509} & \num{105} (\num{0.16}), \num{502} (\num{0.13}), \num{509} (\num{0.10}), \num{207} (\num{0.10}) & \textit{none} & \num{20707} (\num{0.12}) \\
+    \fname{t\_436.json} & \texttt{diva2:1914592} & \num{503} & \num{503} (\num{1.00}) & \textit{none} & \num{50301} (\num{0.24}) \\
+    \fname{t\_437.json} & \texttt{diva2:2088165} & \num{203}, \num{211} & \num{203} (\num{1.00}) & \num{20302}, \num{21199} & \num{20306} (\num{1.00}), \num{20302} (\num{0.31}), \num{20304} (\num{0.23}) \\
+    \fname{t\_438.json} & \texttt{diva2:2058569} & \num{205} & \num{205} (\num{1.00}) & \num{20506} & \num{20506} (\num{1.00}) \\
+    \fname{t\_439.json} & \texttt{diva2:1945819} & \textit{none} & \num{102} (\num{0.65}), \num{202} (\num{0.48}) & \textit{none} & \num{10201} (\num{0.40}), \num{20207} (\num{0.20}), \num{20206} (\num{0.12}) \\
+    \fname{t\_44.json} & \texttt{diva2:2035700} & \num{509} & \num{207} (\num{0.31}), \num{509} (\num{0.17}), \num{502} (\num{0.13}) & \num{50909} & \num{20702} (\num{0.37}), \num{50999} (\num{0.19}) \\
+    \fname{t\_440.json} & \texttt{diva2:2025785} & \num{503} & \num{503} (\num{0.97}), \num{102} (\num{0.27}), \num{101} (\num{0.16}) & \num{50301}, \num{50302} & \num{50302} (\num{0.71}), \num{50301} (\num{0.20}) \\
+    \fname{t\_441.json} & \texttt{diva2:2015250} & \num{201}, \num{207} & \num{201} (\num{0.69}), \num{207} (\num{0.60}) & \num{20105}, \num{20702} & \num{20105} (\num{0.89}), \num{20702} (\num{0.44}), \num{20399} (\num{0.12}) \\
+    \fname{t\_442.json} & \texttt{diva2:2058849} & \num{203} & \num{203} (\num{0.98}), \num{207} (\num{0.76}) & \num{20304} & \num{20304} (\num{1.00}), \num{20702} (\num{0.49}) \\
+    \fname{t\_443.json} & \texttt{diva2:1925561} & \num{503} & \num{503} (\num{0.10}) & \textit{none} & \textit{none} \\
+    \fname{t\_444.json} & \texttt{diva2:1957400} & \num{502} & \num{502} (\num{0.94}), \num{509} (\num{0.19}) & \num{50202} & \num{50202} (\num{0.74}), \num{50999} (\num{0.15}) \\
+    \fname{t\_445.json} & \texttt{diva2:1955133} & \num{202}, \num{203}, \num{401} & \num{102} (\num{0.53}), \num{202} (\num{0.16}) & \num{20201}, \num{20207}, \num{20208}, \num{20399}, \num{40104} & \num{10207} (\num{0.32}), \num{20201} (\num{0.28}) \\
+    \fname{t\_446.json} & \texttt{diva2:1997748} & \num{202}, \num{203} & \num{201} (\num{0.52}), \num{202} (\num{0.29}), \num{203} (\num{0.14}) & \num{20202}, \num{20304} & \num{20103} (\num{0.55}), \num{20304} (\num{0.50}), \num{20202} (\num{0.26}), \num{20702} (\num{0.14}) \\
+    \fname{t\_447.json} & \texttt{diva2:2059854} & \num{102}, \num{203} & \num{102} (\num{0.28}) & \num{10210}, \num{20305}, \num{20307} & \num{20305} (\num{0.17}) \\
+    \fname{t\_448.json} & \texttt{diva2:1997299} & \num{211}, \num{503}, \num{509} & \num{503} (\num{1.00}) & \num{21199}, \num{50301}, \num{50302}, \num{50912} & \num{50301} (\num{0.19}), \num{50302} (\num{0.18}) \\
+    \fname{t\_449.json} & \texttt{diva2:1998115} & \num{509} & \num{509} (\num{0.72}), \num{105} (\num{0.20}), \num{507} (\num{0.10}) & \num{50912} & \num{50999} (\num{0.72}) \\
+    \fname{t\_45.json} & \texttt{diva2:1986060} & \textit{none} & \num{502} (\num{0.26}), \num{509} (\num{0.11}) & \textit{none} & \num{50999} (\num{0.13}) \\
+    \fname{t\_450.json} & \texttt{diva2:2037638} & \num{202}, \num{203} & \num{202} (\num{1.00}) & \num{20201}, \num{20202}, \num{20302} & \num{20202} (\num{0.13}), \num{10201} (\num{0.11}) \\
+    \fname{t\_451.json} & \texttt{diva2:1961308} & \num{105} & \num{207} (\num{1.00}), \num{105} (\num{0.98}), \num{201} (\num{0.27}) & \textit{none} & \num{20702} (\num{0.74}), \num{10502} (\num{0.20}), \num{20107} (\num{0.18}) \\
+    \fname{t\_452.json} & \texttt{diva2:2102776} & \num{203} & \num{203} (\num{0.51}), \num{201} (\num{0.24}), \num{502} (\num{0.14}) & \num{20304} & \num{20304} (\num{0.23}) \\
+    \fname{t\_453.json} & \texttt{diva2:2045957} & \num{207} & \num{203} (\num{0.85}), \num{207} (\num{0.48}) & \num{20702} & \num{20702} (\num{0.64}), \num{20304} (\num{0.52}) \\
+    \fname{t\_454.json} & \texttt{diva2:1976266} & \num{207}, \num{509} & \num{207} (\num{0.71}) & \num{20707}, \num{50909} & \num{20702} (\num{0.48}), \num{20707} (\num{0.40}) \\
+    \fname{t\_455.json} & \texttt{diva2:1974776} & \num{205} & \num{205} (\num{0.98}), \num{203} (\num{0.49}) & \num{20506} & \num{20506} (\num{0.80}) \\
+    \fname{t\_456.json} & \texttt{diva2:1957802} & \num{203} & \num{203} (\num{0.99}), \num{201} (\num{0.25}), \num{502} (\num{0.13}) & \num{20307} & \num{20307} (\num{0.76}), \num{20105} (\num{0.22}), \num{20399} (\num{0.16}) \\
+    \fname{t\_457.json} & \texttt{diva2:2099219} & \num{201}, \num{203}, \num{207} & \num{207} (\num{0.88}), \num{201} (\num{0.68}) & \num{20103}, \num{20304}, \num{20702} & \num{20702} (\num{0.40}), \num{20304} (\num{0.23}), \num{20107} (\num{0.23}), \num{20103} (\num{0.14}) \\
+    \fname{t\_458.json} & \texttt{diva2:1972309} & \num{509} & \num{509} (\num{0.16}) & \num{50912} & \num{50999} (\num{0.34}) \\
+    \fname{t\_459.json} & \texttt{diva2:2056109} & \num{503} & \num{503} (\num{1.00}) & \textit{none} & \num{50301} (\num{0.60}), \num{50304} (\num{0.32}) \\
+    \fname{t\_46.json} & \texttt{diva2:1995551} & \num{201} & \num{203} (\num{0.95}), \num{102} (\num{0.25}) & \num{20199} & \num{20306} (\num{0.73}), \num{10201} (\num{0.28}) \\
+    \fname{t\_460.json} & \texttt{diva2:1934082} & \num{302} & \num{103} (\num{0.15}), \num{302} (\num{0.13}) & \num{30208} & \textit{none} \\
+    \fname{t\_461.json} & \texttt{diva2:2094369} & \num{211} & \num{203} (\num{0.76}) & \num{21199} & \textit{none} \\
+    \fname{t\_462.json} & \texttt{diva2:2000778} & \num{201}, \num{203} & \num{201} (\num{0.49}), \num{202} (\num{0.24}), \num{203} (\num{0.15}), \num{207} (\num{0.10}) & \num{20105}, \num{20301} & \num{20306} (\num{0.39}), \num{20105} (\num{0.30}) \\
+    \fname{t\_463.json} & \texttt{diva2:1957220} & \num{102}, \num{202} & \num{202} (\num{0.65}), \num{303} (\num{0.33}), \num{203} (\num{0.20}) & \num{10204}, \num{20201} & \num{20201} (\num{0.33}), \num{30307} (\num{0.25}) \\
+    \fname{t\_464.json} & \texttt{diva2:1925251} & \num{103} & \num{103} (\num{0.98}) & \num{10307} & \num{10302} (\num{0.74}) \\
+    \fname{t\_465.json} & \texttt{diva2:2057972} & \num{101} & \num{101} (\num{1.00}) & \num{10103} & \num{10102} (\num{0.23}), \num{10103} (\num{0.13}) \\
+    \fname{t\_466.json} & \texttt{diva2:1991095} & \num{102} & \num{102} (\num{1.00}), \num{101} (\num{0.26}) & \num{10201} & \num{10201} (\num{0.98}), \num{10104} (\num{0.17}) \\
+    \fname{t\_467.json} & \texttt{diva2:1960722} & \num{203} & \num{201} (\num{0.39}), \num{205} (\num{0.29}) & \num{20309} & \num{20301} (\num{0.27}), \num{20506} (\num{0.15}), \num{20199} (\num{0.14}) \\
+    \fname{t\_468.json} & \texttt{diva2:2012522} & \num{207} & \num{211} (\num{0.69}), \num{102} (\num{0.25}), \num{509} (\num{0.16}) & \num{20705} & \num{21199} (\num{0.62}), \num{50999} (\num{0.11}) \\
+    \fname{t\_469.json} & \texttt{diva2:1937798} & \num{205} & \num{204} (\num{0.53}) & \num{20504} & \textit{none} \\
+    \fname{t\_47.json} & \texttt{diva2:1943351} & \num{502} & \num{502} (\num{1.00}) & \textit{none} & \num{50202} (\num{0.40}), \num{50201} (\num{0.16}) \\
+    \fname{t\_470.json} & \texttt{diva2:1961783} & \textit{none} & \num{101} (\num{1.00}) & \textit{none} & \num{10104} (\num{0.40}) \\
+    \fname{t\_471.json} & \texttt{diva2:2040629} & \num{203} & \num{203} (\num{1.00}) & \num{20306} & \num{20306} (\num{1.00}), \num{20302} (\num{0.44}) \\
+    \fname{t\_472.json} & \texttt{diva2:2009309} & \num{203} & \num{203} (\num{1.00}), \num{202} (\num{0.15}) & \num{20302} & \num{20302} (\num{0.97}), \num{20202} (\num{0.15}) \\
+    \fname{t\_473.json} & \texttt{diva2:1995938} & \num{203} & \num{205} (\num{0.94}), \num{203} (\num{0.56}), \num{204} (\num{0.12}) & \num{20309} & \num{20301} (\num{0.38}), \num{20599} (\num{0.12}), \num{20402} (\num{0.12}) \\
+    \fname{t\_474.json} & \texttt{diva2:2005664} & \num{203} & \num{102} (\num{0.52}), \num{203} (\num{0.39}) & \num{20306} & \num{20306} (\num{0.16}) \\
+    \fname{t\_475.json} & \texttt{diva2:2097187} & \num{101} & \num{101} (\num{1.00}), \num{102} (\num{0.42}) & \num{10103} & \num{10207} (\num{0.13}) \\
+    \fname{t\_476.json} & \texttt{diva2:1938808} & \num{206} & \num{102} (\num{0.86}), \num{101} (\num{0.46}) & \num{20603} & \num{10105} (\num{0.22}), \num{10201} (\num{0.12}) \\
+    \fname{t\_477.json} & \texttt{diva2:2021171} & \num{211} & \num{102} (\num{0.35}), \num{203} (\num{0.25}) & \num{21199} & \num{10201} (\num{0.11}) \\
+    \fname{t\_478.json} & \texttt{diva2:2027381} & \num{301}, \num{303} & \num{303} (\num{0.29}), \num{302} (\num{0.20}) & \num{30105}, \num{30314} & \num{30207} (\num{0.12}) \\
+    \fname{t\_479.json} & \texttt{diva2:2027399} & \num{101} & \num{101} (\num{0.82}), \num{202} (\num{0.37}) & \num{10105} & \num{20202} (\num{0.14}), \num{10105} (\num{0.13}), \num{10106} (\num{0.11}) \\
+    \fname{t\_48.json} & \texttt{diva2:1950001} & \num{201} & \num{201} (\num{1.00}) & \num{20105} & \num{20105} (\num{1.00}) \\
+    \fname{t\_480.json} & \texttt{diva2:1957256} & \num{103}, \num{302} & \num{206} (\num{0.67}), \num{302} (\num{0.60}), \num{103} (\num{0.15}) & \num{10399}, \num{30208} & \num{30208} (\num{0.80}), \num{20603} (\num{0.51}) \\
+    \fname{t\_481.json} & \texttt{diva2:2088072} & \textit{none} & \num{105} (\num{0.97}), \num{201} (\num{0.11}) & \textit{none} & \num{10505} (\num{0.54}) \\
+    \fname{t\_482.json} & \texttt{diva2:1958332} & \num{103}, \num{203} & \num{103} (\num{0.69}) & \num{10301}, \num{20304} & \num{20304} (\num{0.23}), \num{10399} (\num{0.21}), \num{10301} (\num{0.11}) \\
+    \fname{t\_483.json} & \texttt{diva2:2107046} & \num{103} & \num{103} (\num{1.00}) & \textit{none} & \num{10301} (\num{0.34}) \\
+    \fname{t\_484.json} & \texttt{diva2:1939172} & \num{103} & \num{103} (\num{1.00}), \num{202} (\num{0.19}) & \textit{none} & \num{10399} (\num{0.50}), \num{10302} (\num{0.41}), \num{10304} (\num{0.24}) \\
+    \fname{t\_485.json} & \texttt{diva2:2002076} & \num{203} & \num{203} (\num{0.32}), \num{104} (\num{0.31}), \num{204} (\num{0.21}) & \num{20301}, \num{20309} & \num{10403} (\num{0.32}), \num{20301} (\num{0.28}) \\
+    \fname{t\_486.json} & \texttt{diva2:1963011} & \num{103} & \num{103} (\num{1.00}) & \num{10301} & \num{10301} (\num{0.80}) \\
+    \fname{t\_487.json} & \texttt{diva2:2063116} & \num{201}, \num{203} & \num{201} (\num{1.00}), \num{203} (\num{0.37}), \num{207} (\num{0.21}) & \num{20105}, \num{20302} & \num{20105} (\num{0.97}), \num{20302} (\num{0.22}), \num{20702} (\num{0.11}) \\
+    \fname{t\_488.json} & \texttt{diva2:2107572} & \num{203} & \num{103} (\num{0.86}), \num{203} (\num{0.61}) & \num{20306} & \num{20306} (\num{0.16}) \\
+    \fname{t\_489.json} & \texttt{diva2:2060041} & \num{103} & \num{103} (\num{1.00}) & \num{10304} & \num{10304} (\num{0.95}), \num{10302} (\num{0.23}) \\
+    \fname{t\_49.json} & \texttt{diva2:2009371} & \num{604} & \num{201} (\num{0.40}), \num{503} (\num{0.26}), \num{604} (\num{0.12}) & \num{60415} & \num{20101} (\num{0.23}), \num{20103} (\num{0.12}), \num{60415} (\num{0.11}) \\
+    \fname{t\_490.json} & \texttt{diva2:1920555} & \num{103} & \num{103} (\num{0.94}) & \num{10304} & \num{10304} (\num{0.78}) \\
+    \fname{t\_491.json} & \texttt{diva2:2060154} & \num{103} & \num{103} (\num{1.00}) & \textit{none} & \num{10302} (\num{0.57}), \num{10304} (\num{0.29}), \num{10399} (\num{0.27}) \\
+    \fname{t\_492.json} & \texttt{diva2:2107335} & \num{103} & \num{103} (\num{1.00}) & \num{10305} & \num{10305} (\num{0.99}) \\
+    \fname{t\_493.json} & \texttt{diva2:1958137} & \num{101} & \num{101} (\num{1.00}), \num{102} (\num{0.20}) & \num{10104} & \num{10104} (\num{0.65}), \num{10201} (\num{0.15}) \\
+    \fname{t\_494.json} & \texttt{diva2:2018160} & \num{101} & \num{101} (\num{1.00}) & \num{10101} & \num{10101} (\num{0.71}), \num{10105} (\num{0.15}) \\
+    \fname{t\_495.json} & \texttt{diva2:1960203} & \num{203} & \num{203} (\num{1.00}) & \num{20304} & \num{20304} (\num{0.85}) \\
+    \fname{t\_496.json} & \texttt{diva2:1956613} & \num{203}, \num{205} & \num{203} (\num{0.51}), \num{205} (\num{0.14}) & \num{20304}, \num{20306}, \num{20506} & \num{20304} (\num{0.36}) \\
+    \fname{t\_497.json} & \texttt{diva2:1929906} & \num{203} & \num{203} (\num{1.00}) & \num{20306} & \num{20306} (\num{0.71}) \\
+    \fname{t\_498.json} & \texttt{diva2:2002145} & \num{203} & \num{203} (\num{1.00}) & \num{20306} & \num{20306} (\num{0.95}), \num{20302} (\num{0.12}) \\
+    \fname{t\_499.json} & \texttt{diva2:2029960} & \num{203} & \num{203} (\num{0.79}), \num{205} (\num{0.49}) & \num{20302} & \num{20301} (\num{0.15}) \\
+    \fname{t\_5.json} & \texttt{diva2:2061653} & \num{102}, \num{105} & \num{102} (\num{0.98}), \num{105} (\num{0.27}) & \textit{none} & \num{10207} (\num{0.53}), \num{10503} (\num{0.21}), \num{10201} (\num{0.19}), \num{20703} (\num{0.13}) \\
+    \fname{t\_50.json} & \texttt{diva2:1978292} & \num{509} & \num{509} (\num{0.34}), \num{504} (\num{0.15}) & \num{50909} & \num{50999} (\num{0.31}) \\
+    \fname{t\_500.json} & \texttt{diva2:2006543} & \num{203}, \num{206} & \num{203} (\num{0.62}), \num{302} (\num{0.41}), \num{206} (\num{0.14}) & \num{20306}, \num{20699} & \num{20306} (\num{0.59}) \\
+    \fname{t\_501.json} & \texttt{diva2:1935075} & \num{101} & \num{101} (\num{0.62}) & \textit{none} & \textit{none} \\
+    \fname{t\_502.json} & \texttt{diva2:1933215} & \num{103} & \num{103} (\num{0.83}), \num{210} (\num{0.15}) & \num{10302}, \num{10307} & \num{10302} (\num{0.20}) \\
+    \fname{t\_503.json} & \texttt{diva2:2013406} & \num{101} & \num{202} (\num{1.00}), \num{101} (\num{0.17}) & \num{10105} & \num{20202} (\num{1.00}), \num{10105} (\num{0.16}) \\
+    \fname{t\_504.json} & \texttt{diva2:2002328} & \num{103} & \num{103} (\num{0.76}) & \num{10301} & \textit{none} \\
+    \fname{t\_505.json} & \texttt{diva2:2060656} & \num{203} & \num{106} (\num{0.25}), \num{103} (\num{0.16}), \num{203} (\num{0.13}) & \num{20306} & \textit{none} \\
+    \fname{t\_506.json} & \texttt{diva2:2100367} & \num{103} & \num{103} (\num{0.93}), \num{202} (\num{0.17}) & \num{10302} & \num{10304} (\num{0.20}), \num{10302} (\num{0.12}), \num{20299} (\num{0.10}) \\
+    \fname{t\_507.json} & \texttt{diva2:1953032} & \num{101} & \num{101} (\num{1.00}) & \num{10101} & \textit{none} \\
+    \fname{t\_508.json} & \texttt{diva2:1938440} & \num{203}, \num{205} & \num{205} (\num{0.78}), \num{203} (\num{0.18}), \num{204} (\num{0.13}) & \num{20301}, \num{20309}, \num{20503} & \num{20503} (\num{0.77}), \num{20301} (\num{0.18}) \\
+    \fname{t\_509.json} & \texttt{diva2:2051565} & \num{205} & \num{205} (\num{0.82}), \num{202} (\num{0.18}) & \num{20502} & \num{20502} (\num{0.84}), \num{20299} (\num{0.13}), \num{20302} (\num{0.11}) \\
+    \fname{t\_51.json} & \texttt{diva2:2010066} & \num{201} & \num{201} (\num{1.00}) & \num{20104} & \num{20104} (\num{1.00}) \\
+    \fname{t\_510.json} & \texttt{diva2:2050045} & \num{101} & \num{101} (\num{0.90}) & \num{10104} & \num{10104} (\num{0.16}) \\
+    \fname{t\_511.json} & \texttt{diva2:2024251} & \num{203} & \num{205} (\num{0.36}), \num{203} (\num{0.22}), \num{304} (\num{0.17}), \num{302} (\num{0.17}), \num{206} (\num{0.12}) & \num{20309} & \num{20301} (\num{0.16}), \num{20601} (\num{0.11}) \\
+    \fname{t\_512.json} & \texttt{diva2:2060123} & \num{205} & \num{205} (\num{0.69}), \num{103} (\num{0.54}), \num{104} (\num{0.29}), \num{203} (\num{0.17}) & \num{20501} & \num{10403} (\num{0.34}), \num{20304} (\num{0.11}), \num{10304} (\num{0.11}) \\
+    \fname{t\_513.json} & \texttt{diva2:1924173} & \num{103}, \num{106}, \num{304} & \num{103} (\num{0.84}), \num{104} (\num{0.12}) & \num{30402} & \num{10399} (\num{0.13}) \\
+    \fname{t\_514.json} & \texttt{diva2:1956976} & \num{101} & \num{101} (\num{1.00}) & \num{10106} & \num{10106} (\num{0.69}), \num{10105} (\num{0.13}) \\
+    \fname{t\_515.json} & \texttt{diva2:2038544} & \num{101} & \num{101} (\num{1.00}) & \textit{none} & \num{10106} (\num{0.22}) \\
+    \fname{t\_516.json} & \texttt{diva2:1958133} & \num{102} & \num{202} (\num{0.83}), \num{102} (\num{0.22}) & \num{10211} & \num{10201} (\num{0.39}), \num{20299} (\num{0.37}) \\
+    \fname{t\_517.json} & \texttt{diva2:2114352} & \num{103} & \num{103} (\num{1.00}) & \num{10304} & \num{10304} (\num{1.00}) \\
+    \fname{t\_518.json} & \texttt{diva2:1993070} & \num{103} & \num{103} (\num{0.85}) & \num{10304} & \num{10304} (\num{0.27}), \num{20299} (\num{0.14}) \\
+    \fname{t\_519.json} & \texttt{diva2:2001096} & \num{211} & \num{202} (\num{0.17}), \num{102} (\num{0.12}), \num{103} (\num{0.11}) & \num{21199} & \textit{none} \\
+    \fname{t\_52.json} & \texttt{diva2:2004903} & \num{201} & \num{201} (\num{0.98}) & \num{20104} & \num{20104} (\num{0.97}), \num{20106} (\num{0.17}) \\
+    \fname{t\_520.json} & \texttt{diva2:1980278} & \num{210} & \num{103} (\num{0.90}), \num{205} (\num{0.21}) & \num{21003} & \num{10304} (\num{0.65}) \\
+    \fname{t\_521.json} & \texttt{diva2:2021396} & \num{101}, \num{102} & \num{101} (\num{1.00}), \num{202} (\num{0.14}), \num{102} (\num{0.12}) & \num{10102}, \num{10103}, \num{10210} & \textit{none} \\
+    \fname{t\_522.json} & \texttt{diva2:2002413} & \num{103} & \num{103} (\num{1.00}) & \num{10305} & \num{10305} (\num{1.00}) \\
+    \fname{t\_523.json} & \texttt{diva2:1935653} & \num{101} & \num{101} (\num{0.96}), \num{102} (\num{0.25}) & \num{10199} & \num{10207} (\num{0.17}), \num{10105} (\num{0.15}) \\
+    \fname{t\_524.json} & \texttt{diva2:1999092} & \num{203} & \num{203} (\num{0.72}) & \num{20302} & \num{20302} (\num{0.16}) \\
+    \fname{t\_525.json} & \texttt{diva2:1955069} & \num{101} & \num{202} (\num{0.28}), \num{103} (\num{0.21}), \num{101} (\num{0.16}), \num{302} (\num{0.13}) & \num{10105} & \num{10105} (\num{0.27}), \num{10399} (\num{0.16}) \\
+    \fname{t\_526.json} & \texttt{diva2:1946183} & \num{203}, \num{206} & \num{303} (\num{0.15}), \num{302} (\num{0.13}) & \num{20605} & \num{30211} (\num{0.28}), \num{30308} (\num{0.11}) \\
+    \fname{t\_527.json} & \texttt{diva2:1956664} & \num{203} & \num{205} (\num{0.83}), \num{203} (\num{0.61}) & \num{20309} & \num{20599} (\num{0.25}), \num{20301} (\num{0.19}) \\
+    \fname{t\_528.json} & \texttt{diva2:1991886} & \num{105}, \num{203}, \num{207} & \num{201} (\num{0.42}), \num{207} (\num{0.16}), \num{203} (\num{0.15}) & \num{10502}, \num{20301} & \num{20306} (\num{0.30}), \num{20104} (\num{0.12}), \num{20105} (\num{0.11}) \\
+    \fname{t\_529.json} & \texttt{diva2:1946379} & \num{103} & \num{103} (\num{1.00}), \num{202} (\num{0.13}) & \num{10304} & \num{10304} (\num{0.52}) \\
+    \fname{t\_53.json} & \texttt{diva2:2056235} & \num{604} & \num{604} (\num{0.75}), \num{601} (\num{0.34}) & \num{60415} & \num{60101} (\num{0.21}), \num{60415} (\num{0.20}) \\
+    \fname{t\_530.json} & \texttt{diva2:1932961} & \num{203}, \num{206} & \num{303} (\num{0.40}), \num{301} (\num{0.36}) & \num{20399}, \num{20699} & \num{30105} (\num{0.36}), \num{30207} (\num{0.10}) \\
+    \fname{t\_531.json} & \texttt{diva2:2011478} & \num{203} & \num{104} (\num{0.39}), \num{205} (\num{0.12}) & \num{20301}, \num{20309} & \num{10403} (\num{0.46}), \num{20301} (\num{0.22}), \num{20304} (\num{0.16}) \\
+    \fname{t\_532.json} & \texttt{diva2:2010401} & \num{203} & \num{203} (\num{0.55}), \num{205} (\num{0.10}) & \num{20309} & \num{20301} (\num{0.55}) \\
+    \fname{t\_533.json} & \texttt{diva2:1956395} & \num{206}, \num{301} & \num{301} (\num{0.71}), \num{206} (\num{0.31}) & \num{20699}, \num{30105}, \num{30106} & \num{30105} (\num{0.47}), \num{30207} (\num{0.14}) \\
+    \fname{t\_534.json} & \texttt{diva2:2030381} & \num{203}, \num{205} & \num{205} (\num{0.68}), \num{203} (\num{0.40}) & \num{20301}, \num{20506} & \num{20506} (\num{0.54}), \num{20301} (\num{0.51}) \\
+    \fname{t\_535.json} & \texttt{diva2:2057783} & \num{203} & \num{203} (\num{1.00}) & \num{20302} & \num{20302} (\num{0.18}), \num{20304} (\num{0.12}) \\
+    \fname{t\_536.json} & \texttt{diva2:2014980} & \num{203} & \num{203} (\num{1.00}) & \num{20306} & \num{20306} (\num{1.00}), \num{20304} (\num{0.38}) \\
+    \fname{t\_537.json} & \texttt{diva2:2022146} & \num{203} & \num{302} (\num{0.68}), \num{206} (\num{0.35}) & \num{20306} & \num{30206} (\num{0.20}), \num{20699} (\num{0.14}) \\
+    \fname{t\_538.json} & \texttt{diva2:2046375} & \num{203} & \num{203} (\num{1.00}) & \num{20306} & \num{20306} (\num{1.00}) \\
+    \fname{t\_539.json} & \texttt{diva2:2004558} & \num{203} & \num{203} (\num{1.00}) & \num{20306} & \num{20306} (\num{0.96}) \\
+    \fname{t\_54.json} & \texttt{diva2:1997983} & \num{201}, \num{202} & \num{201} (\num{0.79}), \num{202} (\num{0.25}), \num{207} (\num{0.20}), \num{203} (\num{0.11}) & \num{20105} & \num{20105} (\num{0.85}), \num{20702} (\num{0.19}) \\
+    \fname{t\_540.json} & \texttt{diva2:2035162} & \num{203} & \num{203} (\num{1.00}) & \num{20306} & \num{20306} (\num{1.00}) \\
+    \fname{t\_541.json} & \texttt{diva2:2053244} & \num{203} & \num{203} (\num{0.77}), \num{103} (\num{0.22}) & \num{20306} & \num{20306} (\num{0.35}) \\
+    \fname{t\_542.json} & \texttt{diva2:2015506} & \num{101} & \num{101} (\num{0.55}), \num{102} (\num{0.17}) & \num{10106} & \num{10106} (\num{0.30}) \\
+    \fname{t\_543.json} & \texttt{diva2:2016295} & \num{203}, \num{205} & \num{205} (\num{1.00}), \num{203} (\num{0.10}) & \num{20301}, \num{20506} & \num{20599} (\num{0.31}), \num{20506} (\num{0.31}), \num{20505} (\num{0.10}) \\
+    \fname{t\_544.json} & \texttt{diva2:2005381} & \num{203} & \num{203} (\num{0.96}), \num{202} (\num{0.18}) & \num{20306} & \num{20302} (\num{0.20}), \num{20304} (\num{0.12}), \num{20299} (\num{0.11}) \\
+    \fname{t\_545.json} & \texttt{diva2:2097881} & \num{202} & \num{202} (\num{0.45}), \num{101} (\num{0.32}), \num{201} (\num{0.14}) & \num{20202} & \num{20202} (\num{0.38}) \\
+    \fname{t\_546.json} & \texttt{diva2:2024738} & \num{302} & \num{302} (\num{0.68}) & \num{30217} & \num{30217} (\num{0.54}) \\
+    \fname{t\_547.json} & \texttt{diva2:2028097} & \num{103} & \num{103} (\num{1.00}) & \num{10305} & \num{10305} (\num{0.96}) \\
+    \fname{t\_548.json} & \texttt{diva2:2039513} & \num{203} & \num{203} (\num{0.58}), \num{205} (\num{0.39}) & \textit{none} & \textit{none} \\
+    \fname{t\_549.json} & \texttt{diva2:1948104} & \num{103} & \num{103} (\num{0.96}), \num{205} (\num{0.11}) & \num{10304} & \num{10304} (\num{0.42}) \\
+    \fname{t\_55.json} & \texttt{diva2:2053599} & \num{201}, \num{604} & \num{507} (\num{0.57}), \num{509} (\num{0.42}) & \num{60415} & \num{50999} (\num{0.25}), \num{50701} (\num{0.20}) \\
+    \fname{t\_550.json} & \texttt{diva2:2101701} & \num{101} & \num{101} (\num{0.99}) & \num{10105} & \num{10105} (\num{0.98}) \\
+    \fname{t\_551.json} & \texttt{diva2:1948336} & \num{206}, \num{302} & \num{206} (\num{0.52}), \num{302} (\num{0.36}) & \num{20603}, \num{30208} & \num{30208} (\num{0.68}), \num{20603} (\num{0.27}), \num{30106} (\num{0.25}) \\
+    \fname{t\_552.json} & \texttt{diva2:2114982} & \num{203}, \num{206} & \num{206} (\num{0.21}) & \num{20605} & \num{30211} (\num{0.14}) \\
+    \fname{t\_553.json} & \texttt{diva2:2061188} & \num{206} & \num{206} (\num{0.29}) & \num{20603} & \textit{none} \\
+    \fname{t\_554.json} & \texttt{diva2:2112282} & \num{101} & \num{101} (\num{1.00}) & \textit{none} & \num{10101} (\num{0.32}) \\
+    \fname{t\_555.json} & \texttt{diva2:1987046} & \num{103} & \num{103} (\num{1.00}) & \num{10304} & \num{10304} (\num{0.85}), \num{10302} (\num{0.45}) \\
+    \fname{t\_556.json} & \texttt{diva2:2107351} & \num{206} & \num{206} (\num{0.68}), \num{202} (\num{0.10}) & \textit{none} & \num{30211} (\num{0.52}), \num{20699} (\num{0.17}) \\
+    \fname{t\_557.json} & \texttt{diva2:2110387} & \num{104}, \num{204}, \num{208} & \num{104} (\num{0.96}), \num{204} (\num{0.17}), \num{210} (\num{0.12}) & \num{10403}, \num{20405}, \num{20803} & \num{10403} (\num{0.20}) \\
+    \fname{t\_558.json} & \texttt{diva2:2014193} & \num{202} & \num{202} (\num{0.64}), \num{102} (\num{0.40}) & \num{20201} & \num{10201} (\num{0.30}), \num{20205} (\num{0.17}), \num{20202} (\num{0.12}) \\
+    \fname{t\_559.json} & \texttt{diva2:1990633} & \num{203} & \num{202} (\num{0.34}), \num{203} (\num{0.25}) & \num{20302} & \num{20302} (\num{0.56}), \num{20105} (\num{0.20}) \\
+    \fname{t\_56.json} & \texttt{diva2:1944412} & \num{201} & \num{201} (\num{0.92}) & \num{20105} & \num{20105} (\num{0.92}) \\
+    \fname{t\_560.json} & \texttt{diva2:1987546} & \num{103} & \num{103} (\num{0.82}) & \num{10302} & \num{10302} (\num{0.49}) \\
+    \fname{t\_561.json} & \texttt{diva2:1956420} & \num{103} & \num{103} (\num{0.82}) & \num{10399} & \num{10302} (\num{0.54}) \\
+    \fname{t\_562.json} & \texttt{diva2:1994422} & \num{103} & \num{103} (\num{1.00}) & \num{10302} & \num{10302} (\num{1.00}), \num{10399} (\num{0.28}) \\
+    \fname{t\_563.json} & \texttt{diva2:2001930} & \num{203} & \num{203} (\num{1.00}) & \num{20306} & \num{20306} (\num{0.86}) \\
+    \fname{t\_564.json} & \texttt{diva2:2060889} & \num{103} & \num{103} (\num{1.00}) & \num{10304} & \num{10304} (\num{1.00}) \\
+    \fname{t\_565.json} & \texttt{diva2:2005197} & \num{203} & \num{203} (\num{1.00}) & \num{20306} & \num{20306} (\num{1.00}), \num{20302} (\num{0.14}) \\
+    \fname{t\_566.json} & \texttt{diva2:2087128} & \num{203} & \num{203} (\num{0.40}), \num{104} (\num{0.18}) & \num{20306} & \num{20306} (\num{0.42}), \num{10402} (\num{0.13}) \\
+    \fname{t\_567.json} & \texttt{diva2:2037239} & \num{103} & \num{103} (\num{1.00}) & \textit{none} & \num{10302} (\num{0.44}) \\
+    \fname{t\_568.json} & \texttt{diva2:2093302} & \num{101} & \num{101} (\num{1.00}) & \num{10101} & \num{10101} (\num{0.61}) \\
+    \fname{t\_569.json} & \texttt{diva2:2012957} & \num{203} & \num{203} (\num{1.00}), \num{205} (\num{0.12}) & \textit{none} & \num{20399} (\num{0.55}), \num{20302} (\num{0.42}), \num{20301} (\num{0.12}) \\
+    \fname{t\_57.json} & \texttt{diva2:2060639} & \num{505} & \num{505} (\num{1.00}) & \num{50501}, \num{50503} & \num{50503} (\num{0.83}) \\
+    \fname{t\_570.json} & \texttt{diva2:1938605} & \num{203} & \num{203} (\num{0.87}) & \num{20304} & \num{20304} (\num{0.80}) \\
+    \fname{t\_571.json} & \texttt{diva2:2015226} & \num{101} & \num{101} (\num{1.00}) & \num{10101} & \num{10101} (\num{1.00}) \\
+    \fname{t\_572.json} & \texttt{diva2:1953587} & \num{103} & \num{103} (\num{1.00}) & \num{10302} & \num{10302} (\num{0.85}), \num{10399} (\num{0.25}) \\
+    \fname{t\_573.json} & \texttt{diva2:2090823} & \num{203} & \num{203} (\num{1.00}) & \num{20302} & \num{20302} (\num{1.00}) \\
+    \fname{t\_574.json} & \texttt{diva2:2031151} & \num{103} & \num{103} (\num{1.00}) & \num{10304} & \num{10304} (\num{1.00}), \num{10302} (\num{0.90}), \num{10399} (\num{0.20}) \\
+    \fname{t\_575.json} & \texttt{diva2:2014271} & \num{203} & \num{203} (\num{1.00}) & \num{20302} & \num{20302} (\num{0.76}), \num{20199} (\num{0.27}), \num{20301} (\num{0.22}) \\
+    \fname{t\_576.json} & \texttt{diva2:1940503} & \num{103}, \num{210} & \num{103} (\num{1.00}) & \num{10302} & \num{10302} (\num{1.00}), \num{10301} (\num{0.12}) \\
+    \fname{t\_58.json} & \texttt{diva2:2007005} & \num{102}, \num{207} & \num{207} (\num{0.89}), \num{102} (\num{0.63}), \num{101} (\num{0.14}), \num{105} (\num{0.11}) & \num{10201}, \num{20703} & \num{20703} (\num{1.00}), \num{10207} (\num{0.50}), \num{10507} (\num{0.15}) \\
+    \fname{t\_59.json} & \texttt{diva2:2061171} & \num{502} & \num{502} (\num{1.00}), \num{509} (\num{0.12}) & \num{50202} & \num{50202} (\num{0.78}) \\
+    \fname{t\_6.json} & \texttt{diva2:2113075} & \num{604} & \num{509} (\num{0.11}) & \textit{none} & \textit{none} \\
+    \fname{t\_60.json} & \texttt{diva2:1987118} & \num{105} & \num{105} (\num{0.59}), \num{207} (\num{0.56}), \num{509} (\num{0.13}) & \num{10502} & \num{20702} (\num{0.38}), \num{10502} (\num{0.26}), \num{50999} (\num{0.10}) \\
+    \fname{t\_61.json} & \texttt{diva2:2114928} & \num{502} & \num{502} (\num{1.00}) & \num{50202} & \num{50202} (\num{0.89}) \\
+    \fname{t\_62.json} & \texttt{diva2:2057190} & \num{201} & \num{203} (\num{1.00}), \num{201} (\num{0.17}) & \textit{none} & \num{20306} (\num{1.00}), \num{10509} (\num{0.13}), \num{20304} (\num{0.10}) \\
+    \fname{t\_63.json} & \texttt{diva2:1959214} & \num{201} & \num{201} (\num{1.00}) & \num{20106} & \num{20106} (\num{0.89}) \\
+    \fname{t\_64.json} & \texttt{diva2:1956921} & \num{201} & \num{201} (\num{0.90}), \num{202} (\num{0.36}) & \num{20105} & \num{20105} (\num{0.99}) \\
+    \fname{t\_65.json} & \texttt{diva2:2081966} & \num{201} & \num{201} (\num{0.93}), \num{105} (\num{0.27}) & \num{20106} & \num{20103} (\num{0.22}) \\
+    \fname{t\_66.json} & \texttt{diva2:2106818} & \num{201} & \num{201} (\num{0.44}), \num{102} (\num{0.36}), \num{203} (\num{0.15}) & \num{20105} & \num{20105} (\num{0.96}) \\
+    \fname{t\_67.json} & \texttt{diva2:2015553} & \num{201}, \num{502} & \num{502} (\num{0.20}) & \num{50202} & \textit{none} \\
+    \fname{t\_68.json} & \texttt{diva2:2009256} & \num{509}, \num{601}, \num{605} & \num{605} (\num{0.25}) & \num{50912}, \num{60101}, \num{60104} & \textit{none} \\
+    \fname{t\_69.json} & \texttt{diva2:1956880} & \num{201} & \num{201} (\num{0.98}) & \num{20104}, \num{20109} & \num{20104} (\num{0.48}) \\
+    \fname{t\_7.json} & \texttt{diva2:2056044} & \num{201}, \num{203} & \num{201} (\num{0.91}), \num{207} (\num{0.17}) & \num{20104}, \num{20309} & \num{20104} (\num{0.87}) \\
+    \fname{t\_70.json} & \texttt{diva2:1997838} & \num{604} & \num{507} (\num{0.55}), \num{604} (\num{0.33}) & \num{60415} & \num{60415} (\num{0.22}), \num{50701} (\num{0.22}) \\
+    \fname{t\_71.json} & \texttt{diva2:1959958} & \num{105} & \num{207} (\num{0.52}), \num{102} (\num{0.40}), \num{105} (\num{0.37}) & \textit{none} & \num{20703} (\num{0.92}) \\
+    \fname{t\_72.json} & \texttt{diva2:2029364} & \num{201} & \num{201} (\num{0.98}), \num{203} (\num{0.15}) & \num{20109} & \num{20199} (\num{0.24}), \num{20103} (\num{0.21}), \num{20104} (\num{0.18}) \\
+    \fname{t\_73.json} & \texttt{diva2:1986674} & \num{201}, \num{203}, \num{207} & \num{203} (\num{0.95}), \num{201} (\num{0.21}) & \num{20103}, \num{20304}, \num{20702} & \num{20304} (\num{0.99}), \num{20702} (\num{0.20}), \num{20103} (\num{0.14}) \\
+    \fname{t\_74.json} & \texttt{diva2:2110295} & \num{604} & \num{604} (\num{0.56}), \num{605} (\num{0.10}) & \num{60415} & \num{60415} (\num{0.70}) \\
+    \fname{t\_75.json} & \texttt{diva2:1955297} & \num{201} & \num{201} (\num{1.00}) & \num{20104} & \num{20104} (\num{0.83}) \\
+    \fname{t\_76.json} & \texttt{diva2:1959810} & \num{201} & \num{201} (\num{1.00}) & \num{20104}, \num{20109} & \num{20104} (\num{0.46}), \num{20103} (\num{0.29}) \\
+    \fname{t\_77.json} & \texttt{diva2:2057184} & \textit{none} & \num{509} (\num{0.73}), \num{105} (\num{0.31}), \num{502} (\num{0.26}), \num{207} (\num{0.13}) & \textit{none} & \num{50999} (\num{0.74}), \num{10502} (\num{0.27}) \\
+    \fname{t\_78.json} & \texttt{diva2:2101879} & \num{105}, \num{106}, \num{209}, \num{401} & \num{401} (\num{0.94}), \num{209} (\num{0.20}), \num{211} (\num{0.17}), \num{105} (\num{0.15}), \num{106} (\num{0.13}) & \num{10502}, \num{10606}, \num{20909}, \num{40103} & \num{40103} (\num{0.95}), \num{10606} (\num{0.19}) \\
+    \fname{t\_79.json} & \texttt{diva2:2113189} & \num{601} & \num{507} (\num{0.68}), \num{601} (\num{0.43}), \num{509} (\num{0.15}) & \num{60102} & \num{50701} (\num{0.29}), \num{60101} (\num{0.21}) \\
+    \fname{t\_8.json} & \texttt{diva2:2002162} & \textit{none} & \num{201} (\num{0.51}), \num{203} (\num{0.18}) & \textit{none} & \num{20103} (\num{0.34}) \\
+    \fname{t\_80.json} & \texttt{diva2:2008458} & \num{502} & \num{502} (\num{1.00}) & \num{50202} & \num{50202} (\num{0.96}) \\
+    \fname{t\_81.json} & \texttt{diva2:2103248} & \num{201} & \num{102} (\num{0.19}), \num{203} (\num{0.11}) & \num{20105} & \num{20302} (\num{0.23}) \\
+    \fname{t\_82.json} & \texttt{diva2:1964951} & \num{504}, \num{507} & \num{507} (\num{0.33}), \num{509} (\num{0.18}), \num{201} (\num{0.17}), \num{501} (\num{0.11}) & \num{50406}, \num{50701} & \num{30311} (\num{0.18}) \\
+    \fname{t\_83.json} & \texttt{diva2:2065743} & \num{201} & \num{201} (\num{0.74}), \num{203} (\num{0.50}) & \num{20106} & \num{20106} (\num{0.55}) \\
+    \fname{t\_84.json} & \texttt{diva2:2105778} & \num{105} & \num{401} (\num{0.81}), \num{105} (\num{0.28}), \num{106} (\num{0.26}), \num{207} (\num{0.23}) & \num{10502} & \num{40103} (\num{0.81}), \num{10502} (\num{0.34}) \\
+    \fname{t\_85.json} & \texttt{diva2:2101697} & \num{207} & \num{105} (\num{0.34}), \num{507} (\num{0.18}), \num{207} (\num{0.17}) & \num{20703} & \textit{none} \\
+    \fname{t\_86.json} & \texttt{diva2:1958085} & \num{509} & \num{201} (\num{0.41}), \num{203} (\num{0.13}), \num{207} (\num{0.12}) & \num{50909} & \num{20105} (\num{0.25}) \\
+    \fname{t\_87.json} & \texttt{diva2:1990496} & \num{601} & \num{601} (\num{0.36}), \num{207} (\num{0.13}) & \num{60102} & \num{60102} (\num{0.16}), \num{20702} (\num{0.11}) \\
+    \fname{t\_88.json} & \texttt{diva2:1938582} & \num{209}, \num{301}, \num{304} & \num{301} (\num{0.31}), \num{106} (\num{0.11}) & \num{20901}, \num{30108}, \num{30401} & \textit{none} \\
+    \fname{t\_89.json} & \texttt{diva2:1987873} & \num{509} & \num{509} (\num{0.23}), \num{201} (\num{0.20}), \num{504} (\num{0.18}), \num{507} (\num{0.17}) & \num{50909} & \num{20101} (\num{0.14}) \\
+    \fname{t\_9.json} & \texttt{diva2:2028728} & \num{509} & \num{509} (\num{0.37}), \num{207} (\num{0.25}), \num{507} (\num{0.11}) & \num{50909} & \num{50999} (\num{0.33}), \num{20702} (\num{0.18}) \\
+    \fname{t\_90.json} & \texttt{diva2:2115571} & \num{104} & \num{202} (\num{0.36}), \num{104} (\num{0.33}) & \num{10401} & \num{10401} (\num{0.17}), \num{20499} (\num{0.11}) \\
+    \fname{t\_91.json} & \texttt{diva2:2032084} & \num{106}, \num{302}, \num{304} & \num{301} (\num{1.00}), \num{302} (\num{0.31}) & \num{10609}, \num{30203}, \num{30401} & \num{30203} (\num{0.78}), \num{30108} (\num{0.54}) \\
+    \fname{t\_92.json} & \texttt{diva2:1955893} & \num{204} & \num{203} (\num{1.00}), \num{104} (\num{0.17}), \num{204} (\num{0.11}) & \textit{none} & \num{20304} (\num{0.96}), \num{20302} (\num{0.10}) \\
+    \fname{t\_93.json} & \texttt{diva2:2028850} & \num{304} & \num{301} (\num{0.50}), \num{106} (\num{0.36}), \num{304} (\num{0.23}) & \textit{none} & \textit{none} \\
+    \fname{t\_94.json} & \texttt{diva2:1956959} & \num{204} & \num{104} (\num{0.80}), \num{205} (\num{0.41}), \num{210} (\num{0.17}) & \num{20403} & \num{10403} (\num{0.39}), \num{10406} (\num{0.33}), \num{20403} (\num{0.14}) \\
+    \fname{t\_95.json} & \texttt{diva2:2010399} & \num{206} & \num{302} (\num{0.81}), \num{206} (\num{0.41}) & \num{20605} & \num{30221} (\num{0.21}), \num{20699} (\num{0.16}) \\
+    \fname{t\_96.json} & \texttt{diva2:1955643} & \num{205} & \num{209} (\num{0.27}), \num{205} (\num{0.21}), \num{106} (\num{0.19}) & \textit{none} & \textit{none} \\
+    \fname{t\_97.json} & \texttt{diva2:2048434} & \num{204} & \textit{none} & \num{20406} & \num{20299} (\num{0.14}) \\
+    \fname{t\_98.json} & \texttt{diva2:2047789} & \num{205} & \num{205} (\num{0.56}), \num{104} (\num{0.19}) & \num{20503} & \num{20503} (\num{0.65}) \\
+    \fname{t\_99.json} & \texttt{diva2:2059540} & \num{205} & \num{104} (\num{0.57}), \num{205} (\num{0.17}) & \num{20503} & \num{20503} (\num{0.33}), \num{10406} (\num{0.28}), \num{20403} (\num{0.13}), \num{10403} (\num{0.13}) \\
+  \end{longtable}
+\end{landscape}
+\endgroup
