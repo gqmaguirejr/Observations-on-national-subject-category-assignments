@@ -313,6 +313,7 @@ allcolors=blue,
       {’}{{\char13}}1,
 }
 
+\newcommand{\ssifcode}[1]{\num[group-digits=none]{#1}}
 
 
 \makeglossaries
@@ -385,7 +386,7 @@ is now formally called \enquote{Standard for Swedish Classification of Research 
 
 \Cref{appendix:SSIF205codes} \Cref{lst:SSIFcodes} gives the \gls{SSIF} 2025 codes and their English and Swedish description. Hierarchical levels are aligned with the \gls{OECD}'s \gls{FORD}. The taxonomy is organized into three numerical levels:
 \begin{description}
-    \item [1-digit level] \num{6} broad research areas: 1 Natural Sciences (\foreignlanguage{swedish}{Naturvetenskap}), 2 Engineering and Technology (\foreignlanguage{swedish}{Teknik}), 3 Medical and Health Sciences (\foreignlanguage{swedish}{Medicin och hälsovetenskap})), 4 Agricultural Sciences and Veterinary Medicine (\foreignlanguage{swedish}{Lantbruksvetenskap och veterinärmedicin}), 5 Social Science (\foreignlanguage{swedish}{Samhällsvetenskap}), and 6 Humanities and the Arts (\foreignlanguage{swedish}{Humaniora och konst}),
+    \item [1-digit level] \num{6} broad research areas(\foreignlanguage{swedish}{Forskningsämnesområde}) : 1 Natural Sciences (\foreignlanguage{swedish}{Naturvetenskap}), 2 Engineering and Technology (\foreignlanguage{swedish}{Teknik}), 3 Medical and Health Sciences (\foreignlanguage{swedish}{Medicin och hälsovetenskap})), 4 Agricultural Sciences and Veterinary Medicine (\foreignlanguage{swedish}{Lantbruksvetenskap och veterinärmedicin}), 5 Social Science (\foreignlanguage{swedish}{Samhällsvetenskap}), and 6 Humanities and the Arts (\foreignlanguage{swedish}{Humaniora och konst}),
 	\item[3-digit level] \num{42} research subject groups (\foreignlanguage{swedish}{forskningsämnesgrupp}): \eg 102 Computer and Information Sciences), and
 	\item [5-digit level] $\sim$\num{300} specific research subjects (\foreignlanguage{swedish}{forskningsämnen}).
 \end{description}
@@ -561,13 +562,13 @@ For a 5 digit code:
 \section{Methodology}
 \label{sec:Methodology}
 
-
+As stated earlier, comparisons are made between author-assigned categories and the Swepub Classify \gls{API} and examples are taken from third-cycle theses from 2025 to 7 November 2026. This was partly due to data availability and the fact that the latest version of \gls{SSIF} dates from 2025 \cite{ssif2025}.
 
 
 \subsection{Focus}
 \label{sec:focus}
 
-It is important to note that the primary focus of this study was restricted to the \textit{Standard for Swedish Classification of Research Subjects 2025}\cite{ssif2025}.
+The primary focus of this study was restricted to the \textit{Standard for Swedish Classification of Research Subjects 2025}\cite{ssif2025}.
 
 \subsection{Scope Boundaries}
 \label{sec:scope_boundaries}
@@ -576,6 +577,8 @@ Verifying the semantic validity of a national subject category assignment --- co
 
 
 Based on publications from \gls{KTH} in \gls{DiVA} on 7 November 2026, the only SSIF codes that are unused are:
+\begingroup
+\sisetup{group-digits=none}
 \newlength{\codewidth}
 \settowidth{\codewidth}{\textbf{00000}}
 
@@ -607,6 +610,7 @@ Based on publications from \gls{KTH} in \gls{DiVA} on 7 November 2026, the only 
     \item[60306] Aesthetics
     \item[60418] Crafts
 \end{description}
+\endgroup
 \clearpage
 \section{Case studies}
 
@@ -647,17 +651,19 @@ Summary across 1 record(s):
 
 Three structural features stand out in this example:
 \begin{enumerate}
-  \item \textbf{Redundant Ancestor Path Expansion in \texttt{hsv\_eng}:} The \texttt{hsv\_eng} array contains eight elements—including duplicate broad ancestor entries (\enquote{Natural Sciences} and \enquote{Chemical Sciences} each appear twice)—because \gls{DiVA} serializes the full hierarchical ancestor path for every selected 5-digit subject (\num{10406} $\rightarrow$ \num{104} $\rightarrow$ \num{1} and \num{20502} $\rightarrow$ \num{205} $\rightarrow$ \num{2}) rather than storing only the leaf assignments.
+  \item \textbf{Redundant Ancestor Path Expansion in \texttt{hsv\_eng}:} The \texttt{hsv\_eng} array contains eight elements—including duplicate broad ancestor entries (\enquote{Natural Sciences} and \enquote{Chemical Sciences} each appear twice)—because \gls{DiVA} serializes the full hierarchical ancestor path for every selected 5-digit subject (\ssifcode{10406} $\rightarrow$ \ssifcode{104} $\rightarrow$ \ssifcode{1} and \ssifcode{20502} $\rightarrow$ \ssifcode{205} $\rightarrow$ \ssifcode{2}) rather than storing only the leaf assignments.
   
-  \item \textbf{Cross-Branch Ambiguity Across Polymer and Materials Categories:} Within the \gls{SSIF} taxonomy, polymer and composite research spans three distinct 3-digit branches: \textbf{\num{104} Chemical Sciences} (\num{10406} \emph{Polymer Chemistry}, \num{10403} \emph{Materials Chemistry}), \textbf{\num{204} Chemical Engineering} (\num{20403} \emph{Polymer Technologies}), and \textbf{\num{205} Materials Engineering} (\num{20502} \emph{Composite Science and Engineering}, \num{20504} \emph{Textile, Rubber and Polymeric Materials}). While the author selected \num{10406} and \num{20502}, the Swepub Classify \gls{API} recovered \num{10406} (\num{0.35}) alongside \num{20403} (\num{0.41}) and \num{10403} (\num{0.11}), reflecting how closely related polymer and composite research is distributed across multiple \gls{SSIF} subtrees in historical Swedish records.
+  \item \textbf{Cross-Branch Ambiguity Across Polymer and Materials Categories:} Within the \gls{SSIF} taxonomy, polymer and composite research spans three distinct 3-digit branches: \textbf{\ssifcode{104} Chemical Sciences} (\ssifcode{10406} \emph{Polymer Chemistry}, \ssifcode{10403} \emph{Materials Chemistry}), \textbf{\ssifcode{204} Chemical Engineering} (\ssifcode{20403} \emph{Polymer Technologies}), and \textbf{\ssifcode{205} Materials Engineering} (\ssifcode{20502} \emph{Composite Science and Engineering}, \ssifcode{20504} \emph{Textile, Rubber and Polymeric Materials}). While the author selected \ssifcode{10406} and \ssifcode{20502}, the Swepub Classify \gls{API} recovered \ssifcode{10406} (\num{0.35}) alongside \ssifcode{20403} (\num{0.41}) and \ssifcode{10403} (\num{0.11}), reflecting how closely related polymer and composite research is distributed across multiple \gls{SSIF} subtrees in historical Swedish records.
   
-  \item \textbf{Historical Terminology Drift Across Taxonomy Revisions:} Because Swepub's nearest-neighbor classifier retrieves codes from historical Swepub records, evolving boundaries between \emph{Polymer Chemistry} (\num{10406}), \emph{Polymer Technologies} (\num{20403}), and \emph{Textile, Rubber and Polymeric Materials} (\num{20504}) across the HSV, UKÄ/SCB, and \gls{SSIF} 2025 revisions naturally split probability mass across sibling branches, lowering strict exact-code $F_1$ (\qty{50.0}{\percent} at 3-digit; \qty{40.0}{\percent} at 5-digit) even when all suggested categories are domain-plausible.
+  \item \textbf{Historical Terminology Drift Across Taxonomy Revisions:} Because Swepub's nearest-neighbor classifier retrieves codes from historical Swepub records, evolving boundaries between \emph{Polymer Chemistry} (\ssifcode{10406}), \emph{Polymer Technologies} (\ssifcode{20403}), and \emph{Textile, Rubber and Polymeric Materials} (\ssifcode{20504}) across the HSV, UKÄ/SCB, and \gls{SSIF} 2025 revisions naturally split probability mass across sibling branches, lowering strict exact-code $F_1$ (\qty{50.0}{\percent} at 3-digit; \qty{40.0}{\percent} at 5-digit) even when all suggested categories are domain-plausible.
 \end{enumerate}
 \end{casestudySection}
 
 \Needspace*{18\baselineskip}
+\begingroup
+\sisetup{group-digits=none}
 \begin{takeaway}[Taxonomy Overlap and Historical Drift Reduce Exact-Match $F_1$]
-In interdisciplinary areas such as polymer and composite science, the \gls{SSIF} taxonomy distributes closely related topics across multiple branches (\eg \num{10406} \emph{Polymer Chemistry}, \num{20403} \emph{Polymer Technologies}, \num{20502} \emph{Composite Science and Engineering}, and \num{20504} \emph{Textile, Rubber and Polymeric Materials}). Because the Swepub Classify \gls{API} relies on historical Swepub assignments that span multiple taxonomy revisions, exact-code evaluation penalizes semantically valid cross-branch predictions; benchmarking automated classifiers should therefore account for both ancestor-path deduplication in \gls{DiVA} exports and semantic proximity across related \gls{SSIF} subtrees.
+In interdisciplinary areas such as polymer and composite science, the \gls{SSIF} taxonomy distributes closely related topics across multiple branches (\eg \ssifcode{10406} \emph{Polymer Chemistry}, \ssifcode{20403} \emph{Polymer Technologies}, \ssifcode{20502} \emph{Composite Science and Engineering}, and \ssifcode{20504} \emph{Textile, Rubber and Polymeric Materials}). Because the Swepub Classify \gls{API} relies on historical Swepub assignments that span multiple taxonomy revisions, exact-code evaluation penalizes semantically valid cross-branch predictions; benchmarking automated classifiers should therefore account for both ancestor-path deduplication in \gls{DiVA} exports and semantic proximity across related \gls{SSIF} subtrees.
 \end{takeaway}
 
 \Needspace*{18\baselineskip}
@@ -693,17 +699,18 @@ Summary across 1 record(s):
   5-Digit Micro P / R / F1 :   0.0% /   0.0% /   0.0% (TP=0, FP=0, FN=1)
 \end{lstlisting}
 
+
 Two methodological observations emerge from \texttt{diva2:2062158}:
 \begin{enumerate}
-  \item \textbf{High-Confidence 3-Digit Match Paired with Complete 5-Digit Abstention:} At the 3-digit level (\texttt{level=3}), the Swepub Classify \gls{API} confidently recovers \textbf{\num{105} Earth and Related Environmental Sciences} with a score of \num{0.94} (alongside a low-scoring secondary suggestion of \num{207} \emph{Environmental Engineering} at \num{0.12}), achieving \qty{100.0}{\percent} recall against the author's assignment (\num{10502} $\rightarrow$ \num{105}). At the 5-digit level (\texttt{level=5}), however, the \gls{API} returns an empty suggestion list (\texttt{[]}), resulting in \qty{0.0}{\percent} recall and $F_1$.
+  \item \textbf{High-Confidence 3-Digit Match Paired with Complete 5-Digit Abstention:} At the 3-digit level (\texttt{level=3}), the Swepub Classify \gls{API} confidently recovers \textbf{\ssifcode{105} Earth and Related Environmental Sciences} with a score of \num{0.94} (alongside a low-scoring secondary suggestion of \ssifcode{207} \emph{Environmental Engineering} at \num{0.12}), achieving \qty{100.0}{\percent} recall against the author's assignment (\ssifcode{10502} $\rightarrow$ \ssifcode{105}). At the 5-digit level (\texttt{level=5}), however, the \gls{API} returns an empty suggestion list (\texttt{[]}), resulting in \qty{0.0}{\percent} recall and $F_1$.
   
-  \item \textbf{Empirical Confirmation of Swepub's 3-Digit versus 5-Digit Corpus Asymmetry:} This divergence directly illustrates Swepub's documentation warning that its 3-digit training index is substantially larger and denser than its 5-digit index—particularly outside clinical medicine and core natural sciences --- whereas institutional guidelines encourage authors to assign 5-digit codes. When a thesis combines interdisciplinary urban morphology, drive-by sensing, and spatial machine learning (\texttt{XGBoost}, \texttt{GPBoost}), nearest-neighbor retrieval succeeds at the 3-digit group level (\num{105}) but fails to reach the similarity threshold required for a 5-digit leaf code (\num{10502}).
+  \item \textbf{Empirical Confirmation of Swepub's 3-Digit versus 5-Digit Corpus Asymmetry:} This divergence directly illustrates Swepub's documentation warning that its 3-digit training index is substantially larger and denser than its 5-digit index—particularly outside clinical medicine and core natural sciences --- whereas institutional guidelines encourage authors to assign 5-digit codes. When a thesis combines interdisciplinary urban morphology, drive-by sensing, and spatial machine learning (\texttt{XGBoost}, \texttt{GPBoost}), nearest-neighbor retrieval succeeds at the 3-digit group level (\num{105}) but fails to reach the similarity threshold required for a 5-digit leaf code (\ssifcode{10502}).
 \end{enumerate}
 \end{casestudySection}
 
 \Needspace*{18\baselineskip}
 \begin{takeaway}[Querying Both 3-Digit and 5-Digit Levels Prevents False Abstentions]
-Because the Swepub Classify \gls{API} is backed by a much larger training corpus at the 3-digit \gls{SSIF} level than at the 5-digit level, requesting only \texttt{level=5} can yield empty suggestion sets (\texttt{[]}) even for theses whose 3-digit subject group (\eg \num{105} \emph{Earth and Related Environmental Sciences} at $\text{score} = \num{0.94}$) is unambiguously identified. Auditing and suggestion workflows should therefore query \texttt{level=3} as a fallback whenever \texttt{level=5} abstains, and apply a minimum score threshold (\eg $\ge \num{0.25}$) to filter weak secondary hits such as \num{207} (\num{0.12}).
+Because the Swepub Classify \gls{API} is backed by a much larger training corpus at the 3-digit \gls{SSIF} level than at the 5-digit level, requesting only \texttt{level=5} can yield empty suggestion sets (\texttt{[]}) even for theses whose 3-digit subject group (\eg \ssifcode{105} \emph{Earth and Related Environmental Sciences} at $\text{score} = \num{0.94}$) is unambiguously identified. Auditing and suggestion workflows should therefore query \texttt{level=3} as a fallback whenever \texttt{level=5} abstains, and apply a minimum score threshold (\eg $\ge \num{0.25}$) to filter weak secondary hits such as \num{207} (\num{0.12}).
 \end{takeaway}
 
 \Needspace*{18\baselineskip}
@@ -739,17 +746,20 @@ Summary across 1 record(s):
   5-Digit Micro P / R / F1 :  33.3% / 100.0% /  50.0% (TP=1, FP=2, FN=0)
 \end{lstlisting}
 
+
 Three observations stand out in \texttt{diva2:2008471}:
 \begin{enumerate}
-  \item \textbf{\qty{100.0}{\percent} Recall at Both Levels:} Notice first that the Swepub Classify \gls{API} actually \emph{recovers} the author's assigned category at both granularities (\texttt{Missed (FN): []}), achieving \qty{100.0}{\percent} recall at both the 3-digit level (\textbf{\num{201} Civil Engineering}, $\text{score} = \num{0.80}$) and the 5-digit level (\textbf{\num{20106} Geotechnical Engineering and Engineering Geology}, $\text{score} = \num{0.23}$). The lower precision (\qty{50.0}{\percent} at 3-digit; \qty{33.3}{\percent} at 5-digit) arises not from missing the author's code, but from additional domain-relevant suggestions returned alongside it.
+  \item \textbf{\qty{100.0}{\percent} Recall at Both Levels:} Notice first that the Swepub Classify \gls{API} actually \emph{recovers} the author's assigned category at both granularities (\texttt{Missed (FN): []}), achieving \qty{100.0}{\percent} recall at both the 3-digit level (\textbf{\ssifcode{201} Civil Engineering}, $\text{score} = \num{0.80}$) and the 5-digit level (\textbf{\ssifcode{20106} Geotechnical Engineering and Engineering Geology}, $\text{score} = \num{0.23}$). The lower precision (\qty{50.0}{\percent} at 3-digit; \qty{33.3}{\percent} at 5-digit) arises not from missing the author's code, but from additional domain-relevant suggestions returned alongside it.
   
-  \item \textbf{Method-Driven versus Application-Driven Classification:} Because the thesis develops a hybrid 3D Discrete Element Method (DEM), Finite Difference Method (FDM), and Finite Element Method (FEM) framework to model vehicle--track dynamic interaction and railway track settlement, Swepub's nearest-neighbor classifier surfaces both the \emph{computational mechanics methodology} (\textbf{\num{203} Mechanical Engineering} at \num{0.48}; \textbf{\num{20301} Applied Mechanics} at \num{0.24}) and the \emph{civil infrastructure application domain} (\textbf{\num{20106} Geotechnical Engineering and Engineering Geology} at \num{0.23}; \textbf{\num{20104} Infrastructure Engineering} at \num{0.21}). Indeed, \num{20301} (\num{0.24}), \num{20106} (\num{0.23}), and \num{20104} (\num{0.21}) are virtually tied at the 5-digit level.
+  \item \textbf{Method-Driven versus Application-Driven Classification:} Because the thesis develops a hybrid 3D Discrete Element Method (DEM), Finite Difference Method (FDM), and Finite Element Method (FEM) framework to model vehicle--track dynamic interaction and railway track settlement, Swepub's nearest-neighbor classifier surfaces both the \emph{computational mechanics methodology} (\textbf{\ssifcode{203} Mechanical Engineering} at \num{0.48}; \textbf{\ssifcode{20301} Applied Mechanics} at \num{0.24}) and the \emph{civil infrastructure application domain} (\textbf{\ssifcode{20106} Geotechnical Engineering and Engineering Geology} at \num{0.23}; \textbf{\ssifcode{20104} Infrastructure Engineering} at \num{0.21}). Indeed, \ssifcode{20301} (\num{0.24}), \ssifcode{20106} (\num{0.23}), and \ssifcode{20104} (\num{0.21}) are virtually tied at the 5-digit level.
 \end{enumerate}
+
 \end{casestudySection}
 
 \Needspace*{18\baselineskip}
+
 \begin{takeaway}[Multi-Faceted Engineering Theses Span Both Methodological and Application Subtrees]
-When an engineering thesis combines computational mechanics (\eg DEM--FDM--FEM simulation) with a specific civil infrastructure problem (\eg ballasted railway transition zones), the Swepub Classify \gls{API} frequently recovers the author's single chosen category (\num{20106} \emph{Geotechnical Engineering and Engineering Geology}) at \qty{100}{\percent} recall while assigning nearly identical confidence scores to complementary methodological (\num{20301} \emph{Applied Mechanics}) and sibling application (\num{20104} \emph{Infrastructure Engineering}) codes. Counting all unchosen top-$k$ suggestions as false positives therefore \emph{understates} classifier validity when authors record only one primary leaf category.
+When an engineering thesis combines computational mechanics (\eg DEM--FDM--FEM simulation) with a specific civil infrastructure problem (\eg ballasted railway transition zones), the Swepub Classify \gls{API} frequently recovers the author's single chosen category (\ssifcode{20106} \emph{Geotechnical Engineering and Engineering Geology}) at \qty{100}{\percent} recall while assigning nearly identical confidence scores to complementary methodological (\ssifcode{20301} \emph{Applied Mechanics}) and sibling application (\ssifcode{20104} \emph{Infrastructure Engineering}) codes. Counting all unchosen top-$k$ suggestions as false positives therefore \emph{understates} classifier validity when authors record only one primary leaf category.
 \end{takeaway}
 
 \Needspace*{18\baselineskip}
@@ -786,23 +796,26 @@ Summary across 1 record(s):
   5-Digit Micro P / R / F1 :   0.0% /   0.0% /   0.0% (TP=0, FP=1, FN=2)
 \end{lstlisting}
 
+
 Three structural and algorithmic behaviors are visible in \texttt{diva2:2092646}:
 \begin{enumerate}
-  \item \textbf{Within-Group Multi-Label Collapse at the 3-Digit Level:} In \gls{DiVA}, the author selected two sibling 5-digit subjects within the same 3-digit subject group: \textbf{\num{10401} Analytical Chemistry} and \textbf{\num{10406} Polymer Chemistry} (both under \textbf{\num{104} Chemical Sciences}). Because \gls{DiVA} serializes the full ancestor path for each leaf entry, \texttt{hsv\_eng} repeats \enquote{Natural Sciences} and \enquote{Chemical Sciences} twice. When projected to the 3-digit level, both leaf codes collapse to \num{104}, where the Swepub Classify \gls{API} achieves \qty{100.0}{\percent} recall ($\text{score} = \num{0.48}$), accompanied by low-scoring engineering neighbors (\num{204} \emph{Chemical Engineering} at \num{0.16} and \num{205} \emph{Materials Engineering} at \num{0.12}).
+  \item \textbf{Within-Group Multi-Label Collapse at the 3-Digit Level:} In \gls{DiVA}, the author selected two sibling 5-digit subjects within the same 3-digit subject group: \textbf{\num{10401} Analytical Chemistry} and \textbf{\ssifcode{10406} Polymer Chemistry} (both under \textbf{\ssifcode{104} Chemical Sciences}). Because \gls{DiVA} serializes the full ancestor path for each leaf entry, \texttt{hsv\_eng} repeats \enquote{Natural Sciences} and \enquote{Chemical Sciences} twice. When projected to the 3-digit level, both leaf codes collapse to \ssifcode{104}, where the Swepub Classify \gls{API} achieves \qty{100.0}{\percent} recall ($\text{score} = \num{0.48}$), accompanied by low-scoring engineering neighbors (\ssifcode{204} \emph{Chemical Engineering} at \num{0.16} and \ssifcode{205} \emph{Materials Engineering} at \num{0.12}).
   
-  \item \textbf{Cross-Domain Jump at the 5-Digit Level (\num{104} $\rightarrow$ \num{40103}):} At \texttt{level=5}, the \gls{API} fails to recover either \num{10401} or \num{10406} (\qty{0.0}{\percent} recall) and instead returns a single low-confidence suggestion from a completely different 1-digit research area: \textbf{\num{40103} Food Science} ($\text{score} = \num{0.13}$, under \textbf{\num{4} Agricultural and Veterinary sciences}). Because the thesis investigates safety assessment, migration tests, and decontamination efficiency of recycled polyethylene terephthalate (PET) used in \emph{food contact materials} (FCM), lexical overlap on \enquote{food contact materials} and \enquote{food simulants} pulls the sparse 5-digit nearest-neighbor matcher toward \num{40103}, even though the thesis's disciplinary core is mass spectrometry and polymer chemistry.
+  \item \textbf{Cross-Domain Jump at the 5-Digit Level (\ssifcode{104} $\rightarrow$ \ssifcode{40103}):} At \texttt{level=5}, the \gls{API} fails to recover either \ssifcode{10401} or \ssifcode{10406} (\qty{0.0}{\percent} recall) and instead returns a single low-confidence suggestion from a completely different 1-digit research area: \textbf{\ssifcode{40103} Food Science} ($\text{score} = \num{0.13}$, under \textbf{\ssifcode{4} Agricultural and Veterinary sciences}). Because the thesis investigates safety assessment, migration tests, and decontamination efficiency of recycled polyethylene terephthalate (PET) used in \emph{food contact materials} (FCM), lexical overlap on \enquote{food contact materials} and \enquote{food simulants} pulls the sparse 5-digit nearest-neighbor matcher toward \ssifcode{40103}, even though the thesis's disciplinary core is mass spectrometry and polymer chemistry.
   
-  \item \textbf{Hierarchical Consistency Check as an Automated Guardrail:} Notice that the 5-digit suggestion (\num{40103}) is not a child of any 3-digit suggestion returned for the same record (\num{104}, \num{204}, \num{205}). Enforcing hierarchical consistency---requiring 5-digit suggestions to fall under a high-scoring 3-digit parent (or filtering predictions below a score floor such as \num{0.20}) --- immediately suppresses spurious cross-domain 5-digit predictions like \num{40103} (\num{0.13}).
+  \item \textbf{Hierarchical Consistency Check as an Automated Guardrail:} Notice that the 5-digit suggestion (\ssifcode{40103}) is not a child of any 3-digit suggestion returned for the same record (\ssifcode{104}, \ssifcode{204}, \ssifcode{205}). Enforcing hierarchical consistency --- requiring 5-digit suggestions to fall under a high-scoring 3-digit parent (or filtering predictions below a score floor such as \num{0.20}) --- immediately suppresses spurious cross-domain 5-digit predictions like \ssifcode{40103} (\num{0.13}).
 \end{enumerate}
+
 \end{casestudySection}
 
 \Needspace*{18\baselineskip}
 \begin{takeaway}[Enforcing Hierarchical Consistency and Score Thresholds Prevents Cross-Domain 5-Digit Drift]
-When a chemistry or engineering thesis addresses a specific application setting --- such as food contact materials --- sparse 5-digit nearest-neighbor retrieval in the Swepub Classify \gls{API} can jump across top-level \gls{SSIF} branches (\eg returning \num{40103} \emph{Food Science} at $\text{score} = \num{0.13}$ despite confidently identifying \num{104} \emph{Chemical Sciences} at $\text{score} = \num{0.48}$ at the 3-digit level). Automated classification pipelines should therefore cross-check 5-digit suggestions against their 3-digit parent predictions and discard low-confidence leaf suggestions whose 3-digit ancestor is absent.
+
+When a chemistry or engineering thesis addresses a specific application setting --- such as food contact materials --- sparse 5-digit nearest-neighbor retrieval in the Swepub Classify \gls{API} can jump across top-level \gls{SSIF} branches (\eg returning \ssifcode{40103} \emph{Food Science} at $\text{score} = \num{0.13}$ despite confidently identifying \ssifcode{104} \emph{Chemical Sciences} at $\text{score} = \num{0.48}$ at the 3-digit level). Automated classification pipelines should therefore cross-check 5-digit suggestions against their 3-digit parent predictions and discard low-confidence leaf suggestions whose 3-digit ancestor is absent.
 \end{takeaway}
 
 \Needspace*{18\baselineskip}
-\begin{casestudySection}[Hyphenation variant resolution via \texttt{hsv\_swe} fallback and missing 3-digit \num{210} prediction (\texttt{diva2:1940503})]
+\begin{casestudySection}[Hyphenation variant resolution via \texttt{hsv\_swe} fallback and missing 3-digit \ssifcode{210} prediction (\texttt{diva2:1940503})]
 \label{cs:NanotechnologyHyphenationMismatch}
 Consider the national subject category assignments recorded in \gls{DiVA} for \texttt{diva2:1940503} (\emph{\enquote{X-ray ptychography with multiple beams}}) compared against the suggestions returned by the Swepub Classify \gls{API} (\Cref{lst:t_576.json}) after enabling hyphen-folded normalization and fallback to \texttt{hsv\_swe}:
 
@@ -836,21 +849,23 @@ Summary across 1 record(s):
   5-Digit Micro P / R / F1 :  50.0% / 100.0% /  66.7% (TP=1, FP=1, FN=0)
 \end{lstlisting}
 
+
 Four important observations emerge from \texttt{diva2:1940503}:
 \begin{enumerate}
-  \item \textbf{Orthographic Variant Resolution (\num{210} \emph{Nano-technology}):} In \gls{DiVA}, the author selected both a 5-digit leaf subject (\textbf{\num{10302} Atom and Molecular Physics and Optics}) and a 3-digit subject group without a 5-digit child (\enquote{\texttt{Nanotechnology}}). Because the canonical English \gls{SSIF} table in \Cref{lst:SSIFcodes} spells code \num{210} with a hyphen as \enquote{\texttt{Nano-technology}} (while \num{21099} is unhyphenated as \enquote{\texttt{Other Nanotechnology}}), strict string matching initially dropped \num{210} from the ground-truth set. Folding hyphens during normalization and falling back to \texttt{hsv\_swe} (\enquote{\texttt{Nanoteknik}} $\rightarrow$ \num{210}) recovers both 3-digit assignments (\num{103} and \num{210}). Notably, \num{210} (\emph{Nano-technology}) was among the \num{20} \gls{SSIF} codes listed earlier as unused at the 3-digit level in \gls{KTH}'s \gls{DiVA} publication records on \num{7} November \num{2026}, illustrating how English hyphenation differences can obscure valid 3-digit assignments.
+  \item \textbf{Orthographic Variant Resolution (\ssifcode{210} \emph{Nano-technology}):} In \gls{DiVA}, the author selected both a 5-digit leaf subject (\textbf{\ssifcode{10302} Atom and Molecular Physics and Optics}) and a 3-digit subject group without a 5-digit child (\enquote{\texttt{Nanotechnology}}). Because the canonical English \gls{SSIF} table in \Cref{lst:SSIFcodes} spells code \ssifcode{210} with a hyphen as \enquote{\texttt{Nano-technology}} (while \ssifcode{21099} is unhyphenated as \enquote{\texttt{Other Nanotechnology}}), strict string matching initially dropped \ssifcode{210} from the ground-truth set. Folding hyphens during normalization and falling back to \texttt{hsv\_swe} (\enquote{\texttt{Nanoteknik}} $\rightarrow$ \ssifcode{210}) recovers both 3-digit assignments (\ssifcode{103} and \ssifcode{210}). Notably, \ssifcode{210} (\emph{Nano-technology}) was among the \num{20} \gls{SSIF} codes listed earlier as unused at the 3-digit level in \gls{KTH}'s \gls{DiVA} publication records on \num{7} November \ssifcode{2026}, illustrating how English hyphenation differences can obscure valid 3-digit assignments.
   
-  \item \textbf{Why Swepub Misses \num{210} at Level 3 Despite Nanofabrication Content:} Once \num{210} is properly included in \texttt{DiVA (SSIF)}, the Swepub Classify \gls{API} achieves \qty{100.0}{\percent} precision on \textbf{\num{103} Physical Sciences} ($\text{score} = \num{1.00}$), but misses \textbf{\num{210} Nano-technology} ($\text{recall} = \qty{50.0}{\percent}$, $F_1 = \qty{66.7}{\percent}$). Although the abstract explicitly discusses nanofabrication, \qty{50}{\kV} electron-beam lithography, and gold nanocrystal clusters, historical Swedish theses using those methods are predominantly indexed under \num{103} (\emph{Physical Sciences}) rather than the sparsely populated 3-digit group \num{210}, so nearest-neighbor retrieval concentrates all probability mass on \num{103}.
+  \item \textbf{Why Swepub Misses \ssifcode{210} at Level 3 Despite Nanofabrication Content:} Once \ssifcode{210} is properly included in \texttt{DiVA (SSIF)}, the Swepub Classify \gls{API} achieves \qty{100.0}{\percent} precision on \textbf{\num{103} Physical Sciences} ($\text{score} = \num{1.00}$), but misses \textbf{\ssifcode{210} Nano-technology} ($\text{recall} = \qty{50.0}{\percent}$, $F_1 = \qty{66.7}{\percent}$). Although the abstract explicitly discusses nanofabrication, \qty{50}{\kV} electron-beam lithography, and gold nanocrystal clusters, historical Swedish theses using those methods are predominantly indexed under \ssifcode{103} (\emph{Physical Sciences}) rather than the sparsely populated 3-digit group \ssifcode{210}, so nearest-neighbor retrieval concentrates all probability mass on \ssifcode{103}.
   
-    \item \textbf{Maximum-Confidence (\num{1.00}) Leaf Recovery and Low-Score Sibling Tail at Level 5:} At \texttt{level=5}, the \gls{API} recovers \textbf{\num{10302} Atom and Molecular Physics and Optics} with the maximum score of \num{1.00} (\qty{100.0}{\percent} recall), followed by a weak sibling suggestion, \textbf{\num{10301} Subatomic Physics} ($\text{score} = \num{0.12}$), triggered by shared X-ray beamline and accelerator terminology. Applying a score threshold ($\ge \num{0.20}$) filters out \num{10301} and raises 5-digit precision and $F_1$ from \qty{50.0}{\percent} and \qty{66.7}{\percent} to \qty{100.0}{\percent}.
+    \item \textbf{Maximum-Confidence (\num{1.00}) Leaf Recovery and Low-Score Sibling Tail at Level 5:} At \texttt{level=5}, the \gls{API} recovers \textbf{\ssifcode{10302} Atom and Molecular Physics and Optics} with the maximum score of \num{1.00} (\qty{100.0}{\percent} recall), followed by a weak sibling suggestion, \textbf{\ssifcode{10301} Subatomic Physics} ($\text{score} = \num{0.12}$), triggered by shared X-ray beamline and accelerator terminology. Applying a score threshold ($\ge \num{0.20}$) filters out \ssifcode{10301} and raises 5-digit precision and $F_1$ from \qty{50.0}{\percent} and \qty{66.7}{\percent} to \qty{100.0}{\percent}.
 
-  \item \textbf{Selecting an Appropriate 5-Digit Leaf Code (\num{21099} \emph{Other Nanotechnology}):} Based on the abstract, \num{21099} (\emph{Other Nanotechnology} / \foreignlanguage{swedish}{Annan nanoteknik}) is a good 5-digit \gls{SSIF} fit, since the nanotechnology component of the thesis is nanofabrication of X-ray focusing optics --- specifically developing a \qty{50}{\kV} electron-beam lithography process on chemically semi-amplified resist to fabricate stacked, motorized Fresnel zone plates (FZPs) for multi-beam coherent diffraction imaging. Because \gls{SSIF} group \num{210} (\emph{Nano-technology}) provides specific 5-digit leaves only for \emph{Electronic Applications} (\num{21002}), \emph{Material Science} (\num{21003}), \emph{Energy Applications} (\num{21004}), and \emph{Life Science and Medicine} (\num{21005}), optical/instrumentation nanofabrication does not belong to any of those four application leaves and thus should default to \num{21099} (\emph{Other Nanotechnology}). In practice, assigning \num{10302} (\emph{Atom and Molecular Physics and Optics}) together with \num{21099} (\emph{Other Nanotechnology}) satisfies Linköping University Library's recommendation to use 5-digit leaf codes while capturing both the X-ray optics physics and the \mbox{e-beam} nanofabrication of Fresnel zone plates.
+  \item \textbf{Selecting an Appropriate 5-Digit Leaf Code (\ssifcode{21099} \emph{Other Nanotechnology}):} Based on the abstract, \ssifcode{21099} (\emph{Other Nanotechnology} / \foreignlanguage{swedish}{Annan nanoteknik}) is a good 5-digit \gls{SSIF} fit, since the nanotechnology component of the thesis is nanofabrication of X-ray focusing optics --- specifically developing a \qty{50}{\kV} electron-beam lithography process on chemically semi-amplified resist to fabricate stacked, motorized Fresnel zone plates (FZPs) for multi-beam coherent diffraction imaging. Because \gls{SSIF} group \ssifcode{210} (\emph{Nano-technology}) provides specific 5-digit leaves only for \emph{Electronic Applications} (\ssifcode{21002}), \emph{Material Science} (\ssifcode{21003}), \emph{Energy Applications} (\ssifcode{21004}), and \emph{Life Science and Medicine} (\num{21005}), optical/instrumentation nanofabrication does not belong to any of those four application leaves and thus should default to \ssifcode{21099} (\emph{Other Nanotechnology}). In practice, assigning \ssifcode{10302} (\emph{Atom and Molecular Physics and Optics}) together with \ssifcode{21099} (\emph{Other Nanotechnology}) satisfies Linköping University Library's recommendation to use 5-digit leaf codes while capturing both the X-ray optics physics and the \mbox{e-beam} nanofabrication of Fresnel zone plates.
 \end{enumerate}
+
 \end{casestudySection}
 
 \Needspace*{18\baselineskip}
 \begin{takeaway}[Normalize Hyphenation, Cross-Check \texttt{hsv\_swe}, and Account for Sparse 3-Digit Groups]
-Canonical English \gls{SSIF} strings contain hyphenation variants such as \enquote{\texttt{Nano-technology}} (\num{210}) that differ from the unhyphenated \enquote{\texttt{Nanotechnology}} exported in \gls{DiVA}'s \texttt{hsv\_eng} field. Folding hyphens and falling back to \texttt{hsv\_swe} (\enquote{\texttt{Nanoteknik}} $\rightarrow$ \num{210}) prevents silent drops in ground-truth extraction, while revealing that sparsely populated 3-digit groups like \num{210} are systematically \emph{under-predicted} by nearest-neighbor classifiers in favor of denser neighboring branches such as \num{103} (\emph{Physical Sciences}).
+Canonical English \gls{SSIF} strings contain hyphenation variants such as \enquote{\texttt{Nano-technology}} (\ssifcode{210}) that differ from the unhyphenated \enquote{\texttt{Nanotechnology}} exported in \gls{DiVA}'s \texttt{hsv\_eng} field. Folding hyphens and falling back to \texttt{hsv\_swe} (\enquote{\texttt{Nanoteknik}} $\rightarrow$ \ssifcode{210}) prevents silent drops in ground-truth extraction, while revealing that sparsely populated 3-digit groups like \ssifcode{210} are systematically \emph{under-predicted} by nearest-neighbor classifiers in favor of denser neighboring branches such as \ssifcode{103} (\emph{Physical Sciences}).
 \end{takeaway}
 
 \Needspace*{18\baselineskip}
@@ -887,19 +902,21 @@ Summary across 1 record(s):
   5-Digit Micro P / R / F1 :   0.0% /   0.0% /   0.0% (TP=0, FP=1, FN=1)
 \end{lstlisting}
 
+
 Three observations stand out in \texttt{diva2:1956420}:
 \begin{enumerate}
-  \item \textbf{Exact 3-Digit Agreement Paired with \qty{0.0}{\percent} 5-Digit Exact-Match $F_1$:} At \texttt{level=3}, the Swepub Classify \gls{API} recovers \textbf{\num{103} Physical Sciences} ($\text{score} = \num{0.82}$) with \qty{100.0}{\percent} precision, recall, and $F_1$. At \texttt{level=5}, however, the author recorded the residual catch-all code \textbf{\num{10399} Other Physics Topics} (\foreignlanguage{swedish}{Annan fysik}), whereas the \gls{API} predicts \textbf{\num{10302} Atom and Molecular Physics and Optics} ($\text{score} = \num{0.54}$), yielding \qty{0.0}{\percent} exact-match $F_1$ despite both codes sharing the same 3-digit parent (\num{103}).
+  \item \textbf{Exact 3-Digit Agreement Paired with \qty{0.0}{\percent} 5-Digit Exact-Match $F_1$:} At \texttt{level=3}, the Swepub Classify \gls{API} recovers \textbf{\ssifcode{103} Physical Sciences} ($\text{score} = \num{0.82}$) with \qty{100.0}{\percent} precision, recall, and $F_1$. At \texttt{level=5}, however, the author recorded the residual catch-all code \textbf{\ssifcode{10399} Other Physics Topics} (\foreignlanguage{swedish}{Annan fysik}), whereas the \gls{API} predicts \textbf{\ssifcode{10302} Atom and Molecular Physics and Optics} ($\text{score} = \num{0.54}$), yielding \qty{0.0}{\percent} exact-match $F_1$ despite both codes sharing the same 3-digit parent (\ssifcode{103}).
   
-  \item \textbf{Automated Classifier More Specific Than the Author's Residual (\texttt{xxx99}) Choice:} As described in the abstract, the thesis examines optical probe signal generation, optical systems, single-photon detectors (SNSPDs), time-of-flight (ToF), frequency-modulated continuous-wave (FMCW), and bunched chaotic light sources for LIDAR. Within the \gls{SSIF} group \num{103}, optics and photonics reside explicitly under \textbf{\num{10302} Atom and Molecular Physics and Optics} (\foreignlanguage{swedish}{Atom- och molekylfysik och optik}). Here, the Swepub Classify \gls{API} identifies the specific disciplinary leaf (\num{10302}) that the author bypassed in favor of the generic \num{10399} (\emph{Other Physics Topics}) bucket.
+  \item \textbf{Automated Classifier More Specific Than the Author's Residual (\texttt{xxx99}) Choice:} As described in the abstract, the thesis examines optical probe signal generation, optical systems, single-photon detectors (SNSPDs), time-of-flight (ToF), frequency-modulated continuous-wave (FMCW), and bunched chaotic light sources for LIDAR. Within the \gls{SSIF} group \ssifcode{103}, optics and photonics reside explicitly under \textbf{\num{10302} Atom and Molecular Physics and Optics} (\foreignlanguage{swedish}{Atom- och molekylfysik och optik}). Here, the Swepub Classify \gls{API} identifies the specific disciplinary leaf (\ssifcode{10302}) that the author bypassed in favor of the generic \ssifcode{10399} (\emph{Other Physics Topics}) bucket.
   
-  \item \textbf{Asymmetric Interpretation of Residual (\texttt{xxx99}) Mismatches in Auditing:} Unlike \texttt{diva2:1940503} --- where \num{21099} (\emph{Other Nanotechnology}) is genuinely needed because no optics leaf exists under \num{210} --- the use of \num{10399} in \texttt{diva2:1956420} represents an avoidable fallback to an \enquote{Other} category when a dedicated leaf (\num{10302}) exists. In automated quality-control workflows, cases where the classifier proposes a high-confidence specific leaf (\eg \num{10302} at \num{0.54}) while the record contains a sibling \texttt{xxx99} code (\num{10399}) are prime candidates for recommending a more precise 5-digit assignment rather than counting the classifier as erroneous.
+  \item \textbf{Asymmetric Interpretation of Residual (\texttt{xxx99}) Mismatches in Auditing:} Unlike \texttt{diva2:1940503} --- where \ssifcode{21099} (\emph{Other Nanotechnology}) is genuinely needed because no optics leaf exists under \ssifcode{210} --- the use of \ssifcode{10399} in \texttt{diva2:1956420} represents an avoidable fallback to an \enquote{Other} category when a dedicated leaf (\ssifcode{10302}) exists. In automated quality-control workflows, cases where the classifier proposes a high-confidence specific leaf (\eg \ssifcode{10302} at \num{0.54}) while the record contains a sibling \texttt{xxx99} code (\ssifcode{10399}) are prime candidates for recommending a more precise 5-digit assignment rather than counting the classifier as erroneous.
 \end{enumerate}
+
 \end{casestudySection}
 
 \Needspace*{18\baselineskip}
 \begin{takeaway}[Treat Sibling \texttt{xxx99} Disagreements as Metadata-Refinement Opportunities]
-When an author assigns a residual catch-all leaf (\eg \num{10399} \emph{Other Physics Topics}) and the Swepub Classify \gls{API} returns a specific sibling leaf under the same 3-digit group (\eg \num{10302} \emph{Atom and Molecular Physics and Optics} at $\text{score} = \num{0.54}$), the discrepancy often reflects author \emph{under-specification} rather than classifier error. Quality-assurance tools should flag \texttt{xxx99} assignments paired with high-confidence sibling leaf suggestions so authors and librarians can replace generic \enquote{Other} codes with precise \gls{SSIF} categories.
+When an author assigns a residual catch-all leaf (\eg \ssifcode{10399} \emph{Other Physics Topics}) and the Swepub Classify \gls{API} returns a specific sibling leaf under the same 3-digit group (\eg \ssifcode{10302} \emph{Atom and Molecular Physics and Optics} at $\text{score} = \num{0.54}$), the discrepancy often reflects author \emph{under-specification} rather than classifier error. Quality-assurance tools should flag \texttt{xxx99} assignments paired with high-confidence sibling leaf suggestions so authors and librarians can replace generic \enquote{Other} codes with precise \gls{SSIF} categories.
 \end{takeaway}
 
 \Needspace*{18\baselineskip}
@@ -936,35 +953,44 @@ Summary across 1 record(s):
   5-Digit Micro P / R / F1 :   0.0% /   0.0% /   0.0% (TP=0, FP=1, FN=0)
 \end{lstlisting}
 
+
 Four noteworthy patterns emerge from \texttt{diva2:2036969}:
 \begin{enumerate}
-  \item \textbf{Coarse Author Assignment Stopping at the 3-Digit Level:} In \gls{DiVA}, the author recorded only the 1-digit area (\textbf{\num{2} Engineering and Technology}) and the 3-digit subject group (\textbf{\num{204} Chemical Engineering}), omitting any 5-digit leaf subject. Yet the abstract explicitly describes catalytic conversion of methane ($\text{CH}_4$) and nitrous oxide ($\text{N}_2\text{O}$) coupled with carbon dioxide ($\text{CO}_2$) capture --- topics that map directly onto \textbf{\num{20405} Catalytic Processes} (\foreignlanguage{swedish}{Katalytiska processer}) and \textbf{\num{20406} Separation Processes} (\foreignlanguage{swedish}{Separationsprocesser}).
+  \item \textbf{Coarse Author Assignment Stopping at the 3-Digit Level:} In \gls{DiVA}, the author recorded only the 1-digit area (\textbf{\ssifcode{2} Engineering and Technology}) and the 3-digit subject group (\textbf{\ssifcode{204} Chemical Engineering}), omitting any 5-digit leaf subject. Yet the abstract explicitly describes catalytic conversion of methane ($\text{CH}_4$) and nitrous oxide ($\text{N}_2\text{O}$) coupled with carbon dioxide ($\text{CO}_2$) capture --- topics that map directly onto \textbf{\ssifcode{20405} Catalytic Processes} (\foreignlanguage{swedish}{Katalytiska processer}) and \textbf{\ssifcode{20406} Separation Processes} (\foreignlanguage{swedish}{Separationsprocesser}).
   
-  \item \textbf{Complete 3-Digit Abstention Despite Clear Chemical Engineering Vocabulary:} At \texttt{level=3}, the Swepub Classify \gls{API} returns an empty list (\texttt{[]}), missing \num{204} (\emph{Chemical Engineering}) entirely (\qty{0.0}{\percent} recall). Because the abstract blends chemical process engineering with agricultural emission sources, techno-economic cost modeling, and developing-country policy measures, the nearest-neighbor similarity score falls below the \gls{API}'s internal threshold at the 3-digit level.
+  \item \textbf{Complete 3-Digit Abstention Despite Clear Chemical Engineering Vocabulary:} At \texttt{level=3}, the Swepub Classify \gls{API} returns an empty list (\texttt{[]}), missing \ssifcode{204} (\emph{Chemical Engineering}) entirely (\qty{0.0}{\percent} recall). Because the abstract blends chemical process engineering with agricultural emission sources, techno-economic cost modeling, and developing-country policy measures, the nearest-neighbor similarity score falls below the \gls{API}'s internal threshold at the 3-digit level.
   
-  \item \textbf{Spurious Cross-Branch 5-Digit Catch-All Suggestion (\num{20299}):} Paradoxically, while \texttt{level=3} abstains, \texttt{level=5} returns a single low-confidence residual category from an unrelated engineering branch: \textbf{\num{20299} Other Electrical Engineering, Electronic Engineering, Information Engineering} ($\text{score} = \num{0.14}$). This noise match is likely triggered by isolated cost-driver terms such as \enquote{electricity} and \enquote{renewable electricity} in the abstract. Because its 3-digit parent (\num{202}) is absent from the \texttt{level=3} output and its score (\num{0.14}) is very low, both a hierarchical parent check and a minimum score floor ($\ge \num{0.20}$) immediately reject \num{20299}.
+  \item \textbf{Spurious Cross-Branch 5-Digit Catch-All Suggestion (\ssifcode{20299}):} Paradoxically, while \texttt{level=3} abstains, \texttt{level=5} returns a single low-confidence residual category from an unrelated engineering branch: \textbf{\ssifcode{20299} Other Electrical Engineering, Electronic Engineering, Information Engineering} ($\text{score} = \num{0.14}$). This noise match is likely triggered by isolated cost-driver terms such as \enquote{electricity} and \enquote{renewable electricity} in the abstract. Because its 3-digit parent (\ssifcode{202}) is absent from the \texttt{level=3} output and its score (\num{0.14}) is very low, both a hierarchical parent check and a minimum score floor ($\ge \num{0.20}$) immediately reject \num{20299}.
   
   \item \textbf{Non-Breaking Hyphen (\texttt{U+2011}) in the Title:} Notice that the title in \fname{t\_156.json} contains a Unicode non-breaking hyphen (\texttt{U+2011}) in \enquote{techno‑economic} alongside standard ASCII hyphens (\texttt{U+002D}) in \enquote{multi-greenhouse} and \enquote{non-CO$_2$}. Normalizing Unicode dash characters to standard ASCII hyphens (or folding them during text preprocessing) avoids split-token artifacts in downstream lexical and \LaTeX{} pipelines.
 \end{enumerate}
+
 \end{casestudySection}
 
 \Needspace*{18\baselineskip}
 \begin{takeaway}[Reject Low-Score 5-Digit Catch-Alls (\texttt{xxx99}) When the 3-Digit Classifier Abstains]
-When an interdisciplinary thesis combines process engineering with techno-economic and policy analysis, the Swepub Classify \gls{API} may abstain at \texttt{level=3} (\texttt{[]}) while emitting a low-confidence, cross-branch \texttt{xxx99} residual code at \texttt{level=5} (\eg \num{20299} at $\text{score} = \num{0.14}$). Automated suggestion pipelines should never surface a 5-digit \texttt{xxx99} fallback when \texttt{level=3} abstains, and should prompt authors who stop at a 3-digit group (\eg \num{204} \emph{Chemical Engineering}) to select appropriate 5-digit leaves (\eg \num{20405} \emph{Catalytic Processes} and \num{20406} \emph{Separation Processes}).
+
+When an interdisciplinary thesis combines process engineering with techno-economic and policy analysis, the Swepub Classify \gls{API} may abstain at \texttt{level=3} (\texttt{[]}) while emitting a low-confidence, cross-branch \texttt{xxx99} residual code at \texttt{level=5} (\eg \ssifcode{20299} at $\text{score} = \num{0.14}$). Automated suggestion pipelines should never surface a 5-digit \texttt{xxx99} fallback when \texttt{level=3} abstains, and should prompt authors who stop at a 3-digit group (\eg \ssifcode{204} \emph{Chemical Engineering}) to select appropriate 5-digit leaves (\eg \ssifcode{20405} \emph{Catalytic Processes} and \ssifcode{20406} \emph{Separation Processes}).
+
 \end{takeaway}
 \clearpage
 
 \section{Statistics from comparing DiVA and Swepub SSIFs}
 
-In this section, we examine statistics from the comparison of all third-cycle theses from 2025 to 7 November 2026 ($N = 576$). For the detail per publication data see \Cref{tab:ssif_swepub_comparison}.
+In this section, we examine statistics from the comparison of all third-cycle theses from 2025 to 7 November 2026 ($N = 576$). For the details per publication, see \Cref{tab:ssif_swepub_comparison}.
 
 \subsection{Statistical Summary Across All \num{576} Records}
 \label{sec:ssif_statistical_summary}
 
-Across the full evaluation corpus of $N = \num{576}$ \gls{DiVA} records (\fname{t\_1.json} through \fname{t\_576.json}), hyphen-folded normalization combined with fallback to \texttt{hsv\_swe} resolved \qty{100.0}{\percent} of all recorded subject strings (\num{0} unmapped labels across all \num{576} files, including \num{23} records rescued by \texttt{hsv\_swe} fallback and \num{44} records containing duplicated ancestor paths in \texttt{hsv\_eng}). However, not every record carries granular codes in \gls{DiVA}: \num{561} records (\qty{97.4}{\percent}) include at least one 3-digit \gls{SSIF} subject group (while \num{15} records, or \qty{2.6}{\percent}, stop at the 1-digit area level), and \num{473} records (\qty{82.1}{\percent}) include at least one 5-digit \gls{SSIF} leaf subject (while \num{103} records, or \qty{17.9}{\percent}, lack 5-digit assignments).
+Across the full evaluation corpus of $N = \num{576}$ \gls{DiVA} records (\fname{t\_1.json} through \fname{t\_576.json}), hyphen-folded normalization combined with fallback to \texttt{hsv\_swe} resolved \qty{100.0}{\percent} of all recorded subject strings (\num{0} unmapped labels across all \num{576} files, including \num{0} records rescued by \texttt{hsv\_swe} fallback and \num{44} records containing duplicated ancestor paths in \texttt{hsv\_eng}). However, not every record carries granular codes in \gls{DiVA}: \num{561} records (\qty{97.4}{\percent}) include at least one 3-digit \gls{SSIF} subject group (while \num{15} records, or \qty{2.6}{\percent}, stop at the 1-digit area level), and \num{473} records (\qty{82.1}{\percent}) include at least one 5-digit \gls{SSIF} leaf subject (while \num{103} records, or \qty{17.9}{\percent}, lack 5-digit assignments).
 
 
 \Cref{tab:ssif_swepub_stats} summarizes the classification agreement between \gls{DiVA} author-assigned \gls{SSIF} codes and the Swepub Classify \gls{API} at both the 3-digit ($N_{\text{active}} = \num{561}$) and 5-digit ($N_{\text{active}} = \num{473}$) granularities across three minimum confidence-score thresholds ($\text{score} > \num{0.00}$, $\ge \num{0.20}$, and $\ge \num{0.50}$). A per-document comparison is given in \Cref{appendix:perDocument}.
+
+\begingroup
+\sisetup{group-digits=none}
+In addition to strict exact-code evaluation, we also track \emph{cross-reference-aware} matches using the normative bidirectional links defined in the \gls{UKA}/\gls{SCB} \gls{SSIF}~2025 standard (\eg between \ssifcode{10207} \emph{Computer graphics and computer vision} and \ssifcode{20208} \emph{Computer Vision and learning System}, or \ssifcode{10203} and \num{10610} for bioinformatics), distinguishing domain-equivalent cross-branch predictions from genuine classification errors.
+
 
 \begin{table}[htbp]
   \centering
@@ -1010,23 +1036,143 @@ Four quantitative conclusions follow from \Cref{tab:ssif_swepub_stats} and the r
 \section{Use your tools to help you, but use them carefully}
 \label{sec:tools}
 
+Two tools that were used when writing this report are: \fname{compare\_hsv\_with\_swepub\_classify.py} and \fname{batch\_compare\_ssif\_and\_latex.py}. The first of these takes a \gls{JSON} file containing title, keywords, abstract, and the existing author-assigned \gls{SSIF} categories from \gls{DiVA} and outputs the result of querying the Swepub Classify \gls{API} with this metainformation. The second program processes a directory of such \gls{JSON} files and calles the Swepub Classify \gls{API} for each of them. It produces a LaTeX table as \fname{per\_document\_table.tex} and a detailed \gls{JSON}file \fname{ssif\_results.json}.
+
+The first program can also be run on the \fname{fordiva.json} \gls{JSON} file produced by the third-cycle thesis template, as shown for a version of this file in \Cref{lst:exampleOnForDiVA}.
+\begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={Example of using the API}, label=lst:exampleOnForDiVA]
+./compare_hsv_with_swepub_classify.py "/tmp/fordiva (4).json"
+Loaded 1 record(s) from /tmp/fordiva (4).json\n
+====================================================================================
+Record   : <unknown> — This is the title in the language of the thesis: A subtitle in the language of the thesis
+hsv_eng  : []
+\n[3-Digit SSIF Comparison]
+  DiVA (SSIF)    : []
+  Swepub API (L3): ['102 (Computer and Information Sciences) [score=0.13]']
+  Matched (TP)   : []
+  Missed  (FN)   : []
+  Extra   (FP)   : ['102 (Computer and Information Sciences)']
+\n[5-Digit SSIF Comparison]
+  DiVA (SSIF)    : []
+  Swepub API (L5): []
+  Matched (TP)   : []
+  Missed  (FN)   : []
+  Extra   (FP)   : []
+\n====================================================================================
+Summary across 1 record(s):
+  3-Digit Micro P / R / F1 :   0.0% /   0.0% /   0.0% (TP=0, FP=1, FN=0)
+  5-Digit Micro P / R / F1 :   0.0% /   0.0% /   0.0% (TP=0, FP=0, FN=0)
+\end{lstlisting}
+
+\subsection{Program to process the fordiva.json file}
+The variant of the first program (\fname{compare\_hsv\_with\_swepub\_classify\_fordiva.py}) has been designed to be run on the \fname{fordiva.json} \gls{JSON} file produced by the third-cycle thesis template, as shown for a version of this file in \Cref{lst:exampleOnForDiVAwithValues}. In this case, the configuration contained \texttt{\textbackslash nationalsubjectcategories\{10201, 10206\}}. This program takes the assigned categories as the author-assigned \gls{SSIF} and compares them with the result of querying the Swepub Classify \gls{API}.
+\begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={Example of using the API}, label=lst:exampleOnForDiVAwithValues]
+./compare_hsv_with_swepub_classify_fordiva.py "/tmp/fordiva (6).json"
+Loaded 1 record(s) from /tmp/fordiva (6).json
+
+====================================================================================
+Record   : <unknown> — This is the title in the language of the thesis: A subtitle in the language of the thesis
+Source   : National Subject Categories -> ['10201', '10206']
+
+[3-Digit SSIF Comparison]
+  Author (SSIF)  : ['102 (Computer and Information Sciences)']
+  Swepub API (L3): ['102 (Computer and Information Sciences) [score=0.13]']
+  Matched (TP)   : ['102 (Computer and Information Sciences)']
+  Missed  (FN)   : []
+  Extra   (FP)   : []
+
+[5-Digit SSIF Comparison]
+  Author (SSIF)  : ['10201 (Computer Sciences)', '10206 (Computer Engineering)']
+  Swepub API (L5): []
+  Matched (TP)   : []
+  Missed  (FN)   : ['10201 (Computer Sciences)', '10206 (Computer Engineering)']
+  Extra   (FP)   : []
+
+====================================================================================
+Summary across 1 record(s):
+  3-Digit Micro P / R / F1 : 100.0% / 100.0% / 100.0% (TP=1, FP=0, FN=0)
+  5-Digit Micro P / R / F1 :   0.0% /   0.0% /   0.0% (TP=0, FP=0, FN=2)
+\end{lstlisting}
 
 \begin{takeaway}
-
+The template's abstract contains little research-area-specific content, so it is no surprise that Swepub's Classify \gls{API} does not suggest a 5-digit research subject.
 \end{takeaway}
+
+The ability to process the fordiva.json file has been incorporated into \fname{batch\_compare\_ssif\_and\_latex.py}.
+
+\subsection{Use caution}
+
+As noted in \Cref{sec:Conclusions}, the results from querying the Swepub Classify \gls{API} are \textbf{unsuitable for automated assignment} of the \gls{SSIF} categories of your publication, but they can provide some suggestions as well as help you to avoid bad choices.  However, ultimately, as the author, you should consider which \gls{SSIF} category or categories are most relevant.
+
+Also use caution when copying \gls{SSIF} categories from earlier publications, as the \gls{SSIF} categories were changed in 2025 and several times earlier. For example, in DiVA exports of publications prior to 2025 (or records migrated from legacy HSV/UKÄ/SCB 2011–2016 metadata), authors and repositories assigned codes such as \ssifcode{10209} (Computer Vision and Robotics / \foreignlanguage{swedish}{Datorseende och robotik}, split in 2025 into \ssifcode{20201} and \ssifcode{20208}), \ssifcode{10306} (Acoustics / \foreignlanguage{swedish}{Akustik}), \ssifcode{20401} (Chemical Process Engineering / \foreignlanguage{swedish}{Kemisk processteknik}), \ssifcode{21001} (Nano-technology / \foreignlanguage{swedish}{Nanoteknik}, promoted to \ssifcode{210} / \ssifcode{21099}), \ssifcode{60401} -- \ssifcode{60406} (earlier Arts sub-disciplines), etc.
+
+\begin{takeaway}
+Past assignment of \gls{SSIF} categories from earlier publications is not necessarily a good predictor for contemporary use.
+\end{takeaway}
+
+\subsection{What about pre-2025 categories}
+
+The programs have been updated to flag pre-2025 codes as \enquote{retired} and provide information about their replacement \gls{SSIF} codes.
+
+\subsection{Expanded Evaluation Across \num{2011} Third-Cycle Theses (2020--2026)}
+\label{sec:ssif_2020_2026_summary}
+
+
+Extending the batch comparison from the core 2025--2026 cohort ($n = \num{579}$, \texttt{diva2:>= 1917000}) back across earlier KTH third-cycle theses to 2020 ($n = \num{1432}$ pre-2025 records with \texttt{diva2:< 1917000}, yielding $N = \num{2011}$ total records) tests how corpus maturity and the \gls{SSIF} 2025 taxonomy revision affect agreement with the Swepub Classify \gls{API}\footnote{The 2020-2026 data is available in \fname{ssif\_swepub\_comparison\_table-2020.tex}, but is not included into this document, as it would be another (roughly) 70 pages.}. Across all \num{2011} records, \num{1915} (\qty{95.2}{\percent}) carry at least one 3-digit \gls{SSIF} group (\num{96} stop at the 1-digit level) and \num{1626} (\qty{80.9}{\percent}) carry at least one 5-digit \gls{SSIF} leaf (\num{385} lack 5-digit codes).
+
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Comparison of DiVA SSIF assignments and Swepub Classify API suggestions across pre-2025 ($n = \num{1432}$), 2025--2026 ($n = \num{579}$), and combined ($N = \num{2011}$) thesis cohorts}
+  \label{tab:ssif_2020_2026_cohorts}
+  \begin{tabular}{@{}l *{3}{S[table-format=2.1]} *{3}{S[table-format=2.1]}@{}}
+    \toprule
+    & \multicolumn{3}{c}{\textbf{3-Digit SSIF (All Scores)}} & \multicolumn{3}{c}{\textbf{5-Digit SSIF (All Scores)}} \\
+    \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+    \textbf{Cohort} & {\textbf{Prec (\%)}} & {\textbf{Rec (\%)}} & {\textbf{$F_1$ (\%)}} & {\textbf{Prec (\%)}} & {\textbf{Rec (\%)}} & {\textbf{$F_1$ (\%)}} \\
+    \midrule
+    Pre-2025 ($n = \num{1432}$)    & 60.5 & 88.1 & 71.7 & 61.3 & 81.6 & 70.0 \\
+    2025--2026 ($n = \num{579}$) & 53.5 & 82.8 & 65.0 & 42.9 & 57.6 & 49.2 \\
+    Combined ($N = \num{2011}$)    & 58.3 & 86.5 & 69.7 & 55.9 & 74.5 & 63.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+Three empirical insights emerge from comparing the pre-2025 and 2025--2026 cohorts:
+\begin{enumerate}
+  \item \textbf{Substantial 5-Digit Gain on Pre-2025 Theses (\qty{70.0}{\percent} vs.\ \qty{49.2}{\percent} Micro $F_1$):} Unfiltered 5-digit micro $F_1$ is \num{20.8} percentage points higher on pre-2025 theses (\qty{70.0}{\percent}, rising to \qty{73.3}{\percent} at $\text{score} \ge \num{0.20}$ with \qty{81.1}{\percent} Top-1 agreement) than on 2025--2026 theses (\qty{49.2}{\percent} unfiltered; \qty{50.0}{\percent} at $\ge \num{0.20}$). Earlier theses have had longer to be indexed into Swepub's nearest-neighbor corpus and align with legacy subject distributions prior to the \gls{SSIF} 2025 revision, whereas recent theses adopt newly introduced 5-digit categories (\eg \ssifcode{10210}, \ssifcode{10212}--\ssifcode{10214}, \ssifcode{20208}, \ssifcode{20407}) that are under-represented in historical Swepub training data.
+  
+  \item \textbf{Lower Author \texttt{xxx99} Reliance After the \gls{SSIF} 2025 Revision:} Among records with 5-digit assignments, author use of residual \texttt{xxx99} (\enquote{Other}) codes drops from \qty{15.5}{\percent} (\num{178}/\num{1150}) in the pre-2025 cohort to \qty{8.2}{\percent} (\num{39}/\num{476}) in the 2025--2026 cohort, indicating that the expanded \gls{SSIF} 2025 leaf set provides better-fitting categories for contemporary research. By contrast, \qty{17.8}{\percent} (\num{339}/\num{1903}) of 5-digit \gls{API} suggestions across the combined corpus still invoke \texttt{xxx99} codes.
+  
+  \item \textbf{Retroactive \gls{SSIF} 2025 Alignment and Consistent $\ge \num{0.20}$ Filtering:} Neither DiVA nor the Swepub Classify \gls{API} emits retired pre-2025 numeric codes in the comparison table (pre-2025 DiVA records reflect migrated \gls{SSIF} 2025 labels, including occasional \num{10799} \emph{Other Natural Sciences} entries in older records). Filtering at $\text{score} \ge \num{0.20}$ remains optimal across all \num{2011} records, achieving \qty{74.1}{\percent} 3-digit micro $F_1$ (Mean Jaccard \num{0.706}, abstention \qty{2.3}{\percent}) and \qty{66.7}{\percent} 5-digit micro $F_1$, while the API proposes 3-digit candidates for all \num{96} records lacking 3-digit codes (\num{91} at $\ge \num{0.20}$) and 5-digit candidates for \num{327} of the \num{385} records lacking 5-digit codes (\num{244} at $\ge \num{0.20}$).
+\end{enumerate}
 
 \clearpage
 
 \section{Limitations}
 \label{sec:limitations}
 
-No attempt has been made to evaluate issues of feedback when using the Swepub Classify \gls{API}
-(see \Cref{sec:SwepubClassifyAPI}) as the \gls{KTH} theses are likely to already be in Swepub's set of documents. However, the fact that the \gls{API}'s responses to queries when given the title, keywords, and abstract of a document that is likely to have been in Swepub's collection did not always return the author's categories hints that exact matching is not being prioritized (or perhaps that author-assigned categories are not prioritized). This remains for future study.
+
+Several methodological and corpus limitations bound the interpretation of these results:
+\begin{enumerate}
+  \item \textbf{Potential Training-Corpus Overlap (In-Sample Leakage):} No attempt has been made to evaluate issues of feedback or data leakage when using the Swepub Classify \gls{API} (see \Cref{sec:SwepubClassifyAPI}), as \gls{KTH} third-cycle theses harvested from \gls{DiVA} are likely already present in Swepub's underlying document index. Consequently, the agreement metrics reported here may represent an \textbf{optimistic upper bound} relative to newly deposited, unseen manuscripts. However, the fact that querying the \gls{API} with the exact title, keywords, and abstract of a thesis already in Swepub's collection frequently fails to return the author's assigned categories (including \num{3} complete 3-digit abstentions and \num{48} complete 3-digit disagreements) indicates that exact self-matching is not prioritized and that nearest-neighbor aggregation across the broader Swepub corpus can override an individual record's own metadata. Evaluating out-of-sample theses prior to Swepub harvesting remains for future study.
+  
+  \item \textbf{Asymmetric Gold-Standard Cardinality and Author Under-Specification:} Treating author-assigned \gls{DiVA} categories as a strict ground truth penalizes the \gls{API} whenever a thesis spans multiple subfields (such as computational mechanics and civil engineering in \Cref{cs:somematchsSomemisses}) or when an author stops at a 3-digit group (\num{103} records) or assigns a generic \texttt{xxx99} residual code (\eg \num{10399} in \Cref{cs:CatchAllPhysicsVsOptics}) while the \gls{API} suggests a more specific 5-digit leaf.
+  
+  \item \textbf{Taxonomy Revision Drift and Institutional Scope:} The evaluation corpus is mainly restricted to \gls{KTH} third-cycle theses from \num{2025} to \num{7} November \num{2026} ($N = \num{576}$), which are heavily concentrated in engineering and technology (\num{355} records) and natural sciences (\num{209} records), with smaller representation in social sciences (\num{55}), medical and health sciences (\num{43}), humanities and the arts (\num{22}), and agricultural and veterinary sciences (\num{4}). For some comments about pre-2025 theses, see \Cref{sec:ssif_2020_2026_summary}.
+\end{enumerate}
+
 \clearpage
 
 \section{Conclusions}
 \label{sec:Conclusions}
-Similar to assigning \glspl{SDG} via \ glspl {{LLM}}, the labeling is better than random, but precision, recall, and $F_1$ are not as high as might be desired --- as it this method is being used by Swepub, we might interpret it as \emph{sufficient}.
+
+Similar to assigning \glspl{SDG} via \glspl{LLM}, automated \gls{SSIF} classification via the Swepub Classify \gls{API} performs substantially better than random assignment, yet its exact-match precision, recall, and $F_1$ are lower than would be required for fully autonomous, unverified indexing --- particularly at the 5-digit leaf level (where unfiltered micro $F_1$ is \qty{49.1}{\percent}, rising to \qty{49.9}{\percent} at a score threshold of $\ge \num{0.20}$. Because Swepub uses this service primarily to supply fallback subject metadata when incoming records lack granular codes, its performance at the 3-digit subject-group level (micro recall of \qty{82.7}{\percent} and any-overlap of \qty{90.9}{\percent} unfiltered; micro $F_1$ of \qty{67.9}{\percent} at $\text{score} \ge \num{0.20}$) can be interpreted as \emph{sufficient} for coarse bibliometric aggregation and candidate suggestion.
+
+For institutional repositories such as \gls{DiVA} and thesis authors aiming to follow recommendations to assign specific 5-digit \gls{SSIF} leaf categories, the Swepub Classify \gls{API} is best deployed as an interactive decision-support aid rather than a black-box auto-tagger. Combining both 3-digit and 5-digit queries, enforcing hierarchical consistency between predicted 5-digit leaves and their 3-digit parents, filtering low-confidence suggestions below $\text{score} \approx \num{0.20}$, and flagging residual \texttt{xxx99} assignments when high-confidence specific siblings exist can materially improve subject metadata completeness and precision while preserving human domain oversight.
 
 
 
@@ -1038,39 +1184,56 @@ This section presents recommendations based on observations from this study to i
 
 \subsection{For Authors and Doctoral Candidates (How to assign SSIF categories)}
 
-\begin{recommendation}[Assign the most specific SSIF categories, ideally with 5-digit codes]
+\begin{recommendation}[Assign the most specific \gls{SSIF} categories, ideally with 5-digit codes]
 \label{rec:authorsTask}
-
+Assign the most specific \gls{SSIF} category (or categories) that are relevant to your publication. Ideally, you should utilize 5-digit codes, avoid generic \texttt{xxx99} (\enquote{Other}) categories when a specific leaf subject fits your work, and include multiple 5-digit codes if your thesis spans both a methodological discipline and an application domain.
 \end{recommendation}
 \begin{takeaway}
-
+Think of what will help your readers find your document as relevant.
 \end{takeaway}
 
-
+\begin{recommendation}[Use the tool based on the \gls{API} cautiously]
+\label{rec:authorsUseApiCautiously}
+While the tool based on the \gls{API} is not \qty{100}{\percent} correct, it can help guide you --- especially when you consider the confidence scores and verify whether a suggested 5-digit leaf matches your thesis's core disciplinary contribution rather than incidental application keywords.
+\end{recommendation}
+\begin{takeaway}
+Consider the suggestions carefully.
+\end{takeaway}
 
 \subsection{For Tool Developers, Supervisors, and Evaluators (Verification \& Auditing)}
 
-\begin{recommendation}[yyyy]
-\label{rec:yyyy}
+\begin{recommendation}[Tools should aim to be helpful in their suggestions]
+\label{rec:HelpfulTools}
+Combining both 3-digit and 5-digit queries, enforcing hierarchical consistency between predicted 5-digit leaves and their 3-digit parents, filtering low-confidence suggestions below $\text{score} \approx \num{0.20}$, and flagging residual \texttt{xxx99} assignments when high-confidence specific siblings exist can materially improve subject metadata completeness and precision. Similarly, auditing scripts parsing \gls{DiVA} exports should deduplicate repeated ancestor paths, fold hyphenation variants, and fall back to \texttt{hsv\_swe} when mapping labels to codes. However, because Swepub Classify \gls{API} performance is low, it works best as an interactive decision-support aid rather than a black-box auto-tagger. Unfortunately, this means that the author will have to evaluate these suggestions and then \emph{manually} enter the selected \gls{SSIF} code or codes into their thesis.
+\medskip
 
+In addition, when a record provides both English and Swedish metadata (title, keywords, and abstract), tools should issue separate language-specific queries and fuse their ranked suggestions rather than relying solely on a single language (or concatenating both languages into a single mixed query), as Swedish compound terminology may disambiguate domain boundaries and recover suggestions when an English query abstains.
 \end{recommendation}
 
 \begin{takeaway}
-
+The tools should help the author, rather than forcing them to assign any specific \gls{SSIF} category. Perhaps one of the strongest ways a tool can help is by avoiding \emph{bad choices} of \gls{SSIF} categories.
 \end{takeaway}
 
 
 \subsection{For University Leadership, Libraries, Repositories, and Production (Infrastructure)}
 
-\begin{recommendation}[zzzz]
-\label{rec:zzzz}
-
+\begin{recommendation}[Clarify the purpose of assigning \gls{SSIF} categories]
+\label{rec:ClarifyPurpose}
+Clarify for authors the purpose of assigning \gls{SSIF} categories. Who are the target users of these labels, and how do they affect national bibliometric reporting (such as Swepub and UKÄ/SCB statistics) and reader discoverability?
 \end{recommendation}
 
 \begin{takeaway}
-
+While it is a required field in \gls{DiVA}, its purpose and importance are unclear. There needs to be clear answers to these questions for authors.
 \end{takeaway}
 
+\begin{recommendation}[Guide 5-digit leaf selection and export numeric \gls{SSIF} codes in \gls{DiVA}]
+\label{rec:RepositoryInfrastructure}
+Repository workflows should prompt submitters when an assignment stops at a 1-digit area or 3-digit group without a 5-digit leaf, and \gls{DiVA} metadata exports should include explicit numeric \gls{SSIF} codes alongside canonical English and Swedish labels to eliminate string-matching ambiguity.
+\end{recommendation}
+
+\begin{takeaway}
+Structured repository validation and explicit numeric code exports prevent silent metadata loss downstream.
+\end{takeaway}
 
 
 \clearpage
@@ -1096,6 +1259,9 @@ This section presents recommendations based on observations from this study to i
 
 \section{SSIF 2025 codes and their English and Swedish descriptions}
 \label{appendix:SSIF205codes}
+\begingroup
+\Cref{lst:SSIFcodes} reproduces the \num{345} numeric codes (\num{6} research areas, \num{42} research subject groups, and \num{297} research subjects) and their canonical English and Swedish labels from the \gls{UKA}/\gls{SCB} \emph{Standard for Swedish Classification of Research Subjects 2025}~\cite{ssif2025}. Note that the official standard preserves several minor capitalization and hyphenation inconsistencies (such as \num{20208} \enquote{\texttt{Computer Vision and learning System}} versus \gls{DiVA}'s \enquote{\texttt{Computer Vision and Learning Systems}}, and \num{210} \enquote{\texttt{Nano-technology}} versus \num{21099} \enquote{\texttt{Other Nanotechnology}}), and additionally provides scope notes (\enquote{Including:} / \foreignlanguage{swedish}{\enquote{Här ingår:}}) and cross-references between related branches (\eg linking \num{10207} to \num{20208} and \num{10505} to \num{20703}) that are omitted from the flat lookup dictionary below.
+
 \begin{lstlisting}[language={Python},  breaklines=true,
     postbreak=\usebox{\lstbreakbox}, caption={SSIF codes and subjects},label=lst:SSIFcodes]
 SSIF_code_to_strings = {
@@ -1290,7 +1456,7 @@ SSIF_code_to_strings = {
     30209: {"eng": "Infectious Medicine", "swe": "Infektionsmedicin"},
     30211: {"eng": "Orthopaedics", "swe": "Ortopedi"},
     30212: {"eng": "Surgery", "swe": "Kirurgi"},
-    30213: {"eng": "Gastroenterology and Hepatology", "swe": "Gastroenterologi and hepatologi"},
+    30213: {"eng": "Gastroenterology and Hepatology", "swe": "Gastroenterologi och hepatologi"},
     30215: {"eng": "Psychiatry", "swe": "Psykiatri"},
     30216: {"eng": "Odontology", "swe": "Odontologi"},
     30217: {"eng": "Ophthalmology", "swe": "Oftalmologi"},
@@ -1302,7 +1468,7 @@ SSIF_code_to_strings = {
     30223: {"eng": "Clinical Laboratory Medicine", "swe": "Klinisk laboratoriemedicin"},
     30224: {"eng": "General Medicine", "swe": "Allmänmedicin"},
     30225: {"eng": "Rheumatology", "swe": "Reumatologi"},
-    30226: {"eng": "Autoimmunity and Inflammation", "swe": "Autoimmunitet och inflamation"},
+    30226: {"eng": "Autoimmunity and Inflammation", "swe": "Autoimmunitet och inflammation"},
     30227: {"eng": "Internal Medicine", "swe": "Internmedicin"},
     30228: {"eng": "Urology", "swe": "Urologi"},
     30229: {"eng": "Nephrology", "swe": "Njurmedicin"},
@@ -1442,11 +1608,11 @@ SSIF_code_to_strings = {
     605: {"eng": "Other Humanities", "swe": "Annan humaniora och konst"},
     60502: {"eng": "Cultural Studies", "swe": "Kulturstudier"},
     60503: {"eng": "Ethnology", "swe": "Etnologi"},
-    60504: {"eng": "Interdisciplinary Studies in Humanities and Arts", "swe": "Tvärdiciplinära studier i humaniora och konst"},
+    60504: {"eng": "Interdisciplinary Studies in Humanities and Arts", "swe": "Tvärdisciplinära studier i humaniora och konst"},
     60599: {"eng": "Other Humanities not elsewhere specified", "swe": "Övrig annan humaniora"},
 }
 \end{lstlisting}
-
+\endgroup
 
 \section{Per document data for the selected theses}
 \label{appendix:perDocument}
