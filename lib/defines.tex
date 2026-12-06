@@ -1,21 +1,34 @@
 \makeatletter
-\newcommand{\DeclareLatinAbbrev}[2]{%
-  \DeclareRobustCommand{#1}{%
-  \@ifnextchar\cite{\textit{#2.\,}}{%  if next is a \cite then insert a period and a thin space
-    \@ifnextchar{.}{\textit{#2}}{%
-      \@ifnextchar{,}{\textit{#2.}}{%
-        \@ifnextchar{!}{\textit{#2.}}{%
-          \@ifnextchar{?}{\textit{#2.}}{%
-            \@ifnextchar{)}{\textit{#2.}}{%
-              {\textit{#2.,\ }}}}}}}}}%
+\NewDocumentCommand{\DeclareLatinAbbrev}{s m m}{%
+  \DeclareRobustCommand{#2}{%
+    \@ifnextchar\cite{\textit{#3.\,}}{%
+      \@ifnextchar{.}{\textit{#3}}{%
+        \@ifnextchar{,}{\textit{#3.}}{%
+          \@ifnextchar{!}{\textit{#3.}}{%
+            \@ifnextchar{?}{\textit{#3.}}{%
+              \@ifnextchar{)}{\textit{#3.}}{%
+                \IfBooleanTF{#1}%
+                  {\textit{#3.\ }}%   Starred: period + normal interword space (no comma)
+                  {\textit{#3.,\ }}%  Unstarred: period + comma + normal interword space
+              }%
+            }%
+          }%
+        }%
+      }%
+    }%
+  }%
 }
 \makeatother
+
+% Abbreviations followed by an automatic comma in mid-sentence
 \DeclareLatinAbbrev{\eg}{e.g}
 \DeclareLatinAbbrev{\Eg}{E.g}
 \DeclareLatinAbbrev{\ie}{i.e}
 \DeclareLatinAbbrev{\Ie}{I.e}
-\DeclareLatinAbbrev{\etc}{etc}
-\DeclareLatinAbbrev{\etal}{et~al}
+
+% Abbreviations NOT followed by an automatic comma
+\DeclareLatinAbbrev*{\etc}{etc}
+\DeclareLatinAbbrev*{\etal}{et~al}
 
 
 \def\first {(\textit{i})\xspace}
@@ -85,3 +98,5 @@
 \colorlet{kth-lightblue40}{kth-lightblue!40!}
 
 \definecolor{pageRefColor}{HTML}{D83389} 
+
+\definecolor{rowtint}{RGB}{230, 237, 246}

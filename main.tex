@@ -51,7 +51,7 @@
 
 %% Note that the FakeSmallCaps and FakeSlant are to address the fact that the CJK font does not have small caps or italics.
 % As there is no italics, fake this.
-\babelfont[chinese]{rm}[
+\babelfont[chinese, korean]{rm}[
     Path=/usr/share/fonts/opentype/noto/,
     Extension = .ttc,
     UprightFont = NotoSerifCJK-Regular,
@@ -67,7 +67,7 @@
     SmallCapsFont = NotoSerifCJK-Regular,
     SmallCapsFeatures = {FakeSmallCaps=1.2},
 ]{notoserifcjksc}
-\babelfont[chinese]{sf}[
+\babelfont[chinese, korean]{sf}[
     Path=/usr/share/fonts/opentype/noto/,
     Extension = .ttc,
     UprightFont = NotoSansCJK-Regular,
@@ -77,7 +77,7 @@
     SmallCapsFont = NotoSansCJK-Regular,
     SmallCapsFeatures = {FakeSmallCaps=1.2},
 ]{notosanscjksc}
-\babelfont[chinese]{tt}[
+\babelfont[chinese, korean]{tt}[
     Path=/usr/share/fonts/opentype/noto/,
     Extension = .ttc,
     UprightFont = NotoSansCJK-Regular,
@@ -384,7 +384,7 @@ Comparisons are made between author-assigned categories and the Swepub Classify 
 Originally called \enquote{HSV categories} as the original national subject taxonomy was co-developed by \foreignlanguage{swedish}{Högskoleverket} (HSV), later Swedish Higher Education Authority (\foreignlanguage{swedish}{Universitetskanslersämbetet}) (UKÄ), and Statistics Sweden ( \foreignlanguage{swedish}{Statistiska centralbyrån}) (SCB)
 is now formally called \enquote{Standard for Swedish Classification of Research Subjects 2025} (\enquote{\foreignlanguage{swedish}{Standard för svensk indelning av forskningsämnen (SSIF)}})\cite{ssif2025}.
 
-\Cref{appendix:SSIF205codes} \Cref{lst:SSIFcodes} gives the \gls{SSIF} 2025 codes and their English and Swedish description. Hierarchical levels are aligned with the \gls{OECD}'s \gls{FORD}. The taxonomy is organized into three numerical levels:
+\Cref{appendix:SSIF205codes} \Cref{lst:SSIFcodes} gives the \gls{SSIF} 2025 codes and their English and Swedish description. Hierarchical levels are aligned with the \gls{OECD}'s \gls{FORD}\footnote{See section 2.6 (starting on page 57) of \emph{Frascati Manual 2015: Guidelines for Collecting and Reporting Data on Research and Experimental Development}~\cite{oecd_frascati_2015}. This report is available in a number of languages (\eg \foreignlanguage{french}{français}, \foreignlanguage{german}{Deutsch}, \foreignlanguage{spanish}{español}, \foreignlanguage{korean}{한국어}, \foreignlanguage{lithuanian}{lietuvių}, and \foreignlanguage{polish}{polski}); see \url{https://www.oecd.org/en/publications/frascati-manual-2015_9789264239012-en.html}.}. The taxonomy is organized into three numerical levels:
 \begin{description}
     \item [1-digit level] \num{6} broad research areas(\foreignlanguage{swedish}{Forskningsämnesområde}) : 1 Natural Sciences (\foreignlanguage{swedish}{Naturvetenskap}), 2 Engineering and Technology (\foreignlanguage{swedish}{Teknik}), 3 Medical and Health Sciences (\foreignlanguage{swedish}{Medicin och hälsovetenskap})), 4 Agricultural Sciences and Veterinary Medicine (\foreignlanguage{swedish}{Lantbruksvetenskap och veterinärmedicin}), 5 Social Science (\foreignlanguage{swedish}{Samhällsvetenskap}), and 6 Humanities and the Arts (\foreignlanguage{swedish}{Humaniora och konst}),
 	\item[3-digit level] \num{42} research subject groups (\foreignlanguage{swedish}{forskningsämnesgrupp}): \eg 102 Computer and Information Sciences), and
@@ -621,7 +621,7 @@ Consider the national subject category assignments recorded in \gls{DiVA} for \t
 
 \begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
     postbreak=\usebox{\lstbreakbox}, caption={SSIF comparison for \texttt{diva2:2015524} (\fname{t\_100.json})}, label=lst:t_100.json]
-./compare_hsv_with_swepub_classify.py /tmp/SSIF/t_100.json
+./compare_hsv_with_swepub_classify.py /tmp/SSIF/t_100.jsonw
 Loaded 1 record(s) from /tmp/SSIF/t_100.json
 
 ====================================================================================
@@ -1033,10 +1033,382 @@ Four quantitative conclusions follow from \Cref{tab:ssif_swepub_stats} and the r
 \end{enumerate}
 \clearpage
 
+\section{Dual language Swepub Classify API results}
+The program \fname{batch\_compare\_ssif\_dual\_language.py} examines the results of the Swepub Classify \gls{API} when given English only, Swedish only, and when combining the results based on the max of the separate language scores. The results (with default settings) are given in \Cref{tab:ssif_dual_language_comparison}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of single-language (\texttt{eng\_only}, \texttt{swe\_only}) and dual-language (\texttt{combined}) Swepub Classify \gls{API} suggestions at score threshold $\tau = \num{0.20}$ across bilingual records ($n = \num{549}$ of \num{576} theses).}
+  \label{tab:ssif_dual_language_comparison}
+  \small
+  \begin{tabular}{l l S[table-format=2.1] S[table-format=2.1] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3]}
+    \toprule
+    \textbf{Level} & \textbf{Mode} & {\textbf{P (\%)}} & {\textbf{R (\%)}} & {\textbf{$\overline{\text{Del}}$}} & {\textbf{$\overline{\text{Add}}$}} & {\textbf{$\overline{\text{Edits}}$}} \\
+    \midrule
+    L3 & \texttt{eng\_only} & 61.4 & 72.8 & 0.552 & 0.328 & 0.880 \\
+    \rowcolor{rowtint}
+    L3 & \texttt{swe\_only} & 62.5 & 54.8 & 0.397 & 0.545 & 0.942 \\
+    L3 & \texttt{combined}  & 55.9 & 77.9 & 0.741 & 0.266 & 1.007 \\
+    \midrule
+    \rowcolor{rowtint}
+    L5 & \texttt{eng\_only} & 45.7 & 46.1 & 0.616 & 0.607 & 1.222 \\
+    L5 & \texttt{swe\_only} & 57.6 & 21.5 & 0.179 & 0.883 & 1.062 \\
+    \rowcolor{rowtint}
+    L5 & \texttt{combined}  & 43.4 & 48.2 & 0.707 & 0.583 & 1.290 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+Key takeaways from the above numbers:
+\begin{itemize}
+    \item \textbf{Swedish Is Conservative but High-Precision.} At both levels, swe\_only achieves the highest precision (\qty{62.5}{\percent} at Level 3, \qtyrange{62.5}{57.6}{\percent} at Level 5) and very low deletion counts, especially at Level 5 (Del = \num{0.179}). However, its recall drops sharply at Level 5 (\qty{21.5}{\percent}), meaning Swedish scores rarely clear \(\tau = 0.20\) for fine-grained 5-digit categories in KTH's technical domains.
+    
+    \item \textbf{Union at Fixed \(\tau = 0.20\) Trades Precision for Recall.} Because max(eng, swe) takes the union of predictions above \num{0.20}, it successfully rescues roughly \num{0.062} missed 3-digit categories (Add drops from \num{0.328} to \num{0.266}) and \num{0.024} missed 5-digit categories (Add drops from \num{0.607} to \num{0.583}) per thesis. However, it introduces \num{0.189} extra false positives at Level 3 and \num{0.091} at Level 5, nudging \(F_{1}\) slightly below eng\_only and increasing total edits.
+    
+    \item \textbf{Swedish Scores Are Likely Shifted Downward.} The massive jump in swe\_only precision paired with low recall at Level 5 suggests that Swedish confidence probabilities in the Swepub Classify \gls{API} are systematically lower than English scores for KTH subjects—so \(\tau = 0.20\) acts like a much stricter cutoff for Swedish than for English.
+\end{itemize}
+
+Let's break down the exact math behind that 1.062 edit count and how your choice of strategy shifts depending on whether you optimize for raw edit minimization or recall.
+
+\subsection{Why swe\_only has the lowest Level 5 edits}
+
+One can derive the exact counts per thesis directly from Precision (\(P\)), Recall (\(R\)), Del (\(\text{FP}\)), and Add (\(\text{FN}\)) numbers at Level 5 (\(\tau = 0.20\)):
+\begin{itemize}
+    \item \textbf{Ground Truth Density:} From swe\_only (\(R = 21.5\%\), \(\text{Add} = 0.883\)), the average thesis has \(\frac{0.883}{1 - 0.215} \approx \mathbf{1.125}\) ground-truth 5-digit categories. An empty prediction (predicting nothing at all) would therefore cost 1.125 edits (Add = 1.125, Del = 0).
+    
+    \item \textbf{The \qty{50}{\percent} precision break-even rule:} Every predicted category either saves 1 addition (if it is a true positive) or adds 1 deletion (if it is a false positive). Mathematically, predicting a label only reduces total edits (\(\text{Del} + \text{Add}\)) when its precision is strictly above \qty{50}{\percent}:
+\(\Delta \text{Edits}=\text{FP}-\text{TP}=N_{\text{pred}}\times (1-2P)\)
+
+    \item \textbf{Why swe\_only wins at \(\tau = 0.20\):} Because Swedish confidence scores for \gls{KTH} theses are systematically lower than English scores, swe\_only makes only 0.421 predictions per thesis (TP = \num{0.242}, FP = \num{0.179}). Those few predictions clear a high bar and hit \qty{57.6}{\percent} precision ($>$\qty{50}{\percent}), shaving \num{0.063} edits off the empty-prediction baseline (\(1.125 - 0.063 = \mathbf{1.062}\)).
+    
+    \item Why eng\_only and combined lose edits at \(\tau = 0.20\): Both models predict more aggressively (\num{1.135} and \num{1.250} labels per thesis), pulling in lower-confidence candidates whose precision falls below \qty{50}{\percent} (\qty{45.7}{\percent} and \qty{43.4}{\percent}). Because \(P < 50\%\), their extra predictions generate more Del than they save in Add, pushing their total edits above the \num{1.125} empty-prediction baseline (\num{1.222} and \num{1.290}).
+\end{itemize}
+
+
+\subsection{Minimizing Edits vs. Maximizing Recall}
+
+In practice, optimizing for raw unweighted edits treats deleting a bad suggestion and manually finding a missing category as equally expensive --- which rarely reflects real library curation.
+
+\begin{tabular}{L{3.8cm} L{3.2cm} L{3.2cm} L{3.2cm}}
+\textbf{Workflow Goal} & \textbf{Best Strategy} & \textbf{Why It Works} & \textbf{Practical Trade-Off}\\
+Minimize Total Edits (Strict precision > \qty{50}{\percent}) & Higher threshold (\(\tau \approx 0.25\text{--}0.35\)) on eng\_only or combined & Cuts predictions whose precision is below \qty{50}{\percent}, preventing Del inflation. & Curators must manually look up and type missing \gls{SSIF} codes (Add rises).\\
+Assisted Suggestion / Pick-List (Maximizing recall) & Lower threshold (\(\tau \approx 0.15\text{--}0.20\)) on combined & Surfaces nearly half of all Level 5 codes and \qty{78}{\percent} of Level 3 codes for one-click approval. & Curators must reject $\sim$\numrange{0.71}{0.74} false positives per thesis (Del rises).\\
+Zero-Touch Auto-Tagging (High trust required) & High threshold on swe\_only or eng\_only & Ensures automated repository metadata stays clean without human review. & Leaves many theses under-classified at the 5-digit level.
+\end{tabular}
+
+
+Two Practical Takeaways:
+\begin{itemize}
+    \item swe\_only is not globally optimal for edit minimization. It only wins at the fixed cutoff \(\tau = 0.20\) because its score distribution is shifted downward. Raising the threshold on combined or eng\_only (so they also only emit predictions with \(>50\%\) precision) will almost certainly beat \num{1.062} total edits while retaining higher recall than swe\_only.
+    
+    \item Cost-Weighted edits favor combined. If adding a missing 5-digit \gls{SSIF} code takes even $1.5\times$ to $2\times$ longer than deleting a false positive, combined at \(\tau = 0.20\) already outperforms swe\_only ($0.707 + 2 × 0.583 = 1.873$ vs. $0.179 + 2 × 0.883 = 1.945$).
+\end{itemize}
+
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of single-language (\texttt{eng\_only}, \texttt{swe\_only}) and dual-language (\texttt{combined}) Swepub Classify \gls{API} suggestions at score threshold $\tau = \num{0.28}$ across bilingual records ($n = \num{549}$ of \num{576} theses).}
+  \label{tab:ssif_dual_language_comparison_t028}
+  \small
+  \begin{tabular}{l l S[table-format=2.1] S[table-format=2.1] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3]}
+    \toprule
+    \textbf{Level} & \textbf{Mode} & {\textbf{P (\%)}} & {\textbf{R (\%)}} & {\textbf{$\overline{\text{Del}}$}} & {\textbf{$\overline{\text{Add}}$}} & {\textbf{$\overline{\text{Edits}}$}} \\
+    \midrule
+    L3 & \texttt{eng\_only} & 66.3 & 65.9 & 0.404 & 0.412 & 0.816 \\
+    \rowcolor{rowtint}
+    L3 & \texttt{swe\_only} & 70.5 & 46.2 & 0.233 & 0.648 & 0.882 \\
+    L3 & \texttt{combined}  & 62.7 & 71.3 & 0.512 & 0.346 & 0.858 \\
+    \midrule
+    \rowcolor{rowtint}
+    L5 & \texttt{eng\_only} & 52.6 & 39.2 & 0.397 & 0.685 & 1.082 \\
+    L5 & \texttt{swe\_only} & 61.0 & 15.7 & 0.113 & 0.949 & 1.062 \\
+    \rowcolor{rowtint}
+    L5 & \texttt{combined}  & 50.8 & 41.4 & 0.452 & 0.659 & 1.111 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Quick Comparison Against $\tau = 0.20$}
+\begin{itemize}
+    \item \textbf{At L3 ($\tau = 0.28$):} Raising $\tau$ from \num{0.20} to \num{0.28} brings \texttt{combined} total edits down from \num{1.007} to \num{0.858} (nearly matching \texttt{eng\_only} at \num{0.816}), while still improving recall over \texttt{eng\_only} (\textbf{\qty{71.3}{\percent}} vs. \textbf{\qty{65.9}{\percent}}) and lowering missed codes ($\overline{\text{Add}}$: \num{0.346} vs. \num{0.412}). Under asymmetric edit effort, \texttt{combined}`combined` wins at L3 whenever adding a missed code costs more than $\sim 1.64\times$ deleting an extra one ($0.108 / 0.066 \approx 1.64$).
+    
+    \item \textbf{At L5 ($\tau = 0.28$):} \texttt{combined} improves recall slightly over \texttt{eng\_only} (\textbf{\qty{41.4}{\percent}} vs. \textbf{\qty{39.2}{\percent}}, reducing $\overline{\text{Add}}$ by \num{0.026}) while adding \num{+0.055} deletions ($\overline{\text{Del}}$: \num{0.452} vs. \num{0.397}), making \texttt{combined} advantageous at L5 only when additions cost more than $\sim 2.1\times$ deletions.
+
+\end{itemize}
+
+What changed between \(\tau = 0.20\) and \(\tau = 0.28\):
+\begin{itemize}
+    \item \textbf{\texttt{combined} Now Beats \texttt{eng\_only} on \(F_{1}\) at both levels.} At \(\tau = 0.20\), \texttt{combined} trailed \texttt{eng\_only} in \(F_{1}\) (\qty{65.1}{\percent} vs. \qty{66.6}{\percent} at Level 3; \qty{45.7}{\percent} vs. \qty{45.9}{\percent} at Level 5). At \(\tau = 0.28\), \texttt{combined} leads on \(F_{1}\) at Level 3 (\qty{66.7}{\percent} vs. \qty{66.1}{\percent}) and Level 5 (\qty{45.6}{\percent} vs. \qty{44.9}{\percent}), confirming that Swedish text adds genuine ranking signal rather than merely shifting the threshold downward.
+    
+    \item Large Drop in Total Edits for \texttt{eng\_only} and \texttt{combined}. Raising \(\tau \) to 0.28 cuts Level 5 Del nearly in half for \texttt{eng\_only} (\num{0.616} \(\rightarrow \) \num{0.397}) and \texttt{combined} (\num{0.707} \(\rightarrow \) \num{0.452}), dropping \texttt{combined} total edits from \num{1.290} down to \num{1.111} (now below the \num{1.125} empty-prediction baseline).
+    
+    \item Why \texttt{swe\_only} stayed frozen at \num{1.062} Level 5 edits. Between \(\tau = 0.20\) and \(\tau = 0.28\), \texttt{swe\_only} shed \num{0.066} deletions (\num{0.179} \(\rightarrow \) \num{0.113}) while losing \num{0.066} true positives (Add rose \num{0.883} \(\rightarrow \) \num{0.949}), resulting in zero net change in unweighted edits. At \qty{15.7}{\percent} recall, \texttt{swe\_only} leaves roughly \num{95} out of \num{100} theses requiring manual Level 5 additions.
+    
+    \item Matched-Precision Comparison Reveals True Cross-Lingual Lift. Notice that combined at \(\tau = 0.28\) (P = \qty{62.7}{\percent}, R = \qty{71.3}{\percent} at Level 3) has almost the exact same precision as \texttt{eng\_only} at \(\tau = 0.20\) (P = \qty{61.4}{\percent}, R = \qty{72.8}{\percent}), yet achieves higher precision (+1.3 pp) and fewer total edits (\num{0.858} vs. \num{0.880}) at nearly the same recall. Similarly, at Level 5, \texttt{combined} at \(\tau = 0.28\) (P = \qty{50.8}{\percent}, R = \qty{41.4}{\percent}, Edits = \num{1.111}) beats \texttt{eng\_only} at \(\tau = 0.20\) (P = \qty{45.7}{\percent}, R = \qty{46.1}{\percent}, Edits = \num{1.222}) by \num{0.111} fewer edits per thesis while maintaining \(>50\%\) precision.
+\end{itemize}
+
+Practical takeaways:
+\begin{itemize}
+    \item For balanced accuracy (\(F_{1}\)) and assisted curation: combined at \(\tau \approx 0.28\) is your strongest overall configuration. It delivers the highest \(F_{1}\) at both tiers, keeps precision above \qty{50}{\percent} even at the fine-grained 5-digit level, and catches \qty{71.3}{\percent} of 3-digit groups and \qty{41.4}{\percent} of 5-digit subjects.
+
+    \item For strict unweighted edit minimization: \texttt{eng\_only} at \(\tau \approx 0.30\text{--}0.35\) (or \texttt{combined} around \(\tau \approx 0.32\text{--}0.35\)) will likely dip below \num{1.062} at Level 5 while maintaining much higher recall than \texttt{swe\_only}'s \qty{15.7}{\percent}.
+\end{itemize}
+
+\subsection[Qualitative Analysis of Cross-Lingual Rescues (τ is 0.28)]{Qualitative Analysis of Cross-Lingual Rescues (τ is 0.28)}
+
+To understand how Swedish metadata improves classification recall beyond a simple threshold shift, we inspect bilingual records where the combined model ($\max(s_{\text{eng}}, s_{\text{swe}}) \ge 0.28$) recovers a ground-truth \gls{SSIF} category missed by the English-only baseline ($s_{\text{eng}} < 0.28$). \Cref{tab:qualitative-rescues} highlights representative examples spanning Level~3 subject groups and Level~5 research subjects.
+
+\begin{table*}[th]
+\centering
+\caption{Representative bilingual KTH theses where Swedish metadata rescues a ground-truth \gls{SSIF} category missed by English-only classification at threshold $\tau = 0.28$. Bold scores indicate the winning prediction crossing $\tau$.}
+\label{tab:qualitative-rescues}
+\small
+\begin{tabular}{@{}p{2.2cm}p{3.2cm}llcc@{}}
+\toprule
+\textbf{DiVA ID} & \textbf{Thesis Title (Truncated)} & \textbf{Rescued SSIF} & \textbf{Mechanism} & $s_{\text{eng}}$ & $s_{\text{swe}}$ \\
+\midrule
+\texttt{diva2:2039104} & Forced Business Relationships and Evolving Roles in Construction Projects \dots & \ssifcode{50202} (L5) & Interdisciplinary secondary & 0.20\textsuperscript{*} & \textbf{0.80} \\
+\texttt{diva2:1945552} & Redefining Bone Fracture Treatments: Injectable TATO Composites \dots & \ssifcode{20502} (L5) & Composite materials anchor & 0.00 & \textbf{0.30} \\
+\texttt{diva2:2003743} & Scalable Fabrication of Micro-Supercapacitors via Direct Patterning \dots & \ssifcode{20299} (L5) & Domain boundary shift & 0.12 & \textbf{0.38} \\
+\texttt{diva2:1943367} & On the Accuracy of Articulated Robots: A Comprehensive Approach \dots & \ssifcode{20201} (L5) & Compound lexical precision & 0.13 & \textbf{0.50} \\
+\texttt{diva2:2002328} & From ideal vibrations to possible anomalies: Insights from tellurium \dots & \ssifcode{10301} (L5) & Subatomic physics anchor & 0.00 & \textbf{0.30} \\
+\texttt{diva2:2098431} & Imaging with Interactions: Spatial Reconstruction of DNA Barcode Networks & \ssifcode{10610} (L5) & Cross-reference alignment & 0.00 & \textbf{0.30}\textsuperscript{$\dagger$} \\
+\midrule
+\texttt{diva2:2058883} & Digital Twin for Urban Transportation: Architecture, Technology \dots & \ssifcode{201} (L3) & Applied transport framing & 0.11 & \textbf{0.60} \\
+\texttt{diva2:2112615} & Data-Driven Approaches for Cross-Disciplinary Exploration: Youth \dots & \ssifcode{303} (L3) & Public health context & 0.15 & \textbf{0.59} \\
+\texttt{diva2:1956959} & Assembly of Colloidal Nanoparticles and Cellulose Nanofibrils \dots & \ssifcode{20503} (L5, FP) & False-positive trade-off & 0.00 & \textbf{0.43} \\
+\bottomrule
+\multicolumn{6}{@{}l@{}}{\footnotesize \textit{Note:} \textsuperscript{*}In \texttt{diva2:2039104}, English predicts \texttt{50202} at $0.34$ and \texttt{20102} at $0.20$, while Swedish boosts \texttt{50202} to $0.80$.} \\
+\multicolumn{6}{@{}l@{}}{\footnotesize For \texttt{diva2:1945552}, \texttt{205} is also rescued at Level~3 ($s_{\text{eng}}=0.00 \rightarrow s_{\text{swe}}=0.52$).} \\
+\end{tabular}
+\end{table*}
+\FloatBarrier
+
+Two primary linguistic patterns explain these cross-lingual gains. First, in interdisciplinary theses spanning engineering and management or medicine, English metadata often saturates on a single dominant methodology while Swedish metadata foregrounds the secondary domain. For example, in \texttt{diva2:1945552} (\textit{Injectable TATO Composites as degradable implantable fixators}), the English query captures polymer chemistry (\ssifcode{10406}, $s_{\text{eng}} = 0.55$) and chemical engineering (\ssifcode{20403}, $s_{\text{eng}} = 0.31$), completely missing materials engineering (\ssifcode{205} / \ssifcode{20502}). The Swedish summary explicitly anchors \textit{kompositmaterial och -teknik}, lifting \ssifcode{20502} from $0.00$ to $0.30$ and \ssifcode{205} from $0.00$ to $0.52$. Second, Swedish compound nouns resolve fine-grained Level~5 boundaries where English vocabulary triggers neighboring disciplines. In \texttt{diva2:2003743} (\textit{Micro-Supercapacitors}), English leans toward chemistry (\ssifcode{104}, $s_{\text{eng}} = 0.33$), whereas Swedish (\textit{elektroteknik och elektronik}) correctly elevates \ssifcode{202} ($0.53$) and \ssifcode{20299} ($0.38$).
+
+Conversely, the modest rise in expected deletions ($\text{Del}$ increasing from $0.397$ to $0.452$ at Level~5) stems from adjacent-field drift in Swedish summaries. In \texttt{diva2:1956959} (\textit{Cellulose Nanofibrils}), neither language reaches $\tau = 0.28$ for the gold polymer technology code (\ssifcode{20403}), but Swedish wood-fiber terminology triggers the neighboring pulp and paper code \texttt{20503} ($s_{\text{swe}} = 0.43$), illustrating how closely related Swedish industrial terms can introduce plausible near-miss false positives.
+
+\subsection{Threshold Sensitivity and Annotation Completeness}
+
+To separate true classification errors from incomplete repository metadata, we evaluate threshold sensitivity across $\tau \in [0.15, 0.45]$ on the annotated bilingual subsets, excluding records where authors or catalogers omitted ground-truth labels at a given tier ($13$ of $549$ bilingual theses lack Level~3 labels, leaving $n = 536$; $95$ lack Level~5 labels, leaving $n = 454$). ~\Cref{tab:threshold-sweep-filtered} and \Cref{fig:threshold-sweep-filtered} summarize micro-averaged $F_1$ and expected curator edits ($\text{Del} + \text{Add}$) across all three strategies.
+
+Filtering unannotated Level~5 records reveals two key behaviors. First, apparent precision rises substantially: on the annotated subset, the \texttt{combined} strategy crosses the \qty{50}{\percent} precision break-even threshold as early as $\tau = 0.19$ ($P = 51.4\%$, $F_1 = 50.1\%$) and reaches $P = 70.7\%$ at $\tau = 0.45$. This confirms that a large share of apparent false positives in full-corpus evaluation stems from valid five-digit predictions on theses cataloged only at the three-digit group level in DiVA. Second, removing empty ground-truth records reverses the apparent edit advantage of \texttt{swe\_only}: whereas \texttt{swe\_only} previously appeared competitive on unweighted edits simply by abstaining on unannotated records, its minimum edit count rises to $1.227$ ($\tau = 0.19$) on the annotated subset. By contrast, \texttt{combined} achieves the lowest overall curator edit burden at Level~5 ($1.115$ edits per thesis at $\tau = 0.45$), outperforming both \texttt{eng\_only} ($1.119$) and \texttt{swe\_only} ($1.269$).
+
+Across thresholds, combining English and Swedish via element-wise maximum shifts the optimal operating point upward. At Level~3, \texttt{combined} peaks at $F_1 = 67.6\%$ at $\tau = 0.27$ ($P = 63.4\%$, $R = 72.4\%$, $0.858$ edits), closely matching the peak of \texttt{eng\_only} ($F_1 = 68.0\%$ at $\tau = 0.21$) while operating at higher precision. At Level~5, \texttt{combined} reaches $F_1 = 50.1\%$ across $\tau \in [0.17, 0.19]$ and maintains higher recall than \texttt{eng\_only} at every cutoff. Consequently, practitioners can select $\tau$ according to workflow cost asymmetry: thresholds around $\tau \in [0.19, 0.27]$ maximize recall and $F_1$ for interactive pick-list suggestions (where rejecting a false positive requires a single click, whereas searching the full \gls{SSIF} taxonomy for a missed code is time-consuming), while higher cutoffs ($\tau \ge 0.41$) minimize raw unweighted edits for near-automatic cataloging.
+
+\begin{table}[ht]
+\centering
+\caption{Optimal operating points across $\tau \in [0.15, 0.45]$ on annotated bilingual KTH theses ($n = 536$ at Level~3; $n = 454$ at Level~5).}
+\label{tab:operating-points-filtered}
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Tier} & \textbf{Strategy} & \textbf{Max $F_1$ ($\tau^*$)} & \textbf{Min Edits ($\tau^*$)} & \textbf{Edits at Max $F_1$} \\
+\midrule
+\multirow{3}{*}{Level 3 ($n=536$)}
+  & \texttt{eng\_only} & \textbf{68.0\%} (0.21) & \textbf{0.759} (0.43) & 0.836 \\
+  & \texttt{swe\_only} & 59.8\% (0.15) & 0.890 (0.27) & 1.037 \\
+  & \texttt{combined}  & 67.6\% (0.27) & 0.767 (0.45) & 0.858 \\
+\midrule
+\multirow{3}{*}{Level 5 ($n=454$)}
+  & \texttt{eng\_only} & \textbf{50.4\%} (0.17) & 1.119 (0.41) & 1.315 \\
+  & \texttt{swe\_only} & 36.0\% (0.15) & 1.227 (0.19) & 1.271 \\
+  & \texttt{combined}  & 50.1\% (0.19) & \textbf{1.115} (0.45) & 1.324 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table*}[ht]
+\centering
+\caption{Threshold sweep across $\tau \in [0.15, 0.45]$ on annotated bilingual KTH theses, excluding records with empty gold labels ($n = 536$ at Level~3; $n = 454$ at Level~5). Bold values mark the best $F_1$ and lowest expected edits per column.}
+\label{tab:threshold-sweep-filtered}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}c|cc|cc|cccccc@{}}
+\toprule
+ & \multicolumn{2}{c|}{\textbf{\texttt{eng\_only}}} & \multicolumn{2}{c|}{\textbf{\texttt{swe\_only}}} & \multicolumn{6}{c}{\textbf{\texttt{combined} ($\max(s_{\text{eng}}, s_{\text{swe}})$)}} \\
+$\tau$ & $F_1$ (\%) & Edits & $F_1$ (\%) & Edits & P (\%) & R (\%) & $F_1$ (\%) & Del & Add & Edits \\
+\midrule
+\multicolumn{11}{@{}l}{\textit{Panel A: Level 3 Subject Groups ($n = 536$)}} \\
+\midrule
+0.15 & 67.0 & 0.948 & \textbf{59.8} & 1.037 & 51.7 & \textbf{82.3} & 63.5 & 0.950 & \textbf{0.218} & 1.168 \\
+0.17 & 66.8 & 0.924 & 59.0 & 0.993 & 53.7 & 79.5 & 64.1 & 0.847 & 0.254 & 1.101 \\
+0.19 & 67.3 & 0.879 & 59.1 & 0.957 & 56.4 & 78.4 & 65.6 & 0.750 & 0.267 & 1.017 \\
+0.21 & \textbf{68.0} & 0.836 & 58.5 & 0.931 & 58.8 & 77.0 & 66.7 & 0.666 & 0.284 & 0.950 \\
+0.23 & 67.7 & 0.832 & 57.4 & 0.920 & 60.4 & 75.7 & 67.2 & 0.612 & 0.300 & 0.912 \\
+0.25 & 67.0 & 0.838 & 57.4 & 0.897 & 61.6 & 74.0 & 67.2 & 0.571 & 0.321 & 0.892 \\
+0.27 & 67.1 & 0.813 & 56.6 & \textbf{0.890} & 63.4 & 72.4 & \textbf{67.6} & 0.517 & 0.341 & 0.858 \\
+0.29 & 66.4 & 0.812 & 55.4 & 0.892 & 64.5 & 70.1 & 67.2 & 0.476 & 0.369 & 0.845 \\
+0.31 & 65.8 & 0.813 & 53.3 & 0.910 & 65.3 & 68.6 & 66.9 & 0.450 & 0.388 & 0.838 \\
+0.33 & 65.4 & 0.812 & 52.0 & 0.920 & 65.9 & 66.8 & 66.3 & 0.427 & 0.410 & 0.838 \\
+0.35 & 65.0 & 0.808 & 51.3 & 0.920 & 66.9 & 65.6 & 66.2 & 0.401 & 0.425 & 0.826 \\
+0.37 & 65.5 & 0.784 & 50.1 & 0.927 & 68.4 & 65.0 & 66.6 & 0.371 & 0.433 & 0.804 \\
+0.39 & 65.2 & 0.780 & 49.6 & 0.922 & 69.5 & 63.9 & 66.6 & 0.347 & 0.446 & 0.793 \\
+0.41 & 65.2 & 0.769 & 48.0 & 0.931 & 70.8 & 62.2 & 66.2 & 0.317 & 0.466 & 0.784 \\
+0.43 & 65.1 & \textbf{0.759} & 47.5 & 0.931 & 71.9 & 61.3 & 66.2 & 0.297 & 0.478 & 0.774 \\
+0.45 & 64.7 & \textbf{0.759} & 46.9 & 0.933 & \textbf{72.9} & 60.3 & 66.0 & \textbf{0.276} & 0.491 & \textbf{0.767} \\
+\midrule
+\multicolumn{11}{@{}l}{\textit{Panel B: Level 5 Research Subjects ($n = 454$)}} \\
+\midrule
+0.15 & 50.3 & 1.379 & \textbf{36.0} & 1.271 & 46.5 & \textbf{53.6} & 49.8 & 0.839 & \textbf{0.632} & 1.471 \\
+0.17 & \textbf{50.4} & 1.315 & 34.7 & 1.229 & 49.3 & 51.0 & \textbf{50.1} & 0.714 & 0.667 & 1.381 \\
+0.19 & 50.0 & 1.275 & 32.6 & \textbf{1.227} & 51.4 & 48.9 & \textbf{50.1} & 0.628 & 0.696 & 1.324 \\
+0.21 & 49.2 & 1.253 & 31.1 & \textbf{1.227} & 52.5 & 46.6 & 49.4 & 0.575 & 0.727 & 1.302 \\
+0.23 & 49.3 & 1.205 & 29.8 & \textbf{1.227} & 55.2 & 45.0 & 49.6 & 0.498 & 0.749 & 1.247 \\
+0.25 & 48.9 & 1.181 & 27.6 & 1.236 & 57.4 & 43.5 & 49.5 & 0.441 & 0.769 & 1.209 \\
+0.27 & 48.3 & 1.165 & 26.4 & 1.242 & 58.7 & 42.2 & 49.1 & 0.405 & 0.786 & 1.192 \\
+0.29 & 47.5 & 1.150 & 24.7 & 1.251 & 60.4 & 40.5 & 48.4 & 0.361 & 0.811 & 1.172 \\
+0.31 & 46.8 & 1.145 & 23.4 & 1.253 & 61.1 & 38.8 & 47.5 & 0.337 & 0.833 & 1.170 \\
+0.33 & 46.0 & 1.139 & 21.1 & 1.269 & 61.7 & 37.1 & 46.3 & 0.313 & 0.857 & 1.170 \\
+0.35 & 45.0 & 1.137 & 20.1 & 1.262 & 63.6 & 35.9 & 45.9 & 0.280 & 0.872 & 1.152 \\
+0.37 & 44.2 & 1.134 & 19.4 & 1.262 & 65.1 & 35.0 & 45.5 & 0.256 & 0.885 & 1.141 \\
+0.39 & 43.4 & 1.132 & 17.2 & 1.273 & 65.6 & 33.3 & 44.2 & 0.238 & 0.907 & 1.145 \\
+0.41 & 42.9 & \textbf{1.119} & 16.5 & 1.267 & 69.0 & 32.4 & 44.1 & 0.198 & 0.921 & 1.119 \\
+0.43 & 42.3 & 1.123 & 16.3 & 1.267 & 69.4 & 31.9 & 43.7 & 0.192 & 0.927 & 1.119 \\
+0.45 & 41.7 & \textbf{1.119} & 15.5 & 1.269 & \textbf{70.7} & 30.9 & 43.0 & \textbf{0.174} & 0.941 & \textbf{1.115} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\begin{figure*}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    name=plot1,
+    width=0.48\textwidth,
+    height=6.2cm,
+    title={\textbf{(a) Micro-$F_1$ Score vs. Threshold $\tau$}},
+    xlabel={Confidence Threshold $\tau$},
+    ylabel={Micro-$F_1$ (\%)},
+    xmin=0.15, xmax=0.45,
+    ymin=14, ymax=72,
+    xtick={0.15, 0.21, 0.27, 0.33, 0.39, 0.45},
+    grid=both,
+    grid style={line width=.1pt, draw=gray!20},
+    label style={font=\small},
+    tick label style={font=\footnotesize},
+    title style={font=\small}
+]
+% Level 3 (solid, n=536)
+\addplot[color=blue!75!black, thick, mark=*, mark size=1.4pt] coordinates {
+  (0.15,67.0) (0.17,66.8) (0.19,67.3) (0.21,68.0) (0.23,67.7) (0.25,67.0)
+  (0.27,67.1) (0.29,66.4) (0.31,65.8) (0.33,65.4) (0.35,65.0) (0.37,65.5)
+  (0.39,65.2) (0.41,65.2) (0.43,65.1) (0.45,64.7)
+};
+\addplot[color=red!75!black, thick, mark=square*, mark size=1.4pt] coordinates {
+  (0.15,63.5) (0.17,64.1) (0.19,65.6) (0.21,66.7) (0.23,67.2) (0.25,67.2)
+  (0.27,67.6) (0.29,67.2) (0.31,66.9) (0.33,66.3) (0.35,66.2) (0.37,66.6)
+  (0.39,66.6) (0.41,66.2) (0.43,66.2) (0.45,66.0)
+};
+\addplot[color=teal!80!black, thick, mark=triangle*, mark size=1.6pt] coordinates {
+  (0.15,59.8) (0.17,59.0) (0.19,59.1) (0.21,58.5) (0.23,57.4) (0.25,57.4)
+  (0.27,56.6) (0.29,55.4) (0.31,53.3) (0.33,52.0) (0.35,51.3) (0.37,50.1)
+  (0.39,49.6) (0.41,48.0) (0.43,47.5) (0.45,46.9)
+};
+% Level 5 (dashed, n=454)
+\addplot[color=blue!75!black, thick, dashed, mark=o, mark size=1.4pt] coordinates {
+  (0.15,50.3) (0.17,50.4) (0.19,50.0) (0.21,49.2) (0.23,49.3) (0.25,48.9)
+  (0.27,48.3) (0.29,47.5) (0.31,46.8) (0.33,46.0) (0.35,45.0) (0.37,44.2)
+  (0.39,43.4) (0.41,42.9) (0.43,42.3) (0.45,41.7)
+};
+\addplot[color=red!75!black, thick, dashed, mark=square, mark size=1.4pt] coordinates {
+  (0.15,49.8) (0.17,50.1) (0.19,50.1) (0.21,49.4) (0.23,49.6) (0.25,49.5)
+  (0.27,49.1) (0.29,48.4) (0.31,47.5) (0.33,46.3) (0.35,45.9) (0.37,45.5)
+  (0.39,44.2) (0.41,44.1) (0.43,43.7) (0.45,43.0)
+};
+\addplot[color=teal!80!black, thick, dashed, mark=triangle, mark size=1.6pt] coordinates {
+  (0.15,36.0) (0.17,34.7) (0.19,32.6) (0.21,31.1) (0.23,29.8) (0.25,27.6)
+  (0.27,26.4) (0.29,24.7) (0.31,23.4) (0.33,21.1) (0.35,20.1) (0.37,19.4)
+  (0.39,17.2) (0.41,16.5) (0.43,16.3) (0.45,15.5)
+};
+\end{axis}
+
+\begin{axis}[
+    at={(plot1.south east)},
+    xshift=1.4cm,
+    width=0.48\textwidth,
+    height=6.2cm,
+    title={\textbf{(b) Expected Curator Edits ($\text{Del} + \text{Add}$) vs. $\tau$}},
+    xlabel={Confidence Threshold $\tau$},
+    ylabel={Expected Edits per Thesis},
+    xmin=0.15, xmax=0.45,
+    ymin=0.70, ymax=1.55,
+    xtick={0.15, 0.21, 0.27, 0.33, 0.39, 0.45},
+    grid=both,
+    grid style={line width=.1pt, draw=gray!20},
+    label style={font=\small},
+    tick label style={font=\footnotesize},
+    title style={font=\small},
+    legend style={
+        at={(0.5,-0.25)},
+        anchor=north,
+        legend columns=3,
+        font=\footnotesize,
+        /tikz/every even column/.append style={column sep=0.4cm}
+    }
+]
+% Level 3 (solid, n=536)
+\addplot[color=blue!75!black, thick, mark=*, mark size=1.4pt] coordinates {
+  (0.15,0.948) (0.17,0.924) (0.19,0.879) (0.21,0.836) (0.23,0.832) (0.25,0.838)
+  (0.27,0.813) (0.29,0.812) (0.31,0.813) (0.33,0.812) (0.35,0.808) (0.37,0.784)
+  (0.39,0.780) (0.41,0.769) (0.43,0.759) (0.45,0.759)
+};
+\addlegendentry{L3 \texttt{eng\_only}}
+
+\addplot[color=red!75!black, thick, mark=square*, mark size=1.4pt] coordinates {
+  (0.15,1.168) (0.17,1.101) (0.19,1.017) (0.21,0.950) (0.23,0.912) (0.25,0.892)
+  (0.27,0.858) (0.29,0.845) (0.31,0.838) (0.33,0.838) (0.35,0.826) (0.37,0.804)
+  (0.39,0.793) (0.41,0.784) (0.43,0.774) (0.45,0.767)
+};
+\addlegendentry{L3 \texttt{combined}}
+
+\addplot[color=teal!80!black, thick, mark=triangle*, mark size=1.6pt] coordinates {
+  (0.15,1.037) (0.17,0.993) (0.19,0.957) (0.21,0.931) (0.23,0.920) (0.25,0.897)
+  (0.27,0.890) (0.29,0.892) (0.31,0.910) (0.33,0.920) (0.35,0.920) (0.37,0.927)
+  (0.39,0.922) (0.41,0.931) (0.43,0.931) (0.45,0.933)
+};
+\addlegendentry{L3 \texttt{swe\_only}}
+
+% Level 5 (dashed, n=454)
+\addplot[color=blue!75!black, thick, dashed, mark=o, mark size=1.4pt] coordinates {
+  (0.15,1.379) (0.17,1.315) (0.19,1.275) (0.21,1.253) (0.23,1.205) (0.25,1.181)
+  (0.27,1.165) (0.29,1.150) (0.31,1.145) (0.33,1.139) (0.35,1.137) (0.37,1.134)
+  (0.39,1.132) (0.41,1.119) (0.43,1.123) (0.45,1.119)
+};
+\addlegendentry{L5 \texttt{eng\_only}}
+
+\addplot[color=red!75!black, thick, dashed, mark=square, mark size=1.4pt] coordinates {
+  (0.15,1.471) (0.17,1.381) (0.19,1.324) (0.21,1.302) (0.23,1.247) (0.25,1.209)
+  (0.27,1.192) (0.29,1.172) (0.31,1.170) (0.33,1.170) (0.35,1.152) (0.37,1.141)
+  (0.39,1.145) (0.41,1.119) (0.43,1.119) (0.45,1.115)
+};
+\addlegendentry{L5 \texttt{combined}}
+
+\addplot[color=teal!80!black, thick, dashed, mark=triangle, mark size=1.6pt] coordinates {
+  (0.15,1.271) (0.17,1.229) (0.19,1.227) (0.21,1.227) (0.23,1.227) (0.25,1.236)
+  (0.27,1.242) (0.29,1.251) (0.31,1.253) (0.33,1.269) (0.35,1.262) (0.37,1.262)
+  (0.39,1.273) (0.41,1.267) (0.43,1.267) (0.45,1.269)
+};
+\addlegendentry{L5 \texttt{swe\_only}}
+\end{axis}
+\end{tikzpicture}
+\caption{Threshold sensitivity across $\tau \in [0.15, 0.45]$ on annotated bilingual KTH theses, excluding records with missing gold labels ($n = 536$ at Level~3, solid; $n = 454$ at Level~5, dashed). Once unannotated Level~5 records are removed, \texttt{combined} surpasses $50\%$ micro-$F_1$ ($\tau \in [0.17, 0.19]$) and achieves the lowest expected curator edits ($1.115$ at $\tau = 0.45$).}
+\label{fig:threshold-sweep-filtered}
+\end{figure*}
+
+\FloatBarrier
+
+
+
+
+
 \section{Use your tools to help you, but use them carefully}
 \label{sec:tools}
 
-Two tools that were used when writing this report are: \fname{compare\_hsv\_with\_swepub\_classify.py} and \fname{batch\_compare\_ssif\_and\_latex.py}. The first of these takes a \gls{JSON} file containing title, keywords, abstract, and the existing author-assigned \gls{SSIF} categories from \gls{DiVA} and outputs the result of querying the Swepub Classify \gls{API} with this metainformation. The second program processes a directory of such \gls{JSON} files and calles the Swepub Classify \gls{API} for each of them. It produces a LaTeX table as \fname{per\_document\_table.tex} and a detailed \gls{JSON}file \fname{ssif\_results.json}.
+Two tools that were used when writing this report are: \fname{compare\_hsv\_with\_swepub\_classify.py} and \fname{batch\_compare\_ssif\_and\_latex.py}. The first of these takes a \gls{JSON} file containing title, keywords, abstract, and the existing author-assigned \gls{SSIF} categories from \gls{DiVA} and outputs the result of querying the Swepub Classify \gls{API} with this metainformation. The second program processes a directory of such \gls{JSON} files and calls the Swepub Classify \gls{API} for each of them. It produces a LaTeX table as \fname{per\_document\_table.tex} and a detailed \gls{JSON}file \fname{ssif\_results.json}.
 
 The first program can also be run on the \fname{fordiva.json} \gls{JSON} file produced by the third-cycle thesis template, as shown for a version of this file in \Cref{lst:exampleOnForDiVA}.
 \begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
@@ -1631,8 +2003,11 @@ SSIF_code_to_strings = {
 
 \input{per_document_table}
 
+\section{English vs. Swedish vs. Both for purposes of SSIF classification}
+\Cref{{tab:ssif_swepub_dual_lang_comparison}} was computed by \fname{batch\_compare\_ssif\_dual\_language.py} with default settings.
+\input{ssif_swepub_dual_lang_table-t0.2}
 \clearpage
-\section{Notes}
-\label{sec:notes}
+%\section{Notes}
+%\label{sec:notes}
 
 \end{document}
