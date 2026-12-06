@@ -621,7 +621,7 @@ Consider the national subject category assignments recorded in \gls{DiVA} for \t
 
 \begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
     postbreak=\usebox{\lstbreakbox}, caption={SSIF comparison for \texttt{diva2:2015524} (\fname{t\_100.json})}, label=lst:t_100.json]
-./compare_hsv_with_swepub_classify.py /tmp/SSIF/t_100.jsonw
+./compare_hsv_with_swepub_classify.py /tmp/SSIF/t_100.json
 Loaded 1 record(s) from /tmp/SSIF/t_100.json
 
 ====================================================================================
@@ -1023,7 +1023,7 @@ In addition to strict exact-code evaluation, we also track \emph{cross-reference
 
 Four quantitative conclusions follow from \Cref{tab:ssif_swepub_stats} and the record-level diagnostics:
 \begin{enumerate}
-  \item \textbf{High 3-Digit Recall vs.\ Granular 5-Digit Drop-Off:} Without score filtering, the Swepub Classify \gls{API} achieves \qty{82.7}{\percent} micro recall and \qty{90.9}{\percent} any-overlap (\num{510}/\num{561} active records) at the 3-digit level, with the top-ranked suggestion matching a \gls{DiVA} assignment in \qty{74.0}{\percent} (\num{415}/\num{561}) of cases and abstaining on only \num{3} records (\qty{0.5}{\percent}). At the 5-digit level, micro recall drops to \qty{57.5}{\percent} (\qty{69.1}{\percent} any-overlap; \qty{55.6}{\percent} Top-1 agreement) and raw abstentions rise tenfold to \num{27} records (\qty{5.7}{\percent}), empirically confirming Swepub's documentation regarding sparser 5-digit training coverage.
+  \item \textbf{High 3-Digit Recall vs.\ Granular 5-Digit Drop-Off:} Without score filtering, the Swepub Classify \gls{API} achieves \qty{82.7}{\percent} micro recall and \qty{90.9}{\percent} any-overlap (\num{510}/\num{561} active records) at the 3-digit level, with the top-ranked suggestion matching a \gls{DiVA} assignment in \qty{74.0}{\percent} (\num{415}/\num{561}) of cases and abstaining on only \num{3} records (\qty{0.5}{\percent}). At the 5-digit level, micro recall drops to \qty{57.5}{\percent} (\qty{69.1}{\percent} any-overlap; \qty{55.6}{\percent} Top-1 agreement) and raw abstentions rise tenfold to \num{27} records [before score filtering] (\qty{5.7}{\percent}), empirically confirming Swepub's documentation regarding sparser 5-digit training coverage.
   
   \item \textbf{Cardinality Asymmetry Suppresses Unfiltered Precision:} Authors typically record a single 3-digit group (\num{465}/\num{561} active records have $|\text{DiVA}_{3}| = \num{1}$; mean \num{1.23}) and a single 5-digit leaf (\num{363}/\num{473} active records have $|\text{DiVA}_{5}| = \num{1}$; mean \num{1.36}), whereas the \gls{API} returns an average of \num{1.90} suggestions at \texttt{level=3} and \num{1.82} suggestions at \texttt{level=5}. Consequently, \num{201} records exhibit \qty{100}{\percent} 5-digit recall accompanied by one or more extra sibling/neighbor suggestions, depressing unfiltered exact-set match to \qty{33.5}{\percent} (3-digit) and \qty{21.4}{\percent} (5-digit).
   
@@ -1062,47 +1062,56 @@ The program \fname{batch\_compare\_ssif\_dual\_language.py} examines the results
 
 Key takeaways from the above numbers:
 \begin{itemize}
-    \item \textbf{Swedish Is Conservative but High-Precision.} At both levels, swe\_only achieves the highest precision (\qty{62.5}{\percent} at Level 3, \qtyrange{62.5}{57.6}{\percent} at Level 5) and very low deletion counts, especially at Level 5 (Del = \num{0.179}). However, its recall drops sharply at Level 5 (\qty{21.5}{\percent}), meaning Swedish scores rarely clear \(\tau = 0.20\) for fine-grained 5-digit categories in KTH's technical domains.
+    \item \textbf{Swedish Is Conservative but High-Precision.} At both levels, \texttt{swe\_only} achieves the highest precision (\qty{62.5}{\percent} at Level 3, \qtyrange{62.5}{57.6}{\percent} at Level 5) and very low deletion counts, especially at Level 5 (Del = \num{0.179}). However, its recall drops sharply at Level 5 (\qty{21.5}{\percent}), meaning Swedish scores rarely clear \(\tau = 0.20\) for fine-grained 5-digit categories in KTH's technical domains.
     
-    \item \textbf{Union at Fixed \(\tau = 0.20\) Trades Precision for Recall.} Because max(eng, swe) takes the union of predictions above \num{0.20}, it successfully rescues roughly \num{0.062} missed 3-digit categories (Add drops from \num{0.328} to \num{0.266}) and \num{0.024} missed 5-digit categories (Add drops from \num{0.607} to \num{0.583}) per thesis. However, it introduces \num{0.189} extra false positives at Level 3 and \num{0.091} at Level 5, nudging \(F_{1}\) slightly below eng\_only and increasing total edits.
+    \item \textbf{Union at Fixed \(\tau = 0.20\) Trades Precision for Recall.} Because max(eng, swe) takes the union of predictions above \num{0.20}, it successfully rescues roughly \num{0.062} missed 3-digit categories (Add drops from \num{0.328} to \num{0.266}) and \num{0.024} missed 5-digit categories (Add drops from \num{0.607} to \num{0.583}) per thesis. However, it introduces \num{0.189} extra false positives at Level 3 and \num{0.091} at Level 5, nudging \(F_{1}\) slightly below \texttt{eng\_only} and increasing total edits.
     
-    \item \textbf{Swedish Scores Are Likely Shifted Downward.} The massive jump in swe\_only precision paired with low recall at Level 5 suggests that Swedish confidence probabilities in the Swepub Classify \gls{API} are systematically lower than English scores for KTH subjects—so \(\tau = 0.20\) acts like a much stricter cutoff for Swedish than for English.
+    \item \textbf{Swedish Scores Are Likely Shifted Downward.} The massive jump in \texttt{swe\_only} precision paired with low recall at Level 5 suggests that Swedish confidence probabilities in the Swepub Classify \gls{API} are systematically lower than English scores for KTH subjects—so \(\tau = 0.20\) acts like a much stricter cutoff for Swedish than for English.
 \end{itemize}
 
-Let's break down the exact math behind that 1.062 edit count and how your choice of strategy shifts depending on whether you optimize for raw edit minimization or recall.
+How did we determine the \num{1.062} edit count, and how does the choice of strategy shift depending on whether one optimizes for raw edit minimization or recall?
 
 \subsection{Why swe\_only has the lowest Level 5 edits}
 
 One can derive the exact counts per thesis directly from Precision (\(P\)), Recall (\(R\)), Del (\(\text{FP}\)), and Add (\(\text{FN}\)) numbers at Level 5 (\(\tau = 0.20\)):
 \begin{itemize}
-    \item \textbf{Ground Truth Density:} From swe\_only (\(R = 21.5\%\), \(\text{Add} = 0.883\)), the average thesis has \(\frac{0.883}{1 - 0.215} \approx \mathbf{1.125}\) ground-truth 5-digit categories. An empty prediction (predicting nothing at all) would therefore cost 1.125 edits (Add = 1.125, Del = 0).
+    \item \textbf{Ground Truth Density:} From \texttt{swe\_only} (\(R = 21.5\%\), \(\text{Add} = 0.883\)), the average thesis has \(\frac{0.883}{1 - 0.215} \approx \mathbf{1.125}\) ground-truth 5-digit categories. An empty prediction (predicting nothing at all) would therefore cost 1.125 edits (Add = 1.125, Del = 0).
     
     \item \textbf{The \qty{50}{\percent} precision break-even rule:} Every predicted category either saves 1 addition (if it is a true positive) or adds 1 deletion (if it is a false positive). Mathematically, predicting a label only reduces total edits (\(\text{Del} + \text{Add}\)) when its precision is strictly above \qty{50}{\percent}:
 \(\Delta \text{Edits}=\text{FP}-\text{TP}=N_{\text{pred}}\times (1-2P)\)
 
-    \item \textbf{Why swe\_only wins at \(\tau = 0.20\):} Because Swedish confidence scores for \gls{KTH} theses are systematically lower than English scores, swe\_only makes only 0.421 predictions per thesis (TP = \num{0.242}, FP = \num{0.179}). Those few predictions clear a high bar and hit \qty{57.6}{\percent} precision ($>$\qty{50}{\percent}), shaving \num{0.063} edits off the empty-prediction baseline (\(1.125 - 0.063 = \mathbf{1.062}\)).
+    \item \textbf{Why \texttt{swe\_only} wins at \(\tau = 0.20\):} Because Swedish confidence scores for \gls{KTH} theses are systematically lower than English scores, \texttt{swe\_only} makes only \num{0.421} predictions per thesis (TP = \num{0.242}, FP = \num{0.179}). Those few predictions clear a high bar and hit \qty{57.6}{\percent} precision ($>$\qty{50}{\percent}), shaving \num{0.063} edits off the empty-prediction baseline (\(1.125 - 0.063 = \mathbf{1.062}\)).
     
-    \item Why eng\_only and combined lose edits at \(\tau = 0.20\): Both models predict more aggressively (\num{1.135} and \num{1.250} labels per thesis), pulling in lower-confidence candidates whose precision falls below \qty{50}{\percent} (\qty{45.7}{\percent} and \qty{43.4}{\percent}). Because \(P < 50\%\), their extra predictions generate more Del than they save in Add, pushing their total edits above the \num{1.125} empty-prediction baseline (\num{1.222} and \num{1.290}).
+    \item Why \texttt{eng\_only} and \texttt{combined} lose edits at \(\tau = 0.20\): Both models predict more aggressively (\num{1.135} and \num{1.250} labels per thesis), pulling in lower-confidence candidates whose precision falls below \qty{50}{\percent} (\qty{45.7}{\percent} and \qty{43.4}{\percent}). Because \(P < 50\%\), their extra predictions generate more Del than they save in Add, pushing their total edits above the \num{1.125} empty-prediction baseline (\num{1.222} and \num{1.290}).
 \end{itemize}
 
 
 \subsection{Minimizing Edits vs. Maximizing Recall}
 
-In practice, optimizing for raw unweighted edits treats deleting a bad suggestion and manually finding a missing category as equally expensive --- which rarely reflects real library curation.
+In practice, optimizing for raw unweighted edits treats deleting a bad suggestion and manually finding a missing category as equally expensive --- which rarely reflects real library curation. \Cref{tab:workflowTradeoffs} gives some comments on some potential workflows.
 
-\begin{tabular}{L{3.8cm} L{3.2cm} L{3.2cm} L{3.2cm}}
+\begin{table}[htbp]
+  \centering
+  \caption{Comments on some potential workflows}
+  \label{tab:workflowTradeoffs}
+\begin{tabular}{L{3.2cm} L{3.0cm} L{3.4cm} L{3.4cm}}
+\toprule
 \textbf{Workflow Goal} & \textbf{Best Strategy} & \textbf{Why It Works} & \textbf{Practical Trade-Off}\\
-Minimize Total Edits (Strict precision > \qty{50}{\percent}) & Higher threshold (\(\tau \approx 0.25\text{--}0.35\)) on eng\_only or combined & Cuts predictions whose precision is below \qty{50}{\percent}, preventing Del inflation. & Curators must manually look up and type missing \gls{SSIF} codes (Add rises).\\
-Assisted Suggestion / Pick-List (Maximizing recall) & Lower threshold (\(\tau \approx 0.15\text{--}0.20\)) on combined & Surfaces nearly half of all Level 5 codes and \qty{78}{\percent} of Level 3 codes for one-click approval. & Curators must reject $\sim$\numrange{0.71}{0.74} false positives per thesis (Del rises).\\
-Zero-Touch Auto-Tagging (High trust required) & High threshold on swe\_only or eng\_only & Ensures automated repository metadata stays clean without human review. & Leaves many theses under-classified at the 5-digit level.
+\midrule
+Minimize Total Edits (Strict precision > \qty{50}{\percent}) & Higher threshold (\(\tau \approx 0.25\text{--}0.35\)) on \texttt{eng\_only} or \texttt{combined} & Cuts predictions whose precision is below \qty{50}{\percent}, preventing Del inflation. & Curators must manually look up and type missing \gls{SSIF} codes (Add rises).\\
+\\
+Assisted Suggestion / Pick-List (Maximizing recall) & Lower threshold (\(\tau \approx 0.15\text{--}0.20\)) on \texttt{combined} & Surfaces nearly half of all Level 5 codes and \qty{78}{\percent} of Level 3 codes for one-click approval. & Curators must reject $\sim$\numrange{0.71}{0.74} false positives per thesis (Del rises).\\
+\\
+Zero-Touch Auto-Tagging (High trust required) & High threshold on \texttt{swe\_only} or \texttt{eng\_only} & Ensures automated repository metadata stays clean without human review. & Leaves many theses under-classified at the 5-digit level.\\
+\bottomrule
 \end{tabular}
+\end{table}
 
-
-Two Practical Takeaways:
+Two practical takeaways from \Cref{tab:workflowTradeoffs} are:
 \begin{itemize}
-    \item swe\_only is not globally optimal for edit minimization. It only wins at the fixed cutoff \(\tau = 0.20\) because its score distribution is shifted downward. Raising the threshold on combined or eng\_only (so they also only emit predictions with \(>50\%\) precision) will almost certainly beat \num{1.062} total edits while retaining higher recall than swe\_only.
+    \item \texttt{swe\_only} is not globally optimal for edit minimization. It only wins at the fixed cutoff \(\tau = 0.20\) because its score distribution is shifted downward. Raising the threshold on \texttt{combined} or \texttt{eng\_only} (so they also only emit predictions with \(>50\%\) precision) will almost certainly beat \num{1.062} total edits while retaining higher recall than \texttt{swe\_only}.
     
-    \item Cost-Weighted edits favor combined. If adding a missing 5-digit \gls{SSIF} code takes even $1.5\times$ to $2\times$ longer than deleting a false positive, combined at \(\tau = 0.20\) already outperforms swe\_only ($0.707 + 2 × 0.583 = 1.873$ vs. $0.179 + 2 × 0.883 = 1.945$).
+    \item Cost-Weighted edits favor \texttt{combined}. If adding a missing 5-digit \gls{SSIF} code takes even $1.5\times$ to $2\times$ longer than deleting a false positive, \texttt{combined} at \(\tau = 0.20\) already outperforms \texttt{swe\_only} ($0.707 + 2 \times 0.583 = 1.873$ vs. $0.179 + 2 \times 0.883 = 1.945$).
 \end{itemize}
 
 
@@ -1131,7 +1140,7 @@ Two Practical Takeaways:
 
 \textbf{Quick Comparison Against $\tau = 0.20$}
 \begin{itemize}
-    \item \textbf{At L3 ($\tau = 0.28$):} Raising $\tau$ from \num{0.20} to \num{0.28} brings \texttt{combined} total edits down from \num{1.007} to \num{0.858} (nearly matching \texttt{eng\_only} at \num{0.816}), while still improving recall over \texttt{eng\_only} (\textbf{\qty{71.3}{\percent}} vs. \textbf{\qty{65.9}{\percent}}) and lowering missed codes ($\overline{\text{Add}}$: \num{0.346} vs. \num{0.412}). Under asymmetric edit effort, \texttt{combined}`combined` wins at L3 whenever adding a missed code costs more than $\sim 1.64\times$ deleting an extra one ($0.108 / 0.066 \approx 1.64$).
+    \item \textbf{At L3 ($\tau = 0.28$):} Raising $\tau$ from \num{0.20} to \num{0.28} brings \texttt{combined} total edits down from \num{1.007} to \num{0.858} (nearly matching \texttt{eng\_only} at \num{0.816}), while still improving recall over \texttt{eng\_only} (\textbf{\qty{71.3}{\percent}} vs. \textbf{\qty{65.9}{\percent}}) and lowering missed codes ($\overline{\text{Add}}$: \num{0.346} vs. \num{0.412}). Under asymmetric edit effort, \texttt{combined} wins at L3 whenever adding a missed code costs more than $\sim 1.64\times$ deleting an extra one ($0.108 / 0.066 \approx 1.64$).
     
     \item \textbf{At L5 ($\tau = 0.28$):} \texttt{combined} improves recall slightly over \texttt{eng\_only} (\textbf{\qty{41.4}{\percent}} vs. \textbf{\qty{39.2}{\percent}}, reducing $\overline{\text{Add}}$ by \num{0.026}) while adding \num{+0.055} deletions ($\overline{\text{Del}}$: \num{0.452} vs. \num{0.397}), making \texttt{combined} advantageous at L5 only when additions cost more than $\sim 2.1\times$ deletions.
 
@@ -1145,19 +1154,19 @@ What changed between \(\tau = 0.20\) and \(\tau = 0.28\):
     
     \item Why \texttt{swe\_only} stayed frozen at \num{1.062} Level 5 edits. Between \(\tau = 0.20\) and \(\tau = 0.28\), \texttt{swe\_only} shed \num{0.066} deletions (\num{0.179} \(\rightarrow \) \num{0.113}) while losing \num{0.066} true positives (Add rose \num{0.883} \(\rightarrow \) \num{0.949}), resulting in zero net change in unweighted edits. At \qty{15.7}{\percent} recall, \texttt{swe\_only} leaves roughly \num{95} out of \num{100} theses requiring manual Level 5 additions.
     
-    \item Matched-Precision Comparison Reveals True Cross-Lingual Lift. Notice that combined at \(\tau = 0.28\) (P = \qty{62.7}{\percent}, R = \qty{71.3}{\percent} at Level 3) has almost the exact same precision as \texttt{eng\_only} at \(\tau = 0.20\) (P = \qty{61.4}{\percent}, R = \qty{72.8}{\percent}), yet achieves higher precision (+1.3 pp) and fewer total edits (\num{0.858} vs. \num{0.880}) at nearly the same recall. Similarly, at Level 5, \texttt{combined} at \(\tau = 0.28\) (P = \qty{50.8}{\percent}, R = \qty{41.4}{\percent}, Edits = \num{1.111}) beats \texttt{eng\_only} at \(\tau = 0.20\) (P = \qty{45.7}{\percent}, R = \qty{46.1}{\percent}, Edits = \num{1.222}) by \num{0.111} fewer edits per thesis while maintaining \(>50\%\) precision.
+    \item Matched-Precision Comparison Reveals True Cross-Lingual Lift. Notice that \texttt{combined} at \(\tau = 0.28\) (P = \qty{62.7}{\percent}, R = \qty{71.3}{\percent} at Level 3) has almost the exact same precision as \texttt{eng\_only} at \(\tau = 0.20\) (P = \qty{61.4}{\percent}, R = \qty{72.8}{\percent}), yet achieves higher precision (+1.3 pp) and fewer total edits (\num{0.858} vs. \num{0.880}) at nearly the same recall. Similarly, at Level 5, \texttt{combined} at \(\tau = 0.28\) (P = \qty{50.8}{\percent}, R = \qty{41.4}{\percent}, Edits = \num{1.111}) beats \texttt{eng\_only} at \(\tau = 0.20\) (P = \qty{45.7}{\percent}, R = \qty{46.1}{\percent}, Edits = \num{1.222}) by \num{0.111} fewer edits per thesis while maintaining \(>50\%\) precision.
 \end{itemize}
 
 Practical takeaways:
 \begin{itemize}
-    \item For balanced accuracy (\(F_{1}\)) and assisted curation: combined at \(\tau \approx 0.28\) is your strongest overall configuration. It delivers the highest \(F_{1}\) at both tiers, keeps precision above \qty{50}{\percent} even at the fine-grained 5-digit level, and catches \qty{71.3}{\percent} of 3-digit groups and \qty{41.4}{\percent} of 5-digit subjects.
+    \item For balanced accuracy (\(F_{1}\)) and assisted curation: \texttt{combined} at \(\tau \approx 0.28\) is your strongest overall configuration. It delivers the highest \(F_{1}\) at both tiers, keeps precision above \qty{50}{\percent} even at the fine-grained 5-digit level, and catches \qty{71.3}{\percent} of 3-digit groups and \qty{41.4}{\percent} of 5-digit subjects.
 
     \item For strict unweighted edit minimization: \texttt{eng\_only} at \(\tau \approx 0.30\text{--}0.35\) (or \texttt{combined} around \(\tau \approx 0.32\text{--}0.35\)) will likely dip below \num{1.062} at Level 5 while maintaining much higher recall than \texttt{swe\_only}'s \qty{15.7}{\percent}.
 \end{itemize}
 
-\subsection[Qualitative Analysis of Cross-Lingual Rescues (τ is 0.28)]{Qualitative Analysis of Cross-Lingual Rescues (τ is 0.28)}
+\subsection[Qualitative Analysis of Cross-Lingual Rescues (tau is 0.28)]{Qualitative Analysis of Cross-Lingual Rescues ($\tau$ is 0.28)}
 
-To understand how Swedish metadata improves classification recall beyond a simple threshold shift, we inspect bilingual records where the combined model ($\max(s_{\text{eng}}, s_{\text{swe}}) \ge 0.28$) recovers a ground-truth \gls{SSIF} category missed by the English-only baseline ($s_{\text{eng}} < 0.28$). \Cref{tab:qualitative-rescues} highlights representative examples spanning Level~3 subject groups and Level~5 research subjects.
+To understand how Swedish metadata improves classification recall beyond a simple threshold shift, we inspect bilingual records where the \texttt{combined} model ($\max(s_{\text{eng}}, s_{\text{swe}}) \ge 0.28$) recovers a ground-truth \gls{SSIF} category missed by the English-only baseline ($s_{\text{eng}} < 0.28$). \Cref{tab:qualitative-rescues} highlights representative examples spanning Level~3 subject groups and Level~5 research subjects.
 
 \begin{table*}[th]
 \centering
@@ -1191,34 +1200,9 @@ Conversely, the modest rise in expected deletions ($\text{Del}$ increasing from 
 
 \subsection{Threshold Sensitivity and Annotation Completeness}
 
-To separate true classification errors from incomplete repository metadata, we evaluate threshold sensitivity across $\tau \in [0.15, 0.45]$ on the annotated bilingual subsets, excluding records where authors or catalogers omitted ground-truth labels at a given tier ($13$ of $549$ bilingual theses lack Level~3 labels, leaving $n = 536$; $95$ lack Level~5 labels, leaving $n = 454$). ~\Cref{tab:threshold-sweep-filtered} and \Cref{fig:threshold-sweep-filtered} summarize micro-averaged $F_1$ and expected curator edits ($\text{Del} + \text{Add}$) across all three strategies.
+To separate true classification errors from incomplete repository metadata, we evaluate threshold sensitivity across $\tau \in [\num{0.15}, \num{0.45}]$ on the annotated bilingual subsets, excluding records where authors or catalogers omitted ground-truth labels at a given tier ($13$ of $549$ bilingual theses lack Level~3 labels, leaving $n = 536$; $95$ lack Level~5 labels, leaving $n = 454$). \Cref{tab:threshold-sweep-filtered} and \Cref{fig:threshold-sweep-filtered} summarize micro-averaged $F_1$ and expected curator edits ($\text{Del} + \text{Add}$) across all three strategies.
 
 Filtering unannotated Level~5 records reveals two key behaviors. First, apparent precision rises substantially: on the annotated subset, the \texttt{combined} strategy crosses the \qty{50}{\percent} precision break-even threshold as early as $\tau = 0.19$ ($P = 51.4\%$, $F_1 = 50.1\%$) and reaches $P = 70.7\%$ at $\tau = 0.45$. This confirms that a large share of apparent false positives in full-corpus evaluation stems from valid five-digit predictions on theses cataloged only at the three-digit group level in DiVA. Second, removing empty ground-truth records reverses the apparent edit advantage of \texttt{swe\_only}: whereas \texttt{swe\_only} previously appeared competitive on unweighted edits simply by abstaining on unannotated records, its minimum edit count rises to $1.227$ ($\tau = 0.19$) on the annotated subset. By contrast, \texttt{combined} achieves the lowest overall curator edit burden at Level~5 ($1.115$ edits per thesis at $\tau = 0.45$), outperforming both \texttt{eng\_only} ($1.119$) and \texttt{swe\_only} ($1.269$).
-
-Across thresholds, combining English and Swedish via element-wise maximum shifts the optimal operating point upward. At Level~3, \texttt{combined} peaks at $F_1 = 67.6\%$ at $\tau = 0.27$ ($P = 63.4\%$, $R = 72.4\%$, $0.858$ edits), closely matching the peak of \texttt{eng\_only} ($F_1 = 68.0\%$ at $\tau = 0.21$) while operating at higher precision. At Level~5, \texttt{combined} reaches $F_1 = 50.1\%$ across $\tau \in [0.17, 0.19]$ and maintains higher recall than \texttt{eng\_only} at every cutoff. Consequently, practitioners can select $\tau$ according to workflow cost asymmetry: thresholds around $\tau \in [0.19, 0.27]$ maximize recall and $F_1$ for interactive pick-list suggestions (where rejecting a false positive requires a single click, whereas searching the full \gls{SSIF} taxonomy for a missed code is time-consuming), while higher cutoffs ($\tau \ge 0.41$) minimize raw unweighted edits for near-automatic cataloging.
-
-\begin{table}[ht]
-\centering
-\caption{Optimal operating points across $\tau \in [0.15, 0.45]$ on annotated bilingual KTH theses ($n = 536$ at Level~3; $n = 454$ at Level~5).}
-\label{tab:operating-points-filtered}
-\small
-\begin{tabular}{@{}llccc@{}}
-\toprule
-\textbf{Tier} & \textbf{Strategy} & \textbf{Max $F_1$ ($\tau^*$)} & \textbf{Min Edits ($\tau^*$)} & \textbf{Edits at Max $F_1$} \\
-\midrule
-\multirow{3}{*}{Level 3 ($n=536$)}
-  & \texttt{eng\_only} & \textbf{68.0\%} (0.21) & \textbf{0.759} (0.43) & 0.836 \\
-  & \texttt{swe\_only} & 59.8\% (0.15) & 0.890 (0.27) & 1.037 \\
-  & \texttt{combined}  & 67.6\% (0.27) & 0.767 (0.45) & 0.858 \\
-\midrule
-\multirow{3}{*}{Level 5 ($n=454$)}
-  & \texttt{eng\_only} & \textbf{50.4\%} (0.17) & 1.119 (0.41) & 1.315 \\
-  & \texttt{swe\_only} & 36.0\% (0.15) & 1.227 (0.19) & 1.271 \\
-  & \texttt{combined}  & 50.1\% (0.19) & \textbf{1.115} (0.45) & 1.324 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 
 \begin{table*}[ht]
 \centering
@@ -1271,7 +1255,7 @@ $\tau$ & $F_1$ (\%) & Edits & $F_1$ (\%) & Edits & P (\%) & R (\%) & $F_1$ (\%) 
 \bottomrule
 \end{tabular}
 \end{table*}
-
+\FloatBarrier
 
 \begin{figure*}[ht]
 \centering
@@ -1401,6 +1385,31 @@ $\tau$ & $F_1$ (\%) & Edits & $F_1$ (\%) & Edits & P (\%) & R (\%) & $F_1$ (\%) 
 
 \FloatBarrier
 
+Across thresholds, combining English and Swedish via element-wise maximum shifts the optimal operating point upward (see \Cref{tab:operating-points-filtered}). At Level~3, \texttt{combined} peaks at $F_1 = 67.6\%$ at $\tau = 0.27$ ($P = 63.4\%$, $R = 72.4\%$, $0.858$ edits), closely matching the peak of \texttt{eng\_only} ($F_1 = 68.0\%$ at $\tau = 0.21$) while operating at higher precision. At Level~5, \texttt{combined} reaches $F_1 = 50.1\%$ across $\tau \in [0.17, 0.19]$ and maintains higher recall than \texttt{eng\_only} at every cutoff. Consequently, practitioners can select $\tau$ according to workflow cost asymmetry: thresholds around $\tau \in [0.19, 0.27]$ maximize recall and $F_1$ for interactive pick-list suggestions (where rejecting a false positive requires a single click, whereas searching the full \gls{SSIF} taxonomy for a missed code is time-consuming), while higher cutoffs ($\tau \ge 0.41$) minimize raw unweighted edits for near-automatic cataloging.
+
+\begin{table}[ht]
+\centering
+\caption{Optimal operating points across $\tau \in [0.15, 0.45]$ on annotated bilingual KTH theses ($n = 536$ at Level~3; $n = 454$ at Level~5).}
+\label{tab:operating-points-filtered}
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Tier} & \textbf{Strategy} & \textbf{Max $F_1$ ($\tau^*$)} & \textbf{Min Edits ($\tau^*$)} & \textbf{Edits at Max $F_1$} \\
+\midrule
+\multirow{3}{*}{Level 3 ($n=536$)}
+  & \texttt{eng\_only} & \textbf{68.0\%} (0.21) & \textbf{0.759} (0.43) & 0.836 \\
+  & \texttt{swe\_only} & 59.8\% (0.15) & 0.890 (0.27) & 1.037 \\
+  & \texttt{combined}  & 67.6\% (0.27) & 0.767 (0.45) & 0.858 \\
+\midrule
+\multirow{3}{*}{Level 5 ($n=454$)}
+  & \texttt{eng\_only} & \textbf{50.4\%} (0.17) & 1.119 (0.41) & 1.315 \\
+  & \texttt{swe\_only} & 36.0\% (0.15) & 1.227 (0.19) & 1.271 \\
+  & \texttt{combined}  & 50.1\% (0.19) & \textbf{1.115} (0.45) & 1.324 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
 
 
 
@@ -1414,7 +1423,7 @@ The first program can also be run on the \fname{fordiva.json} \gls{JSON} file pr
 \begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
     postbreak=\usebox{\lstbreakbox}, caption={Example of using the API}, label=lst:exampleOnForDiVA]
 ./compare_hsv_with_swepub_classify.py "/tmp/fordiva (4).json"
-Loaded 1 record(s) from /tmp/fordiva (4).json\n
+Loaded 1 record(s) from /tmp/fordiva (4).json
 ====================================================================================
 Record   : <unknown> — This is the title in the language of the thesis: A subtitle in the language of the thesis
 hsv_eng  : []
@@ -1491,13 +1500,13 @@ The programs have been updated to flag pre-2025 codes as \enquote{retired} and p
 \label{sec:ssif_2020_2026_summary}
 
 
-Extending the batch comparison from the core 2025--2026 cohort ($n = \num{579}$, \texttt{diva2:>= 1917000}) back across earlier KTH third-cycle theses to 2020 ($n = \num{1432}$ pre-2025 records with \texttt{diva2:< 1917000}, yielding $N = \num{2011}$ total records) tests how corpus maturity and the \gls{SSIF} 2025 taxonomy revision affect agreement with the Swepub Classify \gls{API}\footnote{The 2020-2026 data is available in \fname{ssif\_swepub\_comparison\_table-2020.tex}, but is not included into this document, as it would be another (roughly) 70 pages.}. Across all \num{2011} records, \num{1915} (\qty{95.2}{\percent}) carry at least one 3-digit \gls{SSIF} group (\num{96} stop at the 1-digit level) and \num{1626} (\qty{80.9}{\percent}) carry at least one 5-digit \gls{SSIF} leaf (\num{385} lack 5-digit codes).
+Extending the batch comparison from the core 2025--2026 cohort ($n = \num{576}$, \texttt{diva2:>= 1917000}) back across earlier KTH third-cycle theses to 2020 ($n = \num{1432}$ pre-2025 records with \texttt{diva2:< 1917000}, yielding $N = \num{2011}$ total records) tests how corpus maturity and the \gls{SSIF} 2025 taxonomy revision affect agreement with the Swepub Classify \gls{API}\footnote{The 2020-2026 data is available in \fname{ssif\_swepub\_comparison\_table-2020.tex}, but is not included into this document, as it would be another (roughly) 70 pages.}. Across all \num{2011} records, \num{1915} (\qty{95.2}{\percent}) carry at least one 3-digit \gls{SSIF} group (\num{96} stop at the 1-digit level) and \num{1626} (\qty{80.9}{\percent}) carry at least one 5-digit \gls{SSIF} leaf (\num{385} lack 5-digit codes).
 
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Comparison of DiVA SSIF assignments and Swepub Classify API suggestions across pre-2025 ($n = \num{1432}$), 2025--2026 ($n = \num{579}$), and combined ($N = \num{2011}$) thesis cohorts}
+  \caption{Comparison of DiVA SSIF assignments and Swepub Classify API suggestions across pre-2025 ($n = \num{1432}$), 2025--2026 ($n = \num{576}$), and combined ($N = \num{2011}$) thesis cohorts}
   \label{tab:ssif_2020_2026_cohorts}
   \begin{tabular}{@{}l *{3}{S[table-format=2.1]} *{3}{S[table-format=2.1]}@{}}
     \toprule
@@ -1506,7 +1515,7 @@ Extending the batch comparison from the core 2025--2026 cohort ($n = \num{579}$,
     \textbf{Cohort} & {\textbf{Prec (\%)}} & {\textbf{Rec (\%)}} & {\textbf{$F_1$ (\%)}} & {\textbf{Prec (\%)}} & {\textbf{Rec (\%)}} & {\textbf{$F_1$ (\%)}} \\
     \midrule
     Pre-2025 ($n = \num{1432}$)    & 60.5 & 88.1 & 71.7 & 61.3 & 81.6 & 70.0 \\
-    2025--2026 ($n = \num{579}$) & 53.5 & 82.8 & 65.0 & 42.9 & 57.6 & 49.2 \\
+    2025--2026 ($n = \num{576}$) & 53.5 & 82.8 & 65.0 & 42.9 & 57.6 & 49.2 \\
     Combined ($N = \num{2011}$)    & 58.3 & 86.5 & 69.7 & 55.9 & 74.5 & 63.8 \\
     \bottomrule
   \end{tabular}
@@ -1534,7 +1543,7 @@ Several methodological and corpus limitations bound the interpretation of these 
   
   \item \textbf{Asymmetric Gold-Standard Cardinality and Author Under-Specification:} Treating author-assigned \gls{DiVA} categories as a strict ground truth penalizes the \gls{API} whenever a thesis spans multiple subfields (such as computational mechanics and civil engineering in \Cref{cs:somematchsSomemisses}) or when an author stops at a 3-digit group (\num{103} records) or assigns a generic \texttt{xxx99} residual code (\eg \num{10399} in \Cref{cs:CatchAllPhysicsVsOptics}) while the \gls{API} suggests a more specific 5-digit leaf.
   
-  \item \textbf{Taxonomy Revision Drift and Institutional Scope:} The evaluation corpus is mainly restricted to \gls{KTH} third-cycle theses from \num{2025} to \num{7} November \num{2026} ($N = \num{576}$), which are heavily concentrated in engineering and technology (\num{355} records) and natural sciences (\num{209} records), with smaller representation in social sciences (\num{55}), medical and health sciences (\num{43}), humanities and the arts (\num{22}), and agricultural and veterinary sciences (\num{4}). For some comments about pre-2025 theses, see \Cref{sec:ssif_2020_2026_summary}.
+  \item \textbf{Taxonomy Revision Drift and Institutional Scope:} The evaluation corpus is mainly restricted to \gls{KTH} third-cycle theses from \num{2025} to \num{7} November \num{2026} ($N = \num{576}$), which are heavily concentrated in engineering and technology (\num{355} records) and natural sciences (\num{209} records), with smaller representation in social sciences (\num{55}), medical and health sciences (\num{43}), humanities and the arts (\num{22}), and agricultural and veterinary sciences (\num{4})\footnote{Keep in mind that theses can span multiple disciplines, so the sum of category occurrences across theses exceeds $N$.}. For some comments about pre-2025 theses, see \Cref{sec:ssif_2020_2026_summary}.
 \end{enumerate}
 
 \clearpage
@@ -2000,11 +2009,12 @@ SSIF_code_to_strings = {
   \item \textbf{Score Compression at the 5-Digit Level:} Across rows, 3-digit suggestions frequently reach $\text{score} = \num{1.00}$, whereas 5-digit suggestions exhibit lower, more tightly clustered scores (often \num{0.10}--\num{0.35}) distributed across multiple sibling leaves within the same 3-digit group.
 \end{itemize}
 
+Note that across all \num{576} rows in the table, Swepub L5 is \textit{none} in \num{39} rows total: \num{27} rows with an assigned DiVA L5 code (the $N_{\text{active}} = \num{473}$ L5-annotated subset, where $27 / 473 \approx \qty{5.7}{\percent}$) and \num{12} rows that also have \textit{none} in DiVA L5 (among the \num{103} records without a DiVA L5 code).
 
 \input{per_document_table}
 
 \section{English vs. Swedish vs. Both for purposes of SSIF classification}
-\Cref{{tab:ssif_swepub_dual_lang_comparison}} was computed by \fname{batch\_compare\_ssif\_dual\_language.py} with default settings.
+\Cref{tab:ssif_swepub_dual_lang_comparison} was computed by \fname{batch\_compare\_ssif\_dual\_language.py} with default settings.
 \input{ssif_swepub_dual_lang_table-t0.2}
 \clearpage
 %\section{Notes}
