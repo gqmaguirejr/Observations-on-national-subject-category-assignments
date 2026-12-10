@@ -613,6 +613,7 @@ Based on publications from \gls{KTH} in \gls{DiVA} on 7 November 2026, the only 
 \endgroup
 \clearpage
 \section{Case studies}
+\label{sec:caseStudies}
 
 \Needspace*{18\baselineskip}
 \begin{casestudySection}[Terminology drift and cross-branch polymer classification]
@@ -1411,15 +1412,120 @@ Across thresholds, combining English and Swedish via element-wise maximum shifts
 \FloatBarrier
 
 
+\clearpage
+\section{Dual language results expanded to include Linköping University Library classifier}
+\Cref{tab:swepub_liu_vs_diva} shows the comparison between Swepub Classifier \gls{API}'s output and \gls{LiU} Library classifier and the \gls{DiVA} entries while \Cref{tab:swepub_vs_liu_agreement} compares the \gls{LiU} Library classifier with the Swepub Classifier \gls{API}'s output. As the case studies in \Cref{sec:caseStudies} show, not all \gls{DiVA} entries are correct.
 
 
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of Swepub Classify ($\tau = \num{0.20}$) and \gls{LiU} ($\tau = \num{0.0050}$) \gls{SSIF} suggestions against \gls{DiVA} assignments across bilingual records ($n = \num{549}$ of \num{576} theses).}
+  \label{tab:swepub_liu_vs_diva}
+  \small
+  \begin{tabular}{l l l S[table-format=2.1] S[table-format=2.1] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3]}
+    \toprule
+    \textbf{Level} & \textbf{Source} & \textbf{Mode} & {\textbf{P (\%)}} & {\textbf{R (\%)}} & {\textbf{$\overline{\text{Del}}$}} & {\textbf{$\overline{\text{Add}}$}} & {\textbf{$\overline{\text{Edits}}$}} \\
+    \midrule
+    L3 & Swepub & \texttt{eng\_only} & 61.3 & 72.8 & 0.554 & 0.328 & 0.882 \\
+    L3 & Swepub & \texttt{swe\_only} & 62.5 & 54.8 & 0.397 & 0.545 & 0.942 \\
+    L3 & Swepub & \texttt{combined}  & 55.8 & 77.9 & 0.743 & 0.266 & 1.009 \\
+    \cmidrule(lr){2-8}
+    L3 & LiU    & \texttt{eng\_only} & 29.7 & 76.0 & 2.168 & 0.290 & 2.457 \\
+    L3 & LiU    & \texttt{swe\_only} & 44.8 &  3.9 & 0.058 & 1.158 & 1.217 \\
+    L3 & LiU    & \texttt{combined}  & 29.6 & 76.0 & 2.177 & 0.290 & 2.466 \\
+    \midrule
+    L5 & Swepub & \texttt{eng\_only} & 45.7 & 46.1 & 0.616 & 0.607 & 1.222 \\
+    L5 & Swepub & \texttt{swe\_only} & 57.6 & 21.5 & 0.179 & 0.883 & 1.062 \\
+    L5 & Swepub & \texttt{combined}  & 43.4 & 48.2 & 0.707 & 0.583 & 1.290 \\
+    \cmidrule(lr){2-8}
+    L5 & LiU    & \texttt{eng\_only} & 12.5 & 56.8 & 4.486 & 0.486 & 4.973 \\
+    L5 & LiU    & \texttt{swe\_only} & 20.5 &  2.6 & 0.113 & 1.097 & 1.209 \\
+    L5 & LiU    & \texttt{combined}  & 12.4 & 56.8 & 4.532 & 0.486 & 5.018 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
+\begin{table}[htbp]
+  \centering
+  \caption{Direct agreement between Swepub Classify ($\tau = \num{0.20}$) and \gls{LiU} ($\tau = \num{0.0050}$) \gls{SSIF} predictions across bilingual records ($n = \num{549}$).}
+  \label{tab:swepub_vs_liu_agreement}
+  \small
+  \begin{tabular}{l l S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=1.3]}
+    \toprule
+    \textbf{Level} & \textbf{Mode} & {\textbf{P (\%)}} & {\textbf{R (\%)}} & {\textbf{$F_1$ (\%)}} & {\textbf{Exact (\%)}} & {\textbf{Jaccard}} \\
+    \midrule
+    L3 & \texttt{eng\_only} & 80.7 & 37.4 & 51.1 &  8.7 & 0.398 \\
+    L3 & \texttt{swe\_only} &  3.3 & 32.8 &  5.9 & 17.3 & 0.180 \\
+    L3 & \texttt{combined}  & 76.9 & 41.9 & 54.2 & 10.6 & 0.428 \\
+    \midrule
+    L5 & \texttt{eng\_only} & 75.6 & 16.7 & 27.4 &  0.4 & 0.166 \\
+    L5 & \texttt{swe\_only} &  2.2 &  6.4 &  3.2 & 58.8 & 0.591 \\
+    L5 & \texttt{combined}  & 74.8 & 18.1 & 29.1 &  0.4 & 0.178 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{\gls{LiU}'s classifier returns a broad candidate set at $\tau = \num{0.0050}$:} On \texttt{English}/\texttt{combined} text, the \gls{LiU} classifier achieves higher Level 5 recall than Swepub (\qty{56.8}{\percent} vs.\ \qty{48.2}{\percent}), cutting missed codes ($\overline{\text{Add}}$) to \num{0.486}, but emits $\sim 5$ candidates per thesis ($\overline{\text{Del}} = \num{4.532}$), which pushes precision down to \qty{12.4}{\percent} unless capped to top-$k$ (\eg top 2–3) or raised to a higher score cutoff.
+
+    \item \textbf{Swedish sensitivity:} \gls{LiU}'s classifier rarely scores \texttt{Swedish-only} text above \num{0.0050} (\qty{3.9}{\percent} recall at L3; \qty{2.6}{\percent} at L5), so \texttt{} for \gls{LiU} is nearly identical to \texttt{eng\_only} --- unlike Swepub, where Swedish text lifts Level 3 recall by \num{+5.1} percentage points (\qty{72.8}{\percent} $\rightarrow$ \qty{77.9}{\percent}).
+\end{itemize}
+
+\Cref{lst:threeSourcesCompared} shows the results of \fname{compare\_hsv\_with\_swepub\_classify.py} after having been enhanced to also query the \gls{LiU} Classifier.
+\Needspace*{25\baselineskip}
+\begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={Example of using both the Swepub Classify \gls{API} and \gls{LiU} Classifier}, label=lst:threeSourcesCompared]
+./compare_hsv_with_swepub_classify.py /tmp/SSIF/t_100.json
+Loaded 1 record(s) from /tmp/SSIF/t_100.json
+
+====================================================================================
+Record   : diva2:2015524 — Cellulose Nanocrystals-stabilized Polyhydroxyurethane and Polyacrylate Latexes: Design, Functionalization, and Performance
+Source   : hsv_eng -> ['Natural Sciences', 'Chemical Sciences', 'Natural Sciences', 'Chemical Sciences', 'Polymer Chemistry', 'Engineering and Technology', 'Materials Engineering', 'Composite Science and Engineering']
+
+[3-Digit SSIF Comparison]
+  Author (SSIF)  : ['104 (Chemical Sciences)', '205 (Materials Engineering)']
+  Swepub API (L3): ['204 (Chemical Engineering) [score=0.66]', '104 (Chemical Sciences) [score=0.61]']
+  LiU (L3)       : ['209 (Industrial Biotechnology) [score=0.0146]', '204 (Chemical Engineering) [score=0.0112]', '104 (Chemical Sciences) [score=0.0099]', '205 (Materials Engineering) [score=0.0091]']
+  Swepub TP/FP/FN: ['104 (Chemical Sciences)'] ['204 (Chemical Engineering)'] ['205 (Materials Engineering)']
+  LiU TP/FP/FN   : ['104 (Chemical Sciences)', '205 (Materials Engineering)'] ['204 (Chemical Engineering)', '209 (Industrial Biotechnology)'] []
+  Swepub ∩ LiU   : ['104 (Chemical Sciences)', '204 (Chemical Engineering)']
+
+[5-Digit SSIF Comparison]
+  Author (SSIF)  : ['10406 (Polymer Chemistry)', '20502 (Composite Science and Engineering)']
+  Swepub API (L5): ['20403 (Polymer Technologies) [score=0.41]', '10406 (Polymer Chemistry) [score=0.35]', '10403 (Materials Chemistry) [score=0.11]']
+  LiU (L5)       : ['20903 (Bio Materials) [score=0.0146]', '20403 (Polymer Technologies) [score=0.0112]', '10406 (Polymer Chemistry) [score=0.0099]', '20503 (Paper, Pulp and Fiber Technology) [score=0.0091]', '10499 (Other Chemistry Topics) [score=0.0075]']
+  Swepub TP/FP/FN: ['10406 (Polymer Chemistry)'] ['10403 (Materials Chemistry)', '20403 (Polymer Technologies)'] ['20502 (Composite Science and Engineering)']
+  LiU TP/FP/FN   : ['10406 (Polymer Chemistry)'] ['10499 (Other Chemistry Topics)', '20403 (Polymer Technologies)', '20503 (Paper, Pulp and Fiber Technology)', '20903 (Bio Materials)'] ['20502 (Composite Science and Engineering)']
+  Swepub ∩ LiU   : ['10406 (Polymer Chemistry)', '20403 (Polymer Technologies)']
+
+====================================================================================
+Summary across 1 record(s):
+  Swepub L3 Micro P / R / F1 :  50.0% /  50.0% /  50.0% (TP=1, FP=1, FN=1)
+  Swepub L5 Micro P / R / F1 :  33.3% /  50.0% /  40.0% (TP=1, FP=2, FN=1)
+  LiU    L3 Micro P / R / F1 :  50.0% / 100.0% /  66.7% (TP=2, FP=2, FN=0)
+  LiU    L5 Micro P / R / F1 :  20.0% /  50.0% /  28.6% (TP=1, FP=4, FN=1)
+\end{lstlisting}
+
+In \Cref{lst:threeSourcesCompared} for \texttt{diva2:2015524} (\fname{t\_100.json}), the \gls{LiU} classifier exhibits a similar cross-branch pattern across polymer, materials, and biomaterials categories, with higher 3-digit recall but lower 5-digit precision than Swepub:
+\begin{itemize}
+  \item \textbf{Complete 3-Digit Recall with Extra Candidates:} At Level~3, \gls{LiU} recovers both author-mapped groups --- \ssifcode{104} (\num{0.0099}) and \ssifcode{205} (\num{0.0091}) --- achieving \qty{100.0}{\percent} recall ($\text{FN} = \num{0}$), while also returning \ssifcode{209} (\num{0.0146}) and \ssifcode{204} (\num{0.0112}) for \qty{50.0}{\percent} precision and \qty{66.7}{\percent} $F_1$.
+  
+  \item \textbf{Shared 5-Digit Core and Extra Leaf Candidates:} At Level~5, both classifiers match \ssifcode{10406} and miss \ssifcode{20502}, with both predicting \ssifcode{20403} ($\text{Swepub} \cap \text{LiU} = \{\ssifcode{20403}, \ssifcode{10406}\}$). \gls{LiU} additionally surfaces \ssifcode{20903} (\num{0.0146}), \ssifcode{20503} (\num{0.0091}), and \ssifcode{10499} (\num{0.0075}), yielding \qty{20.0}{\percent} precision and \qty{28.6}{\percent} $F_1$ versus Swepub's \qty{33.3}{\percent} precision and \qty{40.0}{\percent} $F_1$.
+\end{itemize}
+
+The results of using both classifiers also highlight:
+\begin{takeaway}
+  \textbf{Domain plausibility despite exact-set mismatch:} Given that the thesis studies cellulose nanocrystals (CNCs) in waterborne polyurethanes and polyacrylates, codes like \ssifcode{20903} (\emph{Bio Materials}) and \ssifcode{20503} (\emph{Paper, Pulp and Fiber Technology}) reflect plausible cellulose/biopolymer phrasing rather than random noise --- reinforcing why editable candidate lists need score gating or top-$k$ trimming rather than strict exact-match judging.
+\end{takeaway}
+
+\clearpage
 \section{Use your tools to help you, but use them carefully}
 \label{sec:tools}
 
 Two tools that were used when writing this report are: \fname{compare\_hsv\_with\_swepub\_classify.py} and \fname{batch\_compare\_ssif\_and\_latex.py}. The first of these takes a \gls{JSON} file containing title, keywords, abstract, and the existing author-assigned \gls{SSIF} categories from \gls{DiVA} and outputs the result of querying the Swepub Classify \gls{API} with this metainformation. The second program processes a directory of such \gls{JSON} files and calls the Swepub Classify \gls{API} for each of them. It produces a LaTeX table as \fname{per\_document\_table.tex} and a detailed \gls{JSON}file \fname{ssif\_results.json}.
 
 The first program can also be run on the \fname{fordiva.json} \gls{JSON} file produced by the third-cycle thesis template, as shown for a version of this file in \Cref{lst:exampleOnForDiVA}.
+\Needspace*{22\baselineskip}
 \begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
     postbreak=\usebox{\lstbreakbox}, caption={Example of using the API}, label=lst:exampleOnForDiVA]
 ./compare_hsv_with_swepub_classify.py "/tmp/fordiva (4).json"
@@ -2017,6 +2123,12 @@ Note that across all \num{576} rows in the table, Swepub L5 is \textit{none} in 
 \Cref{tab:ssif_swepub_dual_lang_comparison} was computed by \fname{batch\_compare\_ssif\_dual\_language.py} with default settings.
 \input{ssif_swepub_dual_lang_table-t0.2}
 \clearpage
+
+\section{Comparisons with DiVA, Swepub Clasify, and LiU classifier}
+
+Note Swepub scores are shown to two decimal places while \gls{LiU} scores are shown to three (L3) and four (L5) decimal places.
+
+\input{ssif_swepub_liu_dual_lang_table}
 %\section{Notes}
 %\label{sec:notes}
 
